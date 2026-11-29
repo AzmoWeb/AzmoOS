@@ -1,0 +1,21 @@
+{
+  "id": "audiobookshelf",
+  "name": "Audiobookshelf",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/audiobookshelf.png",
+  "port": 13378,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Tes livres audio et podcasts",
+  "description": "Serveur de livres audio et de podcasts, avec reprise de lecture synchronisée et applications mobiles.",
+  "compose": "services:\n  audiobookshelf:\n    image: ghcr.io/advplyr/audiobookshelf:latest\n    container_name: audiobookshelf\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"13378:80\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{APPDATA}}/metadata:/metadata\n      - {{DATA}}/Media/Audiobooks:/audiobooks\n      - {{DATA}}/Media/Podcasts:/podcasts\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your audiobooks and podcasts",
+      "description": "Audiobook and podcast server, with synced playback progress and mobile apps."
+    }
+  }
+}

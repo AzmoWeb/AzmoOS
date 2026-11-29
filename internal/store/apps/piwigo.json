@@ -1,0 +1,21 @@
+{
+  "id": "piwigo",
+  "name": "Piwigo",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/piwigo.png",
+  "port": 8106,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Galerie photo à partager",
+  "description": "Galerie photo en ligne avec albums, droits par utilisateur et thèmes. Idéale pour partager avec la famille.",
+  "compose": "services:\n  piwigo:\n    image: lscr.io/linuxserver/piwigo:latest\n    container_name: piwigo\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8106:80\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{APPDATA}}/gallery:/gallery\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Photo gallery to share",
+      "description": "Online photo gallery with albums, per-user permissions and themes. Great for sharing with family."
+    }
+  }
+}

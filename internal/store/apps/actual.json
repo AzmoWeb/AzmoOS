@@ -1,0 +1,21 @@
+{
+  "id": "actual",
+  "name": "Actual Budget",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/actual-budget.png",
+  "port": 5006,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Ton budget, simplement",
+  "description": "Application de budget par enveloppes, rapide et privée, synchronisée entre tes appareils.",
+  "compose": "services:\n  actual:\n    image: actualbudget/actual-server:latest\n    container_name: actual\n    restart: unless-stopped\n    ports:\n      - \"5006:5006\"\n    volumes:\n      - {{APPDATA}}/data:/data\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Your budget, simply",
+      "description": "Fast, private envelope budgeting app, synced across your devices."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sonarr",
+  "name": "Sonarr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png",
+  "port": 8989,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tes séries, automatiquement",
+  "description": "Surveille la sortie des nouveaux épisodes et les télécharge avec ton client torrent ou Usenet.",
+  "compose": "services:\n  sonarr:\n    image: lscr.io/linuxserver/sonarr:latest\n    container_name: sonarr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8989:8989\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/TV:/tv\n      - {{DATA}}/Downloads:/downloads\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your TV shows, automatically",
+      "description": "Watches for new episodes and downloads them with your torrent or Usenet client."
+    }
+  }
+}

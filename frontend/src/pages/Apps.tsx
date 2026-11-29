@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { MoreVertical, ExternalLink, Play, Square, RotateCw, Download, ScrollText, Code2, Trash2, Plus, Store, Info, Cpu, MemoryStick, Network, FolderTree } from "lucide-react";
+import { MoreVertical, ExternalLink, Play, Square, RotateCw, Download, ScrollText, Code2, Trash2, Plus, Store, Info, Cpu, MemoryStick, Network, FolderTree, Inbox } from "lucide-react";
 import { api, q } from "../api/client";
 import type { AppsResponse, Container, ContainerDetails, ContainerStats, InstalledApp } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -229,7 +229,7 @@ export function Apps() {
         <>
           {!apps.data.docker && <div style={{ marginBottom: 18 }}><Callout mood="warn" title={t("Docker ne répond pas")}>{t("Les applications ne peuvent pas être gérées tant que Docker est arrêté. Essaie de redémarrer ton Pi.")}</Callout></div>}
           {apps.data.apps.length ? <AppGrid data={apps.data} reload={apps.reload} /> : (
-            <Card><Empty emoji="🧺" title={t("Rien d'installé pour le moment")} action={can("apps.manage") && <Link to="/store" className="btn primary"><Store /> {t("Découvrir l'App Store")}</Link>}>{t("Choisis parmi plus de 25 applications prêtes à l'emploi, installées en un clic.")}</Empty></Card>
+            <Card><Empty icon={<Inbox />} title={t("Rien d'installé pour le moment")} action={can("apps.manage") && <Link to="/store" className="btn primary"><Store /> {t("Découvrir l'App Store")}</Link>}>{t("Choisis parmi plus de 25 applications prêtes à l'emploi, installées en un clic.")}</Empty></Card>
           )}
           {apps.data.others.length > 0 && can("apps.manage") && (
             <>

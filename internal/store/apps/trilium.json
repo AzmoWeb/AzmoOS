@@ -1,0 +1,21 @@
+{
+  "id": "trilium",
+  "name": "Trilium Notes",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/trilium.png",
+  "port": 8104,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Prise de notes hiérarchique",
+  "description": "Base de connaissances personnelle : notes en arbre, liens, scripts, chiffrement des notes sensibles.",
+  "compose": "services:\n  trilium:\n    image: triliumnext/notes:latest\n    container_name: trilium\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"8104:8080\"\n    volumes:\n      - {{APPDATA}}/data:/home/node/trilium-data\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Hierarchical note-taking",
+      "description": "Personal knowledge base: tree of notes, links, scripting, encryption of sensitive notes."
+    }
+  }
+}

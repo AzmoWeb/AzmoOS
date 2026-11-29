@@ -1,0 +1,22 @@
+{
+  "id": "freshrss",
+  "name": "FreshRSS",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/freshrss.png",
+  "port": 8092,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tous tes flux RSS",
+  "description": "Agrégateur de flux RSS rapide, multi-utilisateur, compatible avec les applications mobiles.",
+  "compose": "services:\n  freshrss:\n    image: lscr.io/linuxserver/freshrss:latest\n    container_name: freshrss\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8092:80\"\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "All your RSS feeds",
+      "description": "Fast, multi-user RSS aggregator, compatible with mobile apps."
+    }
+  }
+}

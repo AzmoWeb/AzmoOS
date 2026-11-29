@@ -1,0 +1,21 @@
+{
+  "id": "metube",
+  "name": "MeTube",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/metube.png",
+  "port": 8105,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Télécharge des vidéos en ligne",
+  "description": "Interface web pour yt-dlp : colle un lien YouTube (ou d'un millier d'autres sites), récupère la vidéo ou l'audio.",
+  "compose": "services:\n  metube:\n    image: ghcr.io/alexta69/metube:latest\n    container_name: metube\n    restart: unless-stopped\n    environment:\n      - UID={{PUID}}\n      - GID={{PGID}}\n    ports:\n      - \"8105:8081\"\n    volumes:\n      - {{DATA}}/Downloads/MeTube:/downloads\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Download online videos",
+      "description": "Web interface for yt-dlp: paste a YouTube link (or one from a thousand other sites), get the video or audio."
+    }
+  }
+}

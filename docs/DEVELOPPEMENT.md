@@ -75,7 +75,7 @@ Crée `internal/store/apps/<id>.json` :
 }
 ```
 
-Variables : `{{APPDATA}}` (= `/DATA/AppData/<id>`), `{{DATA}}`, `{{TZ}}`, `{{PUID}}`, `{{PGID}}`.
+Variables : `{{APPDATA}}` (= `/DATA/AppData/<id>`), `{{DATA}}`, `{{TZ}}`, `{{PUID}}`, `{{PGID}}`, et `{{SECRET}}` (clé aléatoire de 64 caractères, différente à chaque installation : pour les clés de chiffrement ou de session, jamais une valeur fixe dans le catalogue).
 `go test ./internal/store` vérifie automatiquement le catalogue (champs, ports en double, port 80 réservé…).
 
 ## Traduire Azmo OS

@@ -115,7 +115,7 @@ un assistant te guide pour créer ton compte. Sans réseau, le Pi crée son prop
 
 | Action | Commande |
 |---|---|
-| Mettre à jour Azmo OS | relancer la commande d'installation, ou *Mises à jour* dans l'interface |
+| Mettre à jour Azmo OS | relancer la commande d'installation (comptes et données conservés), ou *Mises à jour* dans l'interface |
 | Lister les comptes | `sudo azmod user list` |
 | Ajouter un compte | `sudo azmod user add camille --member` |
 | Mot de passe oublié | `sudo azmod user passwd azmo` |
@@ -149,6 +149,18 @@ recherche instantanée, lanceur de sections, et chaque outil qui s'ouvre comme u
 | <img src="docs/images/menu-application.webp" alt="Menu d'une application"> | <img src="docs/images/details-application.webp" alt="Détails d'une application"> |
 | **Clic droit… ou ⋮** : ouvrir, arrêter, mettre à jour | **Ressources, ports, volumes, journaux** |
 
+### Tout le Pi, comme avec `sudo -i`
+
+Le gestionnaire de fichiers passe en **mode root** après ton mot de passe : tu vois tout le système et tu modifies
+les fichiers de configuration directement dans le navigateur.
+
+| | |
+|:---:|:---:|
+| <img src="docs/images/fichiers-sudo.webp" alt="Passer en root comme sudo -i"> | <img src="docs/images/fichiers-root.webp" alt="Mode root : tout le système de fichiers"> |
+| **`sudo -i`** : ton mot de passe, et c'est parti pour 15 minutes | **Tout le système** : `/etc`, `/home`, `/opt`, `/var/log`… |
+| <img src="docs/images/editeur-root.webp" alt="Éditeur de fichiers"> | <img src="docs/images/fichiers-films.webp" alt="Fichiers"> |
+| **Éditeur intégré** : numéros de ligne, Ctrl+S | **Tes données** dans `/DATA`, avec glisser-déposer |
+
 ### Ton bureau, à ta façon
 
 Choisis tes widgets et leur ordre : horloge, santé du Pi, stockage, réseau, état des applications, pense-bête…
@@ -175,9 +187,9 @@ Clique sur **Personnaliser**, puis ajoute, retire ou déplace (flèches ou gliss
 | | |
 |:---:|:---:|
 | <img src="docs/images/app-store.webp" alt="App Store"> | <img src="docs/images/app-store-fiche.webp" alt="Fiche d'une application"> |
-| **App Store** : 25 applications prêtes à l'emploi | **Fiche d'une app** : mémoire conseillée, conseils, configuration |
-| <img src="docs/images/fichiers-films.webp" alt="Fichiers"> | <img src="docs/images/terminal.webp" alt="Terminal web"> |
-| **Fichiers** : glisser-déposer, aperçu, raccourcis | **Terminal web** dans le navigateur |
+| **App Store** : 84 applications prêtes à l'emploi | **Fiche d'une app** : mémoire conseillée, conseils, configuration |
+| <img src="docs/images/conteneurs.webp" alt="Conteneurs"> | <img src="docs/images/terminal.webp" alt="Terminal web"> |
+| **Conteneurs, images et volumes Docker** | **Terminal web** dans le navigateur |
 | <img src="docs/images/securite.webp" alt="Sécurité"> | <img src="docs/images/2fa-qr-code.webp" alt="Double authentification"> |
 | **Sécurité** : pare-feu, HTTPS local, SSH, sessions | **Double authentification** par QR code |
 | <img src="docs/images/notifications-cloche.webp" alt="Notifications"> | <img src="docs/images/notifications-telephone.webp" alt="Notifications sur le téléphone"> |
@@ -186,8 +198,8 @@ Clique sur **Personnaliser**, puis ajoute, retire ou déplace (flèches ou gliss
 | **Sauvegardes** automatiques et manuelles | **Planifier** vers un disque ou le cloud |
 | <img src="docs/images/mises-a-jour.webp" alt="Mises à jour"> | <img src="docs/images/mises-a-jour-apps.webp" alt="Mises à jour automatiques des applications"> |
 | **Mises à jour** d'Azmo OS et du système | **Apps mises à jour toutes seules**, la nuit |
-| <img src="docs/images/conteneurs.webp" alt="Conteneurs"> | <img src="docs/images/utilisateurs.webp" alt="Utilisateurs"> |
-| **Conteneurs, images et volumes Docker** | **Utilisateurs et permissions** |
+| <img src="docs/images/utilisateurs.webp" alt="Utilisateurs"> | <img src="docs/images/journal.webp" alt="Journal"> |
+| **Utilisateurs et permissions** | **Journal** : tout ce qui s'est passé sur le Pi |
 | <img src="docs/images/connexion.webp" alt="Connexion"> | <img src="docs/images/english-bureau.webp" alt="Interface en anglais"> |
 | **Connexion** | **English** : toute l'interface est traduite |
 
@@ -220,8 +232,14 @@ L'App Store te prévient (ou te protège) si une application est trop gourmande 
 Horloge, santé du Pi, stockage, réseau, **état des applications** et **pense-bête** : choisis ceux que tu veux
 et leur ordre. Chaque membre de la famille a son propre bureau.
 
+### 🗂️ Accès root et éditeur de fichiers
+Les administrateurs peuvent passer en **root, comme avec `sudo -i`** : mot de passe, puis accès à tout le système
+(`/etc`, `/home`, `/opt`…) pendant 15 minutes, avec un bandeau d'avertissement et chaque action notée au journal.
+Les fichiers texte (configurations, scripts, `docker-compose.yml`…) se **modifient directement dans le navigateur**,
+avec numéros de ligne, **Ctrl+S** et protection contre l'écrasement d'une autre modification.
+
 ### 🛍️ App Store en un clic
-25 applications prêtes à l'emploi, chacune isolée dans Docker. Une application personnalisée ?
+84 applications prêtes à l'emploi, chacune isolée dans Docker. Une application personnalisée ?
 Colle son `docker-compose.yml`. Si une installation échoue, Azmo OS **t'explique pourquoi**
 en français et propose de réessayer.
 
@@ -296,17 +314,21 @@ Détails, conseils d'alimentation et de stockage : **[docs/MATERIEL.md](docs/MAT
 
 ## 🧩 Les applications
 
+**84 applications** prêtes à installer en un clic, toutes compatibles Raspberry Pi (ARM64) :
+
 | Catégorie | Applications |
 |---|---|
-| 🎬 Multimédia | Jellyfin, Plex, Immich, Navidrome |
-| ☁️ Cloud | Nextcloud, Syncthing |
-| 🏡 Domotique | Home Assistant, Node-RED, Mosquitto |
-| 🌐 Réseau | Pi-hole, AdGuard Home, Tailscale, WireGuard Easy, Nginx Proxy Manager |
-| 🔒 Sécurité | Vaultwarden |
-| 🧰 Outils | Uptime Kuma, Portainer, Grafana, Homepage, Paperless-ngx |
-| 💻 Développement | Gitea, Code Server |
-| ⬇️ Téléchargement | qBittorrent, Transmission |
-| 💾 Sauvegarde | Duplicati |
+| Multimédia (12) | Audiobookshelf, Calibre-Web, Emby, Immich, Jellyfin, Kavita, Komga, Lyrion Music Server, Navidrome, PhotoPrism, Piwigo, Plex |
+| Téléchargement (16) | Bazarr, Deluge, Jackett, JDownloader 2, Jellyseerr, Lidarr, MeTube, Overseerr, Prowlarr, qBittorrent, Radarr, Readarr, SABnzbd, Sonarr, Tautulli, Transmission |
+| Cloud (4) | MinIO, Nextcloud, PairDrop, Syncthing |
+| Productivité (11) | Actual Budget, FreshRSS, Grocy, Linkding, Mealie, Memos, Stirling PDF, Trilium Notes, Vikunja, Wallabag, Wiki.js |
+| Domotique (6) | ESPHome, Home Assistant, Homebridge, Mosquitto, Node-RED, Zigbee2MQTT |
+| Réseau (9) | AdGuard Home, Cloudflare Tunnel, DuckDNS, Nginx Proxy Manager, Pi-hole, RustDesk Server, SearXNG, Tailscale, WireGuard Easy |
+| Sécurité (1) | Vaultwarden |
+| Outils (13) | Changedetection.io, Dashy, Gotify, Grafana, Heimdall, Homarr, Homepage, Homer, n8n, ntfy, Paperless-ngx, Portainer, Uptime Kuma |
+| Supervision (5) | Dozzle, Glances, InfluxDB, Netdata, OpenSpeedTest |
+| Développement (5) | Code Server, Dockge, Gitea, IT-Tools, WordPress |
+| Sauvegarde (2) | Duplicati, Kopia |
 
 Envie d'en ajouter une ? Un simple fichier JSON suffit, voir [CONTRIBUTING.md](CONTRIBUTING.md).
 

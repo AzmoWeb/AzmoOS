@@ -1,0 +1,21 @@
+{
+  "id": "homebridge",
+  "name": "Homebridge",
+  "category": "Domotique",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/homebridge.png",
+  "port": 8581,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Tes objets dans Apple Maison",
+  "description": "Rend compatibles HomeKit des milliers d'appareils (Ring, Nest, Tuya, Xiaomi…).",
+  "compose": "services:\n  homebridge:\n    image: homebridge/homebridge:latest\n    container_name: homebridge\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    volumes:\n      - {{APPDATA}}/data:/homebridge\n    network_mode: host\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your devices in Apple Home",
+      "description": "Makes thousands of devices (Ring, Nest, Tuya, Xiaomi…) HomeKit-compatible."
+    }
+  }
+}

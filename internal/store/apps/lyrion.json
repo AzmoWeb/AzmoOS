@@ -1,0 +1,21 @@
+{
+  "id": "lyrion",
+  "name": "Lyrion Music Server",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/lyrion.png",
+  "port": 9000,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Musique dans toute la maison",
+  "description": "Serveur musical (ex-Logitech Media Server) pour les lecteurs Squeezebox, piCorePlayer et les enceintes compatibles.",
+  "compose": "services:\n  lyrion:\n    image: lmscommunity/lyrionmusicserver:latest\n    container_name: lyrion\n    restart: unless-stopped\n    environment:\n      - HTTP_PORT=9000\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Music:/music:ro\n      - {{APPDATA}}/playlist:/playlist\n    network_mode: host\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Music all over the house",
+      "description": "Music server (formerly Logitech Media Server) for Squeezebox players, piCorePlayer and compatible speakers."
+    }
+  }
+}

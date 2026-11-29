@@ -1,0 +1,24 @@
+{
+  "id": "zigbee2mqtt",
+  "name": "Zigbee2MQTT",
+  "category": "Domotique",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/zigbee2mqtt.png",
+  "port": 8098,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tes appareils Zigbee sans passerelle",
+  "description": "Pilote ampoules, prises et capteurs Zigbee avec une clé USB, sans le pont du fabricant. Fonctionne avec Home Assistant.",
+  "notes": "Branche ta clé Zigbee avant l'installation. Si elle n'est pas sur /dev/ttyUSB0, corrige la ligne devices dans la configuration avancée.",
+  "compose": "services:\n  zigbee2mqtt:\n    image: koenkk/zigbee2mqtt:latest\n    container_name: zigbee2mqtt\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"8098:8080\"\n    volumes:\n      - {{APPDATA}}/data:/app/data\n      - /run/udev:/run/udev:ro\n    devices:\n      - /dev/ttyUSB0:/dev/ttyACM0\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Your Zigbee devices without a hub",
+      "description": "Control Zigbee bulbs, plugs and sensors with a USB stick, without the vendor's bridge. Works with Home Assistant.",
+      "notes": "Plug in your Zigbee stick before installing. If it is not on /dev/ttyUSB0, fix the devices line in the advanced configuration."
+    }
+  }
+}

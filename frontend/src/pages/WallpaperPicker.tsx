@@ -21,7 +21,7 @@ export function WallpaperPicker() {
     setBusy(true);
     const fd = new FormData();
     fd.append("file", f);
-    try { await api.upload("/api/me/wallpaper", fd); bump(); await set("custom"); toast(t("Nouveau fond d'écran ✨"), "good"); }
+    try { await api.upload("/api/me/wallpaper", fd); bump(); await set("custom"); toast(t("Fond d'écran changé"), "good"); }
     catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }
   };
 

@@ -1,0 +1,22 @@
+{
+  "id": "ittools",
+  "name": "IT-Tools",
+  "category": "Développement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/it-tools.png",
+  "port": 8095,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Les petits outils du quotidien",
+  "description": "Plus de 80 outils pratiques : générateur de mots de passe, QR codes, conversions, encodage, calculs réseau…",
+  "compose": "services:\n  ittools:\n    image: corentinth/it-tools:latest\n    container_name: ittools\n    restart: unless-stopped\n    ports:\n      - \"8095:80\"\n",
+  "minRam": 64,
+  "i18n": {
+    "en": {
+      "tagline": "Everyday handy tools",
+      "description": "80+ handy tools: password generator, QR codes, conversions, encoding, network calculators…"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "heimdall",
+  "name": "Heimdall",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/heimdall.png",
+  "port": 8091,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tes liens favoris, joliment",
+  "description": "Page d'accueil simple avec une tuile pour chacun de tes services et sites.",
+  "compose": "services:\n  heimdall:\n    image: lscr.io/linuxserver/heimdall:latest\n    container_name: heimdall\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8091:80\"\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "Your favourite links, nicely",
+      "description": "Simple start page with a tile for each of your services and sites."
+    }
+  }
+}

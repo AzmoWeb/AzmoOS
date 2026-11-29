@@ -1,0 +1,24 @@
+{
+  "id": "gotify",
+  "name": "Gotify",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gotify.png",
+  "port": 8101,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Serveur de notifications",
+  "description": "Reçois en direct les messages de tes scripts et applications sur l'application Android ou le navigateur.",
+  "notes": "Identifiants par défaut : admin / admin.",
+  "compose": "services:\n  gotify:\n    image: gotify/server:latest\n    container_name: gotify\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"8101:80\"\n    volumes:\n      - {{APPDATA}}/data:/app/data\n",
+  "minRam": 64,
+  "i18n": {
+    "en": {
+      "tagline": "Notification server",
+      "description": "Receive messages from your scripts and apps live in the Android app or the browser.",
+      "notes": "Default login: admin / admin."
+    }
+  }
+}

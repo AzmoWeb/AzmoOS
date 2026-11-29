@@ -11,11 +11,23 @@ import { ago, dateTime } from "../lib/format";
 import { t, tServer } from "../lib/i18n";
 import { weekdays } from "./BackupSchedules";
 
+// Le serveur peut renvoyer null pour une liste vide (ancienne version, config vierge) : on normalise.
+function normalize(r: AppUpdatesResponse): AppUpdatesResponse {
+  const st = r.settings ?? ({} as AppUpdateSettings);
+  return {
+    ...r,
+    apps: r.apps ?? [],
+    current: r.current ?? "",
+    settings: { ...st, frequency: st.frequency ?? "daily", hour: st.hour ?? 4, weekday: st.weekday ?? 0, exclude: st.exclude ?? [], history: st.history ?? [] },
+  };
+}
+
 export function AppAutoUpdates() {
   const { toast } = useUI();
-  const data = usePoll(() => api.get<AppUpdatesResponse>("/api/app-updates"), 5000);
+  const data = usePoll(async () => normalize(await api.get<AppUpdatesResponse>("/api/app-updates")), 5000);
   const [cfg, setCfg] = useState<AppUpdateSettings | null>(null);
   useEffect(() => { if (data.data && !cfg) setCfg(data.data.settings); }, [data.data, cfg]);
+  if (data.error && !data.data) return null;
   if (!data.data || !cfg) return <Card title={t("Mises à jour automatiques des applications")} icon={<Boxes />}><Loading /></Card>;
   const d = data.data;
 

@@ -1,0 +1,21 @@
+{
+  "id": "overseerr",
+  "name": "Overseerr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/overseerr.png",
+  "port": 5055,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Demandes de films et séries (Plex)",
+  "description": "Ta famille demande un film ou une série, Overseerr l'envoie à Radarr ou Sonarr. Fait pour Plex.",
+  "compose": "services:\n  overseerr:\n    image: lscr.io/linuxserver/overseerr:latest\n    container_name: overseerr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"5055:5055\"\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Movie and show requests (Plex)",
+      "description": "Your family requests a movie or show, Overseerr sends it to Radarr or Sonarr. Built for Plex."
+    }
+  }
+}

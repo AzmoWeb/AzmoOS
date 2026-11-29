@@ -20,7 +20,7 @@ export function Security() {
 
   const toggleFw = async (on: boolean) => {
     if (on && !(await confirm({ title: t("Activer le pare-feu ?"), confirm: t("Activer"), body: t("Seules l'interface Azmo OS et SSH resteront ouvertes, plus les ports que tu autoriseras. Les applications Docker gardent leurs propres ports.") }))) return;
-    try { await api.post(`/api/firewall/${on ? "enable" : "disable"}`); toast(on ? t("Pare-feu activé 🛡️") : t("Pare-feu désactivé"), on ? "good" : "info"); fw.reload(); }
+    try { await api.post(`/api/firewall/${on ? "enable" : "disable"}`); toast(on ? t("Pare-feu activé") : t("Pare-feu désactivé"), on ? "good" : "info"); fw.reload(); }
     catch (e) { toast((e as Error).message, "bad"); }
   };
   const toggleSSH = async (on: boolean) => {
@@ -35,7 +35,7 @@ export function Security() {
     : !fw.data.active ? t("Active le pare-feu ci-dessous : il bloque les connexions indésirables.")
     : !status.user?.totp ? t("Active la double authentification : c'est la meilleure protection pour ton compte.")
     : settings.data?.ssh.active ? t("Pare-feu et double authentification actifs. Pense à désactiver SSH si tu ne t'en sers pas.")
-    : t("Pare-feu actif, double authentification activée, SSH fermé. 👌");
+    : t("Pare-feu actif, double authentification activée, SSH fermé.");
 
   return (
     <>
@@ -83,7 +83,7 @@ export function Security() {
             <div style={{ marginTop: 14 }}>
               <b style={{ fontSize: 14.5 }}>{t("Accéder à ton Pi depuis l'extérieur")}</b>
               <p className="small muted" style={{ margin: "4px 0 12px" }}>{t("N'ouvre jamais directement les ports de ta box. Utilise plutôt un VPN, c'est plus sûr :")}</p>
-              <div className="row"><Link to="/store" className="btn sm">{t("🔗 Tailscale (le plus simple)")}</Link><Link to="/store" className="btn sm">{t("🛡️ WireGuard")}</Link></div>
+              <div className="row"><Link to="/store" className="btn sm">{t("Tailscale (le plus simple)")}</Link><Link to="/store" className="btn sm">{t("WireGuard")}</Link></div>
             </div>
           </Card>
         </div>

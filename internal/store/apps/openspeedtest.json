@@ -1,0 +1,22 @@
+{
+  "id": "openspeedtest",
+  "name": "OpenSpeedTest",
+  "category": "Supervision",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/openspeedtest.png",
+  "port": 3006,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Teste le débit de ton réseau",
+  "description": "Mesure la vitesse entre ton appareil et ton Pi, pour vérifier ton Wi-Fi ou ton câble.",
+  "compose": "services:\n  openspeedtest:\n    image: openspeedtest/latest:latest\n    container_name: openspeedtest\n    restart: unless-stopped\n    ports:\n      - \"3006:3000\"\n",
+  "minRam": 64,
+  "i18n": {
+    "en": {
+      "tagline": "Test your network speed",
+      "description": "Measure the speed between your device and your Pi, to check your Wi-Fi or cable."
+    }
+  }
+}

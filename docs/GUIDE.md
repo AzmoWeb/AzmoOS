@@ -56,6 +56,34 @@ retrouve telle quelle.
 Explorateur de `/DATA` : envoi par glisser-déposer (avec barre de progression), téléchargement,
 aperçu, renommage, déplacement, suppression. Raccourcis vers Films, Séries, Musique, Photos, Documents…
 
+### Modifier un fichier texte
+
+Clique sur un fichier texte (`.txt`, `.conf`, `.yml`, `.env`, `.sh`, `.json`…) : il s'ouvre dans l'**éditeur**,
+avec numéros de ligne. **Ctrl+S** enregistre, **Échap** ferme. Les droits et le propriétaire du fichier sont conservés,
+et si le fichier a été modifié ailleurs pendant que tu l'avais ouvert, Azmo OS refuse d'écraser l'autre version.
+**Nouveau fichier** crée un fichier vide et l'ouvre directement.
+
+### Mode root : accéder à tout le système (comme `sudo -i`)
+
+Par défaut, le gestionnaire de fichiers est limité à `/DATA`. Pour toucher aux fichiers du système
+(`/etc`, `/home`, `/opt`, `/var/log`, `/boot/firmware`…), un **administrateur** peut passer en root :
+
+1. Dans **Fichiers**, clique sur l'onglet **Système (/) · root**.
+2. Une fenêtre affiche `sudo -i` : entre **ton mot de passe** (et ton code de double authentification si elle est activée).
+3. Tu vois maintenant tout le Pi depuis `/`, et tu peux ouvrir, modifier, créer, renommer ou supprimer n'importe quel fichier.
+
+Garde-fous :
+
+- le mode root dure **15 minutes** puis se ferme tout seul (bouton **Quitter le mode root** pour le fermer avant) ;
+- il ne vaut que pour **l'appareil** où tu l'as activé : ton téléphone, lui, reste limité à `/DATA` ;
+- un bandeau rouge reste affiché tant qu'il est actif, et l'éditeur rappelle que tu modifies un fichier système ;
+- chaque action (activation, modification, suppression…) est notée dans le **Journal**, catégorie Sécurité ;
+- les dossiers de premier niveau (`/etc`, `/usr`, `/home`…) ne peuvent pas être supprimés depuis l'interface ;
+- les membres (non administrateurs) n'y ont jamais accès ; 8 mauvais mots de passe bloquent l'adresse 5 minutes.
+
+> ⚠️ Une erreur dans un fichier comme `/etc/fstab` ou `/boot/firmware/config.txt` peut empêcher le Pi de démarrer.
+> Fais une copie du fichier (Télécharger) avant de le modifier.
+
 ## Disques & partages (NAS)
 
 ### Utiliser un disque USB

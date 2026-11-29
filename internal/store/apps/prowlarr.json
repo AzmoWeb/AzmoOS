@@ -1,0 +1,22 @@
+{
+  "id": "prowlarr",
+  "name": "Prowlarr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png",
+  "port": 9696,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tous tes indexeurs au même endroit",
+  "description": "Gère les indexeurs torrent et Usenet une seule fois et les partage avec Sonarr, Radarr, Lidarr et Readarr.",
+  "compose": "services:\n  prowlarr:\n    image: lscr.io/linuxserver/prowlarr:latest\n    container_name: prowlarr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"9696:9696\"\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "All your indexers in one place",
+      "description": "Manage torrent and Usenet indexers once and share them with Sonarr, Radarr, Lidarr and Readarr."
+    }
+  }
+}

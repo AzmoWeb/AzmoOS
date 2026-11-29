@@ -1,0 +1,22 @@
+{
+  "id": "wordpress",
+  "name": "WordPress",
+  "category": "Développement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wordpress.png",
+  "port": 8107,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Ton site ou ton blog",
+  "description": "Le CMS le plus utilisé au monde, avec sa base de données MariaDB, prêt en un clic.",
+  "compose": "services:\n  wordpress:\n    image: wordpress:latest\n    container_name: wordpress\n    restart: unless-stopped\n    environment:\n      - WORDPRESS_DB_HOST=wordpress-db\n      - WORDPRESS_DB_USER=wordpress\n      - WORDPRESS_DB_PASSWORD=azmoos-wp\n      - WORDPRESS_DB_NAME=wordpress\n    ports:\n      - \"8107:80\"\n    volumes:\n      - {{APPDATA}}/html:/var/www/html\n    depends_on:\n      - wordpress-db\n  wordpress-db:\n    image: mariadb:11\n    container_name: wordpress-db\n    restart: unless-stopped\n    environment:\n      - MARIADB_DATABASE=wordpress\n      - MARIADB_USER=wordpress\n      - MARIADB_PASSWORD=azmoos-wp\n      - MARIADB_RANDOM_ROOT_PASSWORD=1\n    volumes:\n      - {{APPDATA}}/db:/var/lib/mysql\n",
+  "minRam": 1024,
+  "i18n": {
+    "en": {
+      "tagline": "Your website or blog",
+      "description": "The world's most used CMS, with its MariaDB database, ready in one click."
+    }
+  }
+}

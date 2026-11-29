@@ -5,10 +5,10 @@ import { t } from "./i18n";
 export function greeting(name: string): string {
   const h = new Date().getHours();
   const first = name.split(" ")[0];
-  if (h < 5) return t("Encore debout, {0} ? 🌙", first);
-  if (h < 12) return t("Bonjour {0} ☀️", first);
-  if (h < 18) return t("Bon après-midi {0} 👋", first);
-  return t("Bonsoir {0} 🌆", first);
+  if (h < 5) return t("Bonne nuit, {0}", first);
+  if (h < 12) return t("Bonjour, {0}", first);
+  if (h < 18) return t("Bon après-midi, {0}", first);
+  return t("Bonsoir, {0}", first);
 }
 
 export type Mood = "good" | "warn" | "bad";
@@ -25,7 +25,7 @@ export function health(s: SystemStats): Health {
   const disk = s.disks[0] ? (s.disks[0].used / s.disks[0].total) * 100 : 0;
   const throttled = s.throttled && s.throttled !== "0x0";
   if (s.temp >= 80 || throttled)
-    return { mood: "bad", title: t("Ton Pi a trop chaud 🥵"), detail: t("Il ralentit pour se protéger. Un ventilateur ou un boîtier mieux aéré l'aiderait beaucoup.") };
+    return { mood: "bad", title: t("Température élevée"), detail: t("Il ralentit pour se protéger. Un ventilateur ou un boîtier mieux aéré l'aiderait beaucoup.") };
   if (disk >= 92)
     return { mood: "bad", title: t("Le stockage est presque plein"), detail: t("Libère un peu de place ou branche un disque externe pour éviter les soucis.") };
   if (mem >= 92)
@@ -33,9 +33,9 @@ export function health(s: SystemStats): Health {
   if (s.temp >= 70)
     return { mood: "warn", title: t("Il commence à faire chaud"), detail: t("{0} °C : rien de grave, mais garde un œil sur la ventilation.", s.temp.toFixed(0)) };
   if (s.cpu >= 85)
-    return { mood: "warn", title: t("Ton Pi travaille dur 💪"), detail: t("Le processeur est très sollicité en ce moment.") };
+    return { mood: "warn", title: t("Charge élevée"), detail: t("Le processeur est très sollicité en ce moment.") };
   const temp = s.temp ? t(", au frais à {0} °C", s.temp.toFixed(0)) : "";
-  return { mood: "good", title: t("Tout roule ✨"), detail: t("Ton serveur est en pleine forme{0}.", temp) };
+  return { mood: "good", title: t("Système opérationnel"), detail: t("Ton serveur est en pleine forme{0}.", temp) };
 }
 
 export function tempMood(t: number): Mood {

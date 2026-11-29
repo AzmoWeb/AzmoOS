@@ -1,0 +1,22 @@
+{
+  "id": "glances",
+  "name": "Glances",
+  "category": "Supervision",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/glances.png",
+  "port": 61208,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tout ce qui se passe sur ton Pi",
+  "description": "Moniteur système détaillé dans le navigateur : processus, disques, réseau, capteurs, conteneurs.",
+  "compose": "services:\n  glances:\n    image: nicolargo/glances:latest-full\n    container_name: glances\n    restart: unless-stopped\n    environment:\n      - GLANCES_OPT=-w\n      - TZ={{TZ}}\n    ports:\n      - \"61208:61208\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n      - /etc/os-release:/etc/os-release:ro\n    pid: host\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "Everything happening on your Pi",
+      "description": "Detailed system monitor in the browser: processes, disks, network, sensors, containers."
+    }
+  }
+}

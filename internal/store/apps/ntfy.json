@@ -1,0 +1,22 @@
+{
+  "id": "ntfy",
+  "name": "ntfy",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ntfy.png",
+  "port": 8100,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Notifications vers ton téléphone",
+  "description": "Envoie des notifications push à ton téléphone depuis un script ou une application, avec un simple appel HTTP.",
+  "compose": "services:\n  ntfy:\n    image: binwiederhier/ntfy:latest\n    container_name: ntfy\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"8100:80\"\n    volumes:\n      - {{APPDATA}}/cache:/var/cache/ntfy\n      - {{APPDATA}}/etc:/etc/ntfy\n    command: serve\n",
+  "minRam": 64,
+  "i18n": {
+    "en": {
+      "tagline": "Notifications to your phone",
+      "description": "Send push notifications to your phone from a script or app, with a simple HTTP call."
+    }
+  }
+}

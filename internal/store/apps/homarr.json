@@ -1,0 +1,21 @@
+{
+  "id": "homarr",
+  "name": "Homarr",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/homarr.png",
+  "port": 7575,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Page d'accueil personnalisable",
+  "description": "Tableau de bord par glisser-déposer pour tes services, avec intégrations et widgets.",
+  "compose": "services:\n  homarr:\n    image: ghcr.io/homarr-labs/homarr:latest\n    container_name: homarr\n    restart: unless-stopped\n    environment:\n      - SECRET_ENCRYPTION_KEY={{SECRET}}\n    ports:\n      - \"7575:7575\"\n    volumes:\n      - {{APPDATA}}/appdata:/appdata\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Customisable start page",
+      "description": "Drag-and-drop dashboard for your services, with integrations and widgets."
+    }
+  }
+}

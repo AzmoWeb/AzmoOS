@@ -1,0 +1,21 @@
+{
+  "id": "stirlingpdf",
+  "name": "Stirling PDF",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/stirling-pdf.png",
+  "port": 8094,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "La boîte à outils PDF",
+  "description": "Fusionner, découper, compresser, convertir, signer ou passer un PDF à l'OCR, sans rien envoyer sur Internet.",
+  "compose": "services:\n  stirlingpdf:\n    image: stirlingtools/stirling-pdf:latest\n    container_name: stirlingpdf\n    restart: unless-stopped\n    environment:\n      - DOCKER_ENABLE_SECURITY=false\n      - LANGS=fr_FR\n    ports:\n      - \"8094:8080\"\n    volumes:\n      - {{APPDATA}}/configs:/configs\n      - {{APPDATA}}/tessdata:/usr/share/tessdata\n",
+  "minRam": 1024,
+  "i18n": {
+    "en": {
+      "tagline": "The PDF toolbox",
+      "description": "Merge, split, compress, convert, sign or OCR a PDF, without sending anything to the Internet."
+    }
+  }
+}

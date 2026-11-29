@@ -1,0 +1,23 @@
+{
+  "id": "wallabag",
+  "name": "Wallabag",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wallabag.png",
+  "port": 8103,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Lire plus tard",
+  "description": "Sauvegarde les articles du web pour les lire plus tard, sans publicité, sur tous tes appareils.",
+  "notes": "Identifiants par défaut : wallabag / wallabag.",
+  "compose": "services:\n  wallabag:\n    image: wallabag/wallabag:latest\n    container_name: wallabag\n    restart: unless-stopped\n    environment:\n      - SYMFONY__ENV__DOMAIN_NAME=http://localhost:8103\n    ports:\n      - \"8103:80\"\n    volumes:\n      - {{APPDATA}}/data:/var/www/wallabag/data\n      - {{APPDATA}}/images:/var/www/wallabag/web/assets/images\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Read it later",
+      "description": "Save web articles to read later, ad-free, on all your devices.",
+      "notes": "Default login: wallabag / wallabag."
+    }
+  }
+}

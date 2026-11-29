@@ -101,6 +101,26 @@ curl -fsSL https://raw.githubusercontent.com/AzmoWeb/AzmoOS/main/scripts/install
 - État du service : `sudo systemctl status azmoos`
 - Journaux en direct : `sudo journalctl -u azmoos -f`
 
+## Mettre à jour Azmo OS
+
+Azmo OS s'installe depuis les **releases GitHub** (les versions publiées, par exemple `v0.5.0`).
+Une modification n'arrive sur ton Pi qu'une fois publiée dans une release.
+
+**Depuis l'interface** : *Mises à jour* → *Rechercher*, puis **Installer** quand une nouvelle version est proposée.
+
+**En SSH** (marche toujours, même si l'interface a un souci) : relance simplement la commande d'installation.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AzmoWeb/AzmoOS/main/scripts/install.sh | sudo bash
+```
+
+Elle remplace le programme et l'interface par la dernière version, puis redémarre le service.
+**Tes comptes, tes réglages, tes applications et tes fichiers sont conservés** : elle ne repose pas les questions.
+Pour une version précise : `curl -fsSL … | sudo AZMO_VERSION=v0.5.0 bash`.
+
+Vérifier la version installée : `azmod -version`. Après la mise à jour, recharge la page du navigateur
+(**Ctrl+F5**, ou **Cmd+Maj+R** sur Mac) pour être sûr d'avoir la nouvelle interface.
+
 ## Gérer les comptes en ligne de commande
 
 Depuis une session SSH sur le Pi :

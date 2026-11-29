@@ -1,0 +1,21 @@
+{
+  "id": "n8n",
+  "name": "n8n",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/n8n.png",
+  "port": 5678,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Automatise tout",
+  "description": "Relie tes applications et services avec des workflows visuels : plus de 400 intégrations.",
+  "compose": "services:\n  n8n:\n    image: n8nio/n8n:latest\n    container_name: n8n\n    restart: unless-stopped\n    environment:\n      - GENERIC_TIMEZONE={{TZ}}\n      - TZ={{TZ}}\n      - N8N_SECURE_COOKIE=false\n    ports:\n      - \"5678:5678\"\n    volumes:\n      - {{APPDATA}}/data:/home/node/.n8n\n",
+  "minRam": 1024,
+  "i18n": {
+    "en": {
+      "tagline": "Automate everything",
+      "description": "Connect your apps and services with visual workflows: 400+ integrations."
+    }
+  }
+}

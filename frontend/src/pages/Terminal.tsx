@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Terminal as XTerm } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import "@xterm/xterm/css/xterm.css";
-import { RotateCw, Plus, Minus, ShieldAlert, TerminalSquare } from "lucide-react";
+import { RotateCw, Plus, Minus, ShieldAlert, TerminalSquare, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { TerminalInfo } from "../api/types";
@@ -11,9 +11,9 @@ import { Badge, Button, Callout, Card, Dot, Empty, Loading, PageHead } from "../
 import { t } from "../lib/i18n";
 
 const theme = {
-  background: "#0d0b12", foreground: "#e8e3f3", cursor: "#ff8a65", cursorAccent: "#0d0b12", selectionBackground: "#8b7bff55",
-  black: "#1f1b29", red: "#f2706b", green: "#5fd39a", yellow: "#f6b44b", blue: "#8b7bff", magenta: "#c07cf0", cyan: "#5ccfe6", white: "#e8e3f3",
-  brightBlack: "#6f6782", brightRed: "#ff8a85", brightGreen: "#7ee6b0", brightYellow: "#ffd07a", brightBlue: "#a99cff", brightMagenta: "#d6a0ff", brightCyan: "#8be3f2", brightWhite: "#ffffff",
+  background: "#0a0c0f", foreground: "#e3e6ea", cursor: "#e3e6ea", cursorAccent: "#0a0c0f", selectionBackground: "#4c8dff55",
+  black: "#1d2128", red: "#ef5d5d", green: "#3ecf8e", yellow: "#f0b429", blue: "#4c8dff", magenta: "#b083f0", cyan: "#39c5cf", white: "#d4d8de",
+  brightBlack: "#5c6370", brightRed: "#ff7b7b", brightGreen: "#5fe0a5", brightYellow: "#ffcb52", brightBlue: "#79aaff", brightMagenta: "#c9a4ff", brightCyan: "#64d8e0", brightWhite: "#ffffff",
 };
 
 type State = "connecting" | "open" | "closed";
@@ -91,7 +91,7 @@ export function TerminalPage() {
   if (!info.data.enabled) return (
     <>
       <PageHead title={t("Terminal")} />
-      <Card><Empty emoji="🔒" title={t("Le terminal web est désactivé")} action={<Link to="/security" className="btn primary">{t("Ouvrir Sécurité")}</Link>}>{t("Un administrateur peut l'activer depuis la page Sécurité.")}</Empty></Card>
+      <Card><Empty icon={<Lock />} title={t("Le terminal web est désactivé")} action={<Link to="/security" className="btn primary">{t("Ouvrir Sécurité")}</Link>}>{t("Un administrateur peut l'activer depuis la page Sécurité.")}</Empty></Card>
     </>
   );
   const acc = info.data.account;

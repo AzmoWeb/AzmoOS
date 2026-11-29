@@ -1,0 +1,23 @@
+{
+  "id": "kopia",
+  "name": "Kopia",
+  "category": "Sauvegarde",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/kopia.png",
+  "port": 51515,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Sauvegardes chiffrées et dédupliquées",
+  "description": "Sauvegarde tes dossiers vers un disque, un NAS ou le cloud (S3, B2, Google Drive…), avec chiffrement et versions.",
+  "notes": "Identifiants : admin / azmoos-kopia. Tes données sont visibles en lecture seule dans /data.",
+  "compose": "services:\n  kopia:\n    image: kopia/kopia:latest\n    container_name: kopia\n    restart: unless-stopped\n    environment:\n      - KOPIA_PASSWORD=azmoos-kopia\n      - TZ={{TZ}}\n    ports:\n      - \"51515:51515\"\n    volumes:\n      - {{APPDATA}}/config:/app/config\n      - {{APPDATA}}/cache:/app/cache\n      - {{APPDATA}}/logs:/app/logs\n      - {{DATA}}:/data:ro\n      - {{DATA}}/Backups:/repository\n    command: server start --insecure --address=0.0.0.0:51515 --server-username=admin --server-password=azmoos-kopia --without-password\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Encrypted, deduplicated backups",
+      "description": "Back up your folders to a disk, a NAS or the cloud (S3, B2, Google Drive…), with encryption and versioning.",
+      "notes": "Login: admin / azmoos-kopia. Your data is available read-only in /data."
+    }
+  }
+}

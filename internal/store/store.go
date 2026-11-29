@@ -2,7 +2,9 @@
 package store
 
 import (
+	"crypto/rand"
 	"embed"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -133,9 +135,18 @@ func (s *Store) Installed() []App {
 	return out
 }
 
-// Render remplace les variables du modèle compose.
+// randomSecret renvoie une clé aléatoire de 64 caractères hexadécimaux.
+func randomSecret() string {
+	b := make([]byte, 32)
+	_, _ = rand.Read(b)
+	return hex.EncodeToString(b)
+}
+
+// Render remplace les variables du modèle compose. {{SECRET}} devient une clé
+// aléatoire propre à chaque installation (jamais la même d'un Pi à l'autre).
 func (s *Store) Render(tpl, id string) string {
 	return strings.NewReplacer(
+		"{{SECRET}}", randomSecret(),
 		"{{APPDATA}}", filepath.Join(s.dataDir, "AppData", id),
 		"{{DATA}}", s.dataDir,
 		"{{TZ}}", s.tz,

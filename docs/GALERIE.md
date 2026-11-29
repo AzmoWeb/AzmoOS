@@ -103,6 +103,18 @@ Sur un Raspberry Pi, le modèle, la température et le bridage s'affichent aussi
 
 <img src="images/fichiers-films.webp" alt="Fichiers" width="100%">
 
+### Passer en root (comme sudo -i)
+
+<img src="images/fichiers-sudo.webp" alt="Passer en root (comme sudo -i)" width="100%">
+
+### Mode root : tout le système de fichiers
+
+<img src="images/fichiers-root.webp" alt="Mode root : tout le système de fichiers" width="100%">
+
+### Éditeur de fichiers (en root)
+
+<img src="images/editeur-root.webp" alt="Éditeur de fichiers (en root)" width="100%">
+
 ### Conteneurs
 
 <img src="images/conteneurs.webp" alt="Conteneurs" width="100%">

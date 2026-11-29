@@ -1,0 +1,24 @@
+{
+  "id": "linkding",
+  "name": "Linkding",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/linkding.png",
+  "port": 9090,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tes favoris, rangés",
+  "description": "Gestionnaire de marque-pages minimaliste avec tags, recherche, archivage et extension de navigateur.",
+  "notes": "Identifiants : admin / azmoos-links.",
+  "compose": "services:\n  linkding:\n    image: sissbruecker/linkding:latest\n    container_name: linkding\n    restart: unless-stopped\n    environment:\n      - LD_SUPERUSER_NAME=admin\n      - LD_SUPERUSER_PASSWORD=azmoos-links\n    ports:\n      - \"9090:9090\"\n    volumes:\n      - {{APPDATA}}/data:/etc/linkding/data\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "Your bookmarks, organised",
+      "description": "Minimal bookmark manager with tags, search, archiving and a browser extension.",
+      "notes": "Login: admin / azmoos-links."
+    }
+  }
+}

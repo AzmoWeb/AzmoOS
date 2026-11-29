@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowLeft, Wifi, Lock, Check, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowLeft, Wifi, Lock, Check, Sparkles, ShieldCheck, UserRound, Cpu, LayoutGrid } from "lucide-react";
 import { api } from "../api/client";
 import type { Hardware, Status, WiFi } from "../api/types";
 import { Button, Field, Input, PasswordInput, PasswordMeter, Spinner, Callout, Badge } from "../components/ui";
@@ -11,7 +11,7 @@ import { t } from "../lib/i18n";
 function LangPicker() {
   return (
     <div className="lang-pick">
-      {languages.map((l) => <button type="button" key={l.id} className={lang() === l.id ? "active" : ""} onClick={() => setLang(l.id)}>{l.flag} {l.label}</button>)}
+      {languages.map((l) => <button type="button" key={l.id} className={lang() === l.id ? "active" : ""} onClick={() => setLang(l.id)}>{l.label}</button>)}
     </div>
   );
 }
@@ -45,7 +45,7 @@ export function Login({ status, onDone }: { status: Status; onDone: () => void }
   if (needCode) return (
     <div className="auth">
       <form className="card auth-card" onSubmit={submit} style={{ padding: 34 }}>
-        <div style={{ fontSize: 52, textAlign: "center", lineHeight: 1, marginBottom: 14 }}>🔐</div>
+        <div className="auth-icon"><ShieldCheck /></div>
         <h1>{t("Encore une étape")}</h1>
         <p className="lead">{recovery ? t("Saisis un de tes codes de secours.") : t("Saisis le code à 6 chiffres affiché par ton application d'authentification.")}</p>
         <Field label={recovery ? t("Code de secours") : t("Code de vérification")}>
@@ -68,7 +68,7 @@ export function Login({ status, onDone }: { status: Status; onDone: () => void }
     <div className="auth">
       <form className="card auth-card" onSubmit={submit} style={{ padding: 34 }}>
         <img className="auth-logo" src="/logo.svg" alt="" />
-        <h1>{t("Content de te revoir")} <span className="wave">👋</span></h1>
+        <h1>{t("Content de te revoir")}</h1>
         <p className="lead">{t("Connecte-toi à")} <b>{status.hostname}</b> {t("pour retrouver ton serveur.")}</p>
         <Field label={t("Nom d'utilisateur")}>
           <Input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" autoFocus required />
@@ -153,11 +153,11 @@ export function Setup({ status, onDone }: { status: Status; onDone: () => void }
         {step === 0 && (
           <div className="page">
             <img className="auth-logo" src="/logo.svg" alt="" />
-            <h1>{t("Bienvenue sur Azmo OS")} <span className="wave">👋</span></h1>
+            <h1>{t("Bienvenue sur Azmo OS")}</h1>
             <p className="lead">{t("Ton serveur personnel est presque prêt. On va le configurer ensemble, ça prend moins de deux minutes.")}</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 26px", display: "grid", gap: 12 }}>
-              {[["🔐", "Créer ton compte"], ["🍓", "Donner un nom à ton Pi"], ["🚀", "Installer tes premières apps"]].map(([e, t]) => (
-                <li key={t} className="row" style={{ gap: 14 }}><span style={{ fontSize: 22 }}>{e}</span><b style={{ fontWeight: 600 }}>{t}</b></li>
+              {([[<UserRound key="u" />, t("Créer ton compte")], [<Cpu key="c" />, t("Donner un nom à ton Pi")], [<LayoutGrid key="l" />, t("Installer tes premières apps")]] as const).map(([icon, label]) => (
+                <li key={label} className="onboard-step"><span>{icon}</span><b>{label}</b></li>
               ))}
             </ul>
             <Button variant="primary" size="lg" block onClick={() => setStep(1)}>{t("C'est parti")} <ArrowRight /></Button>
@@ -226,7 +226,7 @@ export function Setup({ status, onDone }: { status: Status; onDone: () => void }
             <h1>{t("Tout est prêt !")}</h1>
             <p className="lead">{t("Ton serveur Azmo OS t'attend. Commence par installer une application depuis l'App Store : Jellyfin pour tes films, Home Assistant pour ta maison…")}</p>
             <Button variant="primary" size="lg" block onClick={onDone}>{t("Découvrir mon tableau de bord")} <ArrowRight /></Button>
-            <div className="made-by">{t("Made with ❤️ by")} <b>Azmo</b></div>
+            <div className="made-by">{t("Made by")} <b>Azmo</b></div>
           </div>
         )}
       </div>

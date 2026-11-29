@@ -1,5 +1,23 @@
 # Journal des versions
 
+## v0.5.0 — « Pro »
+
+- **Nouvelle apparence, plus sobre et professionnelle** : palette graphite neutre avec un seul accent bleu,
+  police Inter, coins moins arrondis, plus de dégradés ni d'effets de lueur, emojis retirés de l'interface,
+  icônes de sections en couleurs unies, fonds d'écran discrets, terminal aux couleurs assorties.
+- **Mode root (comme `sudo -i`)** : un administrateur retape son mot de passe (et son code 2FA) pour accéder à tout
+  le système de fichiers pendant 15 minutes, sur cet appareil seulement ; bandeau d'avertissement, chaque action
+  journalisée, dossiers système de premier niveau protégés contre la suppression.
+- **Éditeur de fichiers texte** dans le navigateur : numéros de ligne, Ctrl+S, droits et propriétaire conservés,
+  liens symboliques respectés, protection contre l'écrasement d'une modification faite ailleurs ; bouton « Nouveau fichier ».
+- **App Store : 84 applications** (contre 25) : suite *arr (Sonarr, Radarr, Lidarr, Readarr, Bazarr, Prowlarr…),
+  Emby, Audiobookshelf, Kavita, Komga, PhotoPrism, Stirling PDF, Mealie, n8n, Netdata, Zigbee2MQTT, ESPHome,
+  Homebridge, WordPress… ; nouvelles catégories Productivité et Supervision ; clés secrètes générées pour chaque installation.
+- Corrigé : la page **Mises à jour** pouvait s'afficher toute noire. Une page qui plante affiche désormais
+  le message d'erreur et un bouton « Recharger » au lieu d'un écran vide.
+- Corrigé : les textes de l'écran d'accueil de l'assistant n'étaient pas traduits en anglais.
+- Documentation : procédure de mise à jour d'un Pi déjà installé.
+
 ## v0.4.0 — « À ta façon »
 
 - **Widgets personnalisables** : bouton « Personnaliser » sur le bureau pour ajouter, retirer et déplacer les widgets

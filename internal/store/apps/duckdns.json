@@ -1,0 +1,24 @@
+{
+  "id": "duckdns",
+  "name": "DuckDNS",
+  "category": "Réseau",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/duckdns.png",
+  "port": 0,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Une adresse fixe pour ta box",
+  "description": "Met à jour automatiquement ton nom de domaine gratuit DuckDNS quand ton IP publique change.",
+  "notes": "Renseigne SUBDOMAINS et TOKEN (donnés sur duckdns.org) dans la configuration avancée.",
+  "compose": "services:\n  duckdns:\n    image: lscr.io/linuxserver/duckdns:latest\n    container_name: duckdns\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n      - SUBDOMAINS=mon-sous-domaine\n      - TOKEN=ton-jeton-duckdns\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 32,
+  "i18n": {
+    "en": {
+      "tagline": "A fixed address for your router",
+      "description": "Automatically updates your free DuckDNS domain when your public IP changes.",
+      "notes": "Fill in SUBDOMAINS and TOKEN (from duckdns.org) in the advanced configuration."
+    }
+  }
+}

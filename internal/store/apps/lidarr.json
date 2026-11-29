@@ -1,0 +1,22 @@
+{
+  "id": "lidarr",
+  "name": "Lidarr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/lidarr.png",
+  "port": 8686,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Ta musique, automatiquement",
+  "description": "Suit tes artistes préférés et récupère leurs nouveaux albums, bien tagués et rangés.",
+  "compose": "services:\n  lidarr:\n    image: lscr.io/linuxserver/lidarr:latest\n    container_name: lidarr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8686:8686\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Music:/music\n      - {{DATA}}/Downloads:/downloads\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your music, automatically",
+      "description": "Follows your favourite artists and fetches their new albums, properly tagged and filed."
+    }
+  }
+}

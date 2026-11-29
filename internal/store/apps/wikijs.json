@@ -1,0 +1,21 @@
+{
+  "id": "wikijs",
+  "name": "Wiki.js",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wikijs.png",
+  "port": 3005,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Le wiki de la maison ou de l'équipe",
+  "description": "Wiki moderne en Markdown avec éditeur visuel, recherche et gestion des droits.",
+  "compose": "services:\n  wikijs:\n    image: lscr.io/linuxserver/wikijs:latest\n    container_name: wikijs\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"3005:3000\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{APPDATA}}/data:/data\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "A wiki for home or team",
+      "description": "Modern Markdown wiki with visual editor, search and permissions."
+    }
+  }
+}

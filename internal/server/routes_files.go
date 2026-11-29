@@ -8,12 +8,15 @@ import (
 	"strings"
 
 	"github.com/azmoweb/azmoos/internal/auth"
-	"github.com/azmoweb/azmoos/internal/events"
 )
 
 func (s *Server) routesFiles(handle routeFn) {
 	handle("GET /api/files", auth.PermFilesRead, func(w http.ResponseWriter, r *http.Request) {
-		entries, err := s.Files.List(r.URL.Query().Get("path"))
+		fs, okFS := s.fsFor(w, r)
+		if !okFS {
+			return
+		}
+		entries, err := fs.List(r.URL.Query().Get("path"))
 		if err != nil {
 			fail(w, 400, err)
 			return
@@ -27,6 +30,10 @@ func (s *Server) routesFiles(handle routeFn) {
 			fail(w, 400, err)
 			return
 		}
+		fs, okFS := s.fsFor(w, r)
+		if !okFS {
+			return
+		}
 		dir := r.URL.Query().Get("path")
 		n := 0
 		for {
@@ -37,13 +44,13 @@ func (s *Server) routesFiles(handle routeFn) {
 			if part.FormName() != "files" || part.FileName() == "" {
 				continue
 			}
-			if err := s.Files.SaveStream(dir, part.FileName(), part); err != nil {
+			if err := fs.SaveStream(dir, part.FileName(), part); err != nil {
 				fail(w, 400, err)
 				return
 			}
 			n++
 		}
-		s.log(r, events.Info, "files", strconv.Itoa(n)+" fichier(s) envoyé(s) dans "+dir)
+		s.fileLog(r, strconv.Itoa(n)+" fichier(s) envoyé(s) dans "+dir)
 		ok(w)
 	})
 	handle("POST /api/files/{op}", auth.PermFilesWrite, func(w http.ResponseWriter, r *http.Request) {
@@ -51,19 +58,32 @@ func (s *Server) routesFiles(handle routeFn) {
 		if !decode(w, r, &req) {
 			return
 		}
+		fs, okFS := s.fsFor(w, r)
+		if !okFS {
+			return
+		}
 		var err error
 		op := r.PathValue("op")
 		switch op {
 		case "mkdir":
-			err = s.Files.Mkdir(req.Path, req.Name)
+			if err = fs.Mkdir(req.Path, req.Name); err == nil {
+				s.fileLog(r, "Dossier créé : "+strings.TrimSuffix(req.Path, "/")+"/"+req.Name)
+			}
+		case "touch":
+			if err = fs.Touch(req.Path, req.Name); err == nil {
+				s.fileLog(r, "Fichier créé : "+strings.TrimSuffix(req.Path, "/")+"/"+req.Name)
+			}
 		case "rename":
-			err = s.Files.Rename(req.Path, req.Name)
+			if err = fs.Rename(req.Path, req.Name); err == nil {
+				s.fileLog(r, "Renommé : "+req.Path+" → "+req.Name)
+			}
 		case "move":
-			err = s.Files.Move(req.Path, req.To)
+			if err = fs.Move(req.Path, req.To); err == nil {
+				s.fileLog(r, "Déplacé : "+req.Path+" → "+req.To)
+			}
 		case "delete":
-			err = s.Files.Delete(req.Path)
-			if err == nil {
-				s.log(r, events.Info, "files", "Supprimé : "+req.Path)
+			if err = fs.Delete(req.Path); err == nil {
+				s.fileLog(r, "Supprimé : "+req.Path)
 			}
 		default:
 			err = errString("opération inconnue")
@@ -77,7 +97,11 @@ func (s *Server) routesFiles(handle routeFn) {
 }
 
 func (s *Server) fileDownload(w http.ResponseWriter, r *http.Request) {
-	p, err := s.Files.Resolve(r.URL.Query().Get("path"))
+	fs, okFS := s.fsFor(w, r)
+	if !okFS {
+		return
+	}
+	p, err := fs.Resolve(r.URL.Query().Get("path"))
 	if err != nil {
 		fail(w, 400, err)
 		return

@@ -1,0 +1,21 @@
+{
+  "id": "kavita",
+  "name": "Kavita",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/kavita.png",
+  "port": 5000,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Bibliothèque de livres, BD et mangas",
+  "description": "Lecteur en ligne pour tes ebooks, bandes dessinées et mangas, avec suivi de lecture par utilisateur.",
+  "compose": "services:\n  kavita:\n    image: jvmilazz0/kavita:latest\n    container_name: kavita\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"5000:5000\"\n    volumes:\n      - {{APPDATA}}/config:/kavita/config\n      - {{DATA}}/Media/Books:/books\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Library for books, comics and manga",
+      "description": "Web reader for your ebooks, comics and manga, with per-user reading progress."
+    }
+  }
+}

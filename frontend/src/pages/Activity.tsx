@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from "react";
-import { LogIn, Package, Settings, HardDrive, Wifi, ShieldAlert, FileText, Info } from "lucide-react";
+import { LogIn, Package, Settings, HardDrive, Wifi, ShieldAlert, FileText, Info, Leaf } from "lucide-react";
 import { api } from "../api/client";
 import type { AzmoEvent } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -27,7 +27,7 @@ export function Activity() {
       <PageHead title={t("Journal")} sub={t("Tout ce qui s'est passé sur ton serveur : qui s'est connecté, ce qui a été installé, modifié…")} />
       <div className="chips">{cats.map((c) => <button key={c.id} className={`chip ${cat === c.id ? "active" : ""}`} onClick={() => setCat(c.id)}>{c.label}</button>)}</div>
       {ev.error && !ev.data ? <ErrorBox error={ev.error} onRetry={ev.reload} /> : !ev.data ? <Loading /> : ev.data.length === 0 ? (
-        <Card><Empty emoji="🍃" title={t("Rien à signaler")}>{t("Aucun événement dans cette catégorie pour l'instant.")}</Empty></Card>
+        <Card><Empty icon={<Leaf />} title={t("Rien à signaler")}>{t("Aucun événement dans cette catégorie pour l'instant.")}</Empty></Card>
       ) : (
         <div className="card pad-0">
           <ul className="timeline">

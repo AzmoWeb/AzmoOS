@@ -1,0 +1,22 @@
+{
+  "id": "memos",
+  "name": "Memos",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/memos.png",
+  "port": 5230,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Notes rapides, façon fil d'actualité",
+  "description": "Prends des notes en Markdown aussi vite qu'un tweet, avec tags, recherche et partage.",
+  "compose": "services:\n  memos:\n    image: neosmemo/memos:stable\n    container_name: memos\n    restart: unless-stopped\n    ports:\n      - \"5230:5230\"\n    volumes:\n      - {{APPDATA}}/data:/var/opt/memos\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "Quick notes, timeline style",
+      "description": "Take Markdown notes as fast as a tweet, with tags, search and sharing."
+    }
+  }
+}
