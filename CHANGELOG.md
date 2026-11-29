@@ -1,11 +1,5 @@
 # Journal des versions
 
-## v0.5.1
-
-- **HTTPS sur iPhone** : nouveau profil Apple (`/api/https/azmoos.mobileconfig`) qui fait apparaître « Profil téléchargé »
-  dans les Réglages ; le certificat est maintenant ouvert (et plus seulement enregistré dans Fichiers), et reste
-  téléchargeable en HTTP même quand la redirection vers HTTPS est active. Guide iPhone et Mac mis à jour.
-
 ## v0.5.0 — « Pro »
 
 - **Nouvelle apparence, plus sobre et professionnelle** : palette graphite neutre avec un seul accent bleu,
@@ -23,6 +17,10 @@
   le message d'erreur et un bouton « Recharger » au lieu d'un écran vide.
 - Corrigé : les textes de l'écran d'accueil de l'assistant n'étaient pas traduits en anglais.
 - Documentation : procédure de mise à jour d'un Pi déjà installé.
+- **HTTPS sur iPhone** : nouveau profil Apple (`/api/https/azmoos.mobileconfig`) qui fait apparaître « Profil téléchargé »
+  dans les Réglages ; le certificat est maintenant ouvert (et plus seulement enregistré dans Fichiers), et reste
+  téléchargeable en HTTP même quand la redirection vers HTTPS est active. Guide iPhone et Mac mis à jour.
+- Publication : une version peut maintenant être publiée depuis GitHub Actions (« Run workflow », champ *release*), sans pousser de tag.
 
 ## v0.4.0 — « À ta façon »
 

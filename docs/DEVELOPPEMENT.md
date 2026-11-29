@@ -108,10 +108,16 @@ Ajouter une langue : copie `src/i18n/en.ts` en `src/i18n/es.ts`, traduis les val
 
 ## Publier une version
 
-```bash
-git tag v0.2.0
-git push origin v0.2.0
-```
+Deux façons, au choix :
+
+- **Depuis GitHub, sans terminal** : onglet *Actions* → workflow *Azmo OS* → **Run workflow** (branche `main`),
+  champ *release* : `v0.5.0` → **Run workflow**. Le tag et la release sont créés automatiquement.
+- **En poussant un tag** :
+
+  ```bash
+  git tag v0.5.0
+  git push origin v0.5.0
+  ```
 
 GitHub Actions : tests → binaires (arm64, armv6, amd64) → archive de l'interface → `SHA256SUMS` →
 Release → image Raspberry Pi `.img.xz` (≈ 45 min).
