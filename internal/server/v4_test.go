@@ -1,6 +1,11 @@
 package server
 
-import "testing"
+import (
+	"net/http"
+	"strings"
+	"testing"
+	"time"
+)
 
 func TestWidgetsAndNote(t *testing.T) {
 	ts := newTestServer(t)
@@ -73,5 +78,36 @@ func TestAppUpdatesSettings(t *testing.T) {
 	b.do("POST", "/api/login", map[string]string{"username": "leo", "password": "motdepasse2"}, true)
 	if code, _ := b.do("GET", "/api/app-updates", nil, false); code != 403 {
 		t.Fatalf("membre : %d", code)
+	}
+}
+
+func TestCertificateReachableDespiteRedirect(t *testing.T) {
+	ts := newTestServer(t)
+	defer ts.Close()
+	a := newClient(t, ts)
+	a.do("POST", "/api/setup", map[string]string{"username": "azmo", "display": "Azmo", "password": "motdepasse1"}, true)
+	if code, _ := a.do("POST", "/api/https", map[string]bool{"enabled": true, "redirect": true}, true); code != 200 {
+		t.Fatalf("activation HTTPS : %d", code)
+	}
+	noFollow := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	var home *http.Response
+	for i := 0; i < 20; i++ { // le serveur HTTPS démarre en arrière-plan
+		home, _ = noFollow.Get(ts.URL + "/")
+		if home != nil && home.StatusCode == http.StatusPermanentRedirect {
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	if home == nil || home.StatusCode != http.StatusPermanentRedirect {
+		t.Fatalf("la redirection HTTPS devrait être active")
+	}
+	for path, ctype := range map[string]string{"/api/https/ca.crt": "application/x-x509-ca-cert", "/api/https/azmoos.mobileconfig": "application/x-apple-aspen-config"} {
+		res, err := noFollow.Get(ts.URL + path)
+		if err != nil || res.StatusCode != 200 || res.Header.Get("Content-Type") != ctype {
+			t.Fatalf("%s doit rester accessible en HTTP : %v %v", path, res, err)
+		}
+		if !strings.HasPrefix(res.Header.Get("Content-Disposition"), "inline") {
+			t.Fatalf("%s : l'iPhone n'affiche le profil que si le fichier est ouvert, pas enregistré", path)
+		}
 	}
 }

@@ -49,7 +49,7 @@ func (s *Server) StartHTTPS(h http.Handler) error {
 // Le certificat de l'autorité reste téléchargeable en HTTP (pour l'installer avant).
 func (s *Server) Redirect(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.TLS == nil && s.TLS.Running() && s.setting(SettingHTTPSRedirect) == "on" && r.URL.Path != "/api/https/ca.crt" {
+		if r.TLS == nil && s.TLS.Running() && s.setting(SettingHTTPSRedirect) == "on" && !caDownload(r.URL.Path) {
 			host := r.Host
 			if h, _, err := net.SplitHostPort(host); err == nil {
 				host = h
@@ -62,6 +62,12 @@ func (s *Server) Redirect(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// caDownload : les fichiers de l'autorité restent accessibles en HTTP, sinon un appareil
+// qui ne fait pas encore confiance au certificat ne pourrait jamais l'installer.
+func caDownload(path string) bool {
+	return path == "/api/https/ca.crt" || path == "/api/https/azmoos.mobileconfig"
 }
 
 func (s *Server) routesV3(handle routeFn) {
@@ -112,9 +118,27 @@ func (s *Server) routesV3(handle routeFn) {
 			return
 		}
 		host, _ := os.Hostname()
+		// « inline » : iPhone et Firefox proposent alors d'installer le certificat ;
+		// avec « attachment », Safari se contente de l'enregistrer dans Fichiers.
+		disp := "inline"
+		if r.URL.Query().Get("download") == "1" {
+			disp = "attachment"
+		}
 		w.Header().Set("Content-Type", "application/x-x509-ca-cert")
-		w.Header().Set("Content-Disposition", `attachment; filename="azmoos-`+host+`.crt"`)
+		w.Header().Set("Content-Disposition", disp+`; filename="azmoos-`+host+`.crt"`)
 		_, _ = w.Write(pem)
+	})
+	// Profil Apple (iPhone, iPad, Mac) : « Profil téléchargé » apparaît dans les Réglages.
+	handle("GET /api/https/azmoos.mobileconfig", "public", func(w http.ResponseWriter, r *http.Request) {
+		host, _ := os.Hostname()
+		cfg, err := s.TLS.MobileConfig(host)
+		if err != nil {
+			fail(w, 500, err)
+			return
+		}
+		w.Header().Set("Content-Type", "application/x-apple-aspen-config")
+		w.Header().Set("Content-Disposition", `inline; filename="azmoos-`+host+`.mobileconfig"`)
+		_, _ = w.Write(cfg)
 	})
 	handle("GET /api/https", auth.PermAdmin, func(w http.ResponseWriter, r *http.Request) {
 		if s.TLS.Info().CAFingerprint == "" {

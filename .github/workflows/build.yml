@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      release:
+        description: "Publier une version (ex : v0.5.0). Laisser vide pour un simple test."
+        type: string
+        default: ""
       image:
         description: "Construire aussi l'image Raspberry Pi (.img.xz)"
         type: boolean
@@ -14,6 +18,10 @@ on:
 
 permissions:
   contents: write
+
+env:
+  # Version à publier : le tag poussé, ou celle saisie dans « Run workflow ».
+  RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release }}
 
 jobs:
   build:
@@ -35,8 +43,13 @@ jobs:
         run: make web
       - name: Tests
         run: make test
+      - name: Vérifier le numéro de version
+        if: env.RELEASE_TAG != ''
+        run: |
+          echo "$RELEASE_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Version invalide : $RELEASE_TAG (attendu : v1.2.3)"; exit 1; }
       - name: Binaires et archives
-        run: make release
+        run: |
+          if [ -n "$RELEASE_TAG" ]; then make release VERSION="$RELEASE_TAG"; else make release; fi
       - uses: actions/upload-artifact@v4
         with:
           name: azmoos
@@ -44,9 +57,11 @@ jobs:
             dist/*
             web/dist
       - name: Publier la release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: env.RELEASE_TAG != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
           files: |
             dist/azmod-linux-arm64
             dist/azmod-linux-armv6
@@ -59,7 +74,7 @@ jobs:
   image:
     name: Image Raspberry Pi
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.image
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.image || inputs.release != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +106,8 @@ jobs:
           name: AzmoOS-image
           path: ${{ steps.build.outputs.image-path }}
       - name: Ajouter l'image à la release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: env.RELEASE_TAG != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: ${{ steps.build.outputs.image-path }}
