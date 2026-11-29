@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.5.1
+
+- **HTTPS sur iPhone** : nouveau profil Apple (`/api/https/azmoos.mobileconfig`) qui fait apparaître « Profil téléchargé »
+  dans les Réglages ; le certificat est maintenant ouvert (et plus seulement enregistré dans Fichiers), et reste
+  téléchargeable en HTTP même quand la redirection vers HTTPS est active. Guide iPhone et Mac mis à jour.
+
 ## v0.5.0 — « Pro »
 
 - **Nouvelle apparence, plus sobre et professionnelle** : palette graphite neutre avec un seul accent bleu,

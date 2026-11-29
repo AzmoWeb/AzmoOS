@@ -150,6 +150,17 @@ Pour ne plus voir l'avertissement du navigateur, **télécharge le certificat** 
 appareil (le guide pas à pas pour iPhone, Android, Windows, Mac et Linux est sur la page). Ensuite, active
 *Toujours utiliser HTTPS*. Le certificat de l'autorité ne peut servir que pour des adresses locales.
 
+### Sur iPhone ou iPad
+
+1. Ouvre **Safari** (les autres navigateurs, DuckDuckGo compris, ne savent pas installer de profil) et va sur
+   `http://<ip-du-pi>/api/https/azmoos.mobileconfig` (en `http`, pas `https`). Touche **Autoriser**.
+2. **Réglages** → **Profil téléchargé**, tout en haut. S'il n'y est pas (il disparaît au bout de quelques minutes) :
+   **Réglages → Général → VPN et gestion de l'appareil → Azmo OS**. Touche **Installer**, entre ton code, **Installer**.
+3. **Réglages → Général → Informations → Réglages des certificats** (tout en bas) : active **Azmo OS — autorité locale**.
+
+Ensuite `https://<ip-du-pi>` s'ouvre sans avertissement dans tous les navigateurs de l'iPhone. Si tu n'y arrives pas,
+désactive *Toujours utiliser HTTPS* depuis un ordinateur et utilise `http://<ip-du-pi>` sur le téléphone.
+
 ## Notifications
 
 La cloche 🔔 affiche les alertes : température, alimentation, stockage, mémoire, app arrêtée ou qui plante,

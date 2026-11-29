@@ -111,9 +111,10 @@ function DisableDialog({ onClose, onDone }: { onClose: () => void; onDone: () =>
 
 const guides: Record<string, { label: string; steps: string[] }> = {
   ios: { label: t("iPhone / iPad"), steps: [
-    t("Ouvre cette page dans Safari et touche « Télécharger le certificat », puis « Autoriser »."),
-    t("Va dans Réglages → Profil téléchargé → Installer."),
-    t("Puis Réglages → Général → Informations → Réglages des certificats : active « Azmo OS — autorité locale »."),
+    t("Dans Safari (pas un autre navigateur), touche « Installer sur iPhone / iPad », puis « Autoriser »."),
+    t("Ouvre Réglages : touche « Profil téléchargé » en haut. S'il n'y est pas : Réglages → Général → VPN et gestion de l'appareil → Azmo OS."),
+    t("Touche « Installer » (en haut à droite), entre le code de l'iPhone, puis « Installer » encore."),
+    t("Enfin Réglages → Général → Informations → Réglages des certificats (tout en bas) : active « Azmo OS — autorité locale »."),
   ] },
   android: { label: "Android", steps: [
     t("Télécharge le certificat."),
@@ -126,8 +127,7 @@ const guides: Record<string, { label: string; steps: string[] }> = {
     t("Redémarre ton navigateur."),
   ] },
   mac: { label: "Mac", steps: [
-    t("Télécharge le certificat et double-clique dessus : il s'ouvre dans Trousseaux d'accès."),
-    t("Double-clique sur « Azmo OS — autorité locale » → Se fier → « Toujours approuver »."),
+    t("Touche « Installer sur ce Mac », puis ouvre Réglages Système → Confidentialité et sécurité → Profils et installe « Azmo OS »."),
     t("Redémarre ton navigateur."),
   ] },
   linux: { label: "Linux", steps: [
@@ -165,7 +165,13 @@ export function HTTPSCard() {
       <div style={{ marginTop: 18 }}>
         <b style={{ fontSize: 14.5 }}>{t("Faire confiance au certificat sur tes appareils")}</b>
         <p className="small muted" style={{ margin: "4px 0 12px" }}>{t("À faire une fois par appareil, pour ne plus voir l'avertissement « connexion non sécurisée ».")}</p>
-        <a className="btn sm" href="/api/https/ca.crt" download><Download /> {t("Télécharger le certificat")}</a>
+        <div className="row">
+          {guide === "ios" || guide === "mac"
+            ? <a className="btn sm primary" href="/api/https/azmoos.mobileconfig"><Download /> {guide === "ios" ? t("Installer sur iPhone / iPad") : t("Installer sur ce Mac")}</a>
+            : <a className="btn sm primary" href="/api/https/ca.crt?download=1" download><Download /> {t("Télécharger le certificat")}</a>}
+          <a className="btn sm ghost" href="/api/https/ca.crt?download=1" download>{t("Fichier .crt")}</a>
+        </div>
+        {guide === "ios" && <p className="small muted" style={{ marginTop: 8 }}>{t("Depuis un autre appareil : ouvre http://{0}/api/https/azmoos.mobileconfig dans Safari sur l'iPhone.", location.hostname)}</p>}
         <div style={{ marginTop: 14 }}>
           <Tabs value={guide} onChange={setGuide} tabs={Object.entries(guides).map(([id, g]) => ({ id, label: g.label }))} />
           <ol className="small" style={{ paddingLeft: 18, margin: 0, display: "grid", gap: 6, color: "var(--text-2)" }}>{guides[guide].steps.map((s) => <li key={s}>{s}</li>)}</ol>
