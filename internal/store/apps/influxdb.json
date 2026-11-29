@@ -1,0 +1,21 @@
+{
+  "id": "influxdb",
+  "name": "InfluxDB",
+  "category": "Supervision",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/influxdb.png",
+  "port": 8086,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Base de données de mesures",
+  "description": "Stocke des séries temporelles (capteurs, consommation, météo) à afficher dans Grafana.",
+  "compose": "services:\n  influxdb:\n    image: influxdb:2\n    container_name: influxdb\n    restart: unless-stopped\n    ports:\n      - \"8086:8086\"\n    volumes:\n      - {{APPDATA}}/data:/var/lib/influxdb2\n      - {{APPDATA}}/config:/etc/influxdb2\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Time-series database",
+      "description": "Stores time series (sensors, energy use, weather) to display in Grafana."
+    }
+  }
+}

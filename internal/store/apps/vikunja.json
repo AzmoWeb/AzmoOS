@@ -1,0 +1,21 @@
+{
+  "id": "vikunja",
+  "name": "Vikunja",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/vikunja.png",
+  "port": 3456,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Listes de tâches et projets",
+  "description": "Gestionnaire de tâches avec listes, tableaux Kanban, Gantt et partage.",
+  "compose": "services:\n  vikunja:\n    image: vikunja/vikunja:latest\n    container_name: vikunja\n    restart: unless-stopped\n    environment:\n      - VIKUNJA_SERVICE_PUBLICURL=http://localhost:3456/\n      - VIKUNJA_DATABASE_PATH=/db/vikunja.db\n      - VIKUNJA_SERVICE_JWTSECRET={{SECRET}}\n    ports:\n      - \"3456:3456\"\n    volumes:\n      - {{APPDATA}}/files:/app/vikunja/files\n      - {{APPDATA}}/db:/db\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "To-do lists and projects",
+      "description": "Task manager with lists, Kanban boards, Gantt and sharing."
+    }
+  }
+}

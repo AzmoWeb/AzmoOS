@@ -1,0 +1,21 @@
+{
+  "id": "dockge",
+  "name": "Dockge",
+  "category": "Développement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dockge.png",
+  "port": 5001,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Gère tes fichiers docker-compose",
+  "description": "Interface pour créer, modifier et lancer des stacks docker-compose, avec terminal intégré.",
+  "compose": "services:\n  dockge:\n    image: louislam/dockge:1\n    container_name: dockge\n    restart: unless-stopped\n    environment:\n      - DOCKGE_STACKS_DIR=/opt/stacks\n    ports:\n      - \"5001:5001\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - {{APPDATA}}/data:/app/data\n      - /opt/stacks:/opt/stacks\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Manage your docker-compose files",
+      "description": "Interface to create, edit and run docker-compose stacks, with a built-in terminal."
+    }
+  }
+}

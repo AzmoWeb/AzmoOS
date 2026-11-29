@@ -1,0 +1,22 @@
+{
+  "id": "sabnzbd",
+  "name": "SABnzbd",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sabnzbd.png",
+  "port": 8085,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Téléchargements Usenet",
+  "description": "Client Usenet simple et rapide, avec réparation et décompression automatiques.",
+  "compose": "services:\n  sabnzbd:\n    image: lscr.io/linuxserver/sabnzbd:latest\n    container_name: sabnzbd\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8085:8080\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Downloads:/downloads\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Usenet downloads",
+      "description": "Simple and fast Usenet client, with automatic repair and extraction."
+    }
+  }
+}

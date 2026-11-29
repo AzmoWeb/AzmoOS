@@ -1,0 +1,22 @@
+{
+  "id": "dozzle",
+  "name": "Dozzle",
+  "category": "Supervision",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dozzle.png",
+  "port": 8888,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Les journaux de tes conteneurs",
+  "description": "Consulte en direct les journaux de tous tes conteneurs Docker, avec recherche et filtres.",
+  "compose": "services:\n  dozzle:\n    image: amir20/dozzle:latest\n    container_name: dozzle\n    restart: unless-stopped\n    ports:\n      - \"8888:8080\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n",
+  "minRam": 64,
+  "i18n": {
+    "en": {
+      "tagline": "Your containers' logs",
+      "description": "Live view of all your Docker containers' logs, with search and filters."
+    }
+  }
+}

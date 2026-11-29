@@ -1,0 +1,22 @@
+{
+  "id": "radarr",
+  "name": "Radarr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png",
+  "port": 7878,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Tes films, automatiquement",
+  "description": "Trouve, télécharge et range les films de ta liste, dans la qualité que tu choisis.",
+  "compose": "services:\n  radarr:\n    image: lscr.io/linuxserver/radarr:latest\n    container_name: radarr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"7878:7878\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Movies:/movies\n      - {{DATA}}/Downloads:/downloads\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your movies, automatically",
+      "description": "Finds, downloads and files the movies on your list, in the quality you choose."
+    }
+  }
+}

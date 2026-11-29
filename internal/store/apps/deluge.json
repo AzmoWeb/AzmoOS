@@ -1,0 +1,24 @@
+{
+  "id": "deluge",
+  "name": "Deluge",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/deluge.png",
+  "port": 8112,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Client torrent léger",
+  "description": "Client BitTorrent complet avec interface web et nombreux plugins.",
+  "notes": "Mot de passe par défaut de l'interface web : deluge.",
+  "compose": "services:\n  deluge:\n    image: lscr.io/linuxserver/deluge:latest\n    container_name: deluge\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8112:8112\"\n      - \"6881:6881\"\n      - \"6881:6881/udp\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Downloads:/downloads\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Lightweight torrent client",
+      "description": "Full BitTorrent client with a web interface and many plugins.",
+      "notes": "Default web interface password: deluge."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "esphome",
+  "name": "ESPHome",
+  "category": "Domotique",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/esphome.png",
+  "port": 6052,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Programme tes ESP32 sans coder",
+  "description": "Crée le firmware de tes capteurs et modules ESP32/ESP8266 avec de simples fichiers YAML.",
+  "compose": "services:\n  esphome:\n    image: ghcr.io/esphome/esphome:latest\n    container_name: esphome\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    volumes:\n      - {{APPDATA}}/config:/config\n      - /etc/localtime:/etc/localtime:ro\n    network_mode: host\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Program your ESP32 without coding",
+      "description": "Build firmware for your ESP32/ESP8266 sensors and modules with simple YAML files."
+    }
+  }
+}

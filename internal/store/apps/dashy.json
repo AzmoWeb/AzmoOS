@@ -1,0 +1,21 @@
+{
+  "id": "dashy",
+  "name": "Dashy",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dashy.png",
+  "port": 4000,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Tableau de bord tout-en-un",
+  "description": "Page d'accueil très configurable avec thèmes, vérification d'état et widgets.",
+  "compose": "services:\n  dashy:\n    image: lissy93/dashy:latest\n    container_name: dashy\n    restart: unless-stopped\n    ports:\n      - \"4000:8080\"\n    volumes:\n      - {{APPDATA}}/user-data:/app/user-data\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "All-in-one dashboard",
+      "description": "Highly configurable start page with themes, status checks and widgets."
+    }
+  }
+}

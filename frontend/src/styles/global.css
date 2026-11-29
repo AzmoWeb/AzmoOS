@@ -695,3 +695,9 @@ html[data-wall="light"] .apps-stats a, html[data-wall="light"] .note-area, html[
   .window-body { padding: 20px 16px 40px; }
   .launcher-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- Page en erreur ---------- */
+.crash { max-width: 640px; margin: 40px auto; padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.crash h2 { font-size: 18px; margin: 0 0 8px; }
+.crash p { color: var(--text-2); margin: 0 0 14px; }
+.crash pre { white-space: pre-wrap; font: 12.5px var(--mono); background: var(--surface-2); padding: 10px 12px; border-radius: 8px; margin: 0 0 14px; }

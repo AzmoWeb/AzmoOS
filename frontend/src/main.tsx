@@ -4,6 +4,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./styles/global.css";
 import { App } from "./App";
 import { UIProvider } from "./components/overlay";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 try {
   const t = localStorage.getItem("azmo-theme");
@@ -13,7 +14,7 @@ try {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <UIProvider>
-      <App />
+      <ErrorBoundary><App /></ErrorBoundary>
     </UIProvider>
   </StrictMode>,
 );

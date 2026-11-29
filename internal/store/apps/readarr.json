@@ -1,0 +1,21 @@
+{
+  "id": "readarr",
+  "name": "Readarr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/readarr.png",
+  "port": 8787,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Tes livres, automatiquement",
+  "description": "Surveille les sorties de tes auteurs et récupère livres et livres audio.",
+  "compose": "services:\n  readarr:\n    image: lscr.io/linuxserver/readarr:develop\n    container_name: readarr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8787:8787\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Books:/books\n      - {{DATA}}/Downloads:/downloads\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your books, automatically",
+      "description": "Watches for new releases from your authors and fetches books and audiobooks."
+    }
+  }
+}

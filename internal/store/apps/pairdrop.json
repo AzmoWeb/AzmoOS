@@ -1,0 +1,22 @@
+{
+  "id": "pairdrop",
+  "name": "PairDrop",
+  "category": "Cloud",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/pairdrop.png",
+  "port": 3007,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Partage de fichiers entre appareils",
+  "description": "Envoie des fichiers d'un téléphone à un ordinateur sur ton réseau, comme AirDrop, sans installer d'application.",
+  "compose": "services:\n  pairdrop:\n    image: lscr.io/linuxserver/pairdrop:latest\n    container_name: pairdrop\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"3007:3000\"\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "Share files between devices",
+      "description": "Send files from a phone to a computer on your network, like AirDrop, without installing an app."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "komga",
+  "name": "Komga",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/komga.png",
+  "port": 25600,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Serveur de BD et de mangas",
+  "description": "Range et lis tes comics, mangas et BD (CBZ, CBR, PDF, EPUB) depuis n'importe quel appareil.",
+  "compose": "services:\n  komga:\n    image: gotson/komga:latest\n    container_name: komga\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"25600:25600\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Comics:/data\n",
+  "minRam": 1024,
+  "i18n": {
+    "en": {
+      "tagline": "Comics and manga server",
+      "description": "Organise and read your comics and manga (CBZ, CBR, PDF, EPUB) from any device."
+    }
+  }
+}

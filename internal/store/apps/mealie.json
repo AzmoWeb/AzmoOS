@@ -1,0 +1,23 @@
+{
+  "id": "mealie",
+  "name": "Mealie",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mealie.png",
+  "port": 9925,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Tes recettes et menus",
+  "description": "Importe une recette depuis n'importe quel site, planifie les repas de la semaine et génère la liste de courses.",
+  "notes": "Identifiants par défaut : changeme@example.com / MyPassword.",
+  "compose": "services:\n  mealie:\n    image: ghcr.io/mealie-recipes/mealie:latest\n    container_name: mealie\n    restart: unless-stopped\n    environment:\n      - ALLOW_SIGNUP=false\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n      - BASE_URL=http://localhost:9925\n    ports:\n      - \"9925:9000\"\n    volumes:\n      - {{APPDATA}}/data:/app/data\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your recipes and meal plans",
+      "description": "Import a recipe from any website, plan the week's meals and generate the shopping list.",
+      "notes": "Default login: changeme@example.com / MyPassword."
+    }
+  }
+}

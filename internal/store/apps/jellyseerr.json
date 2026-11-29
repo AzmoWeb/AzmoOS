@@ -1,0 +1,21 @@
+{
+  "id": "jellyseerr",
+  "name": "Jellyseerr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyseerr.png",
+  "port": 5056,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Demandes de films et séries (Jellyfin)",
+  "description": "Le portail de demandes pour Jellyfin et Emby : on choisit, Sonarr et Radarr s'occupent du reste.",
+  "compose": "services:\n  jellyseerr:\n    image: fallenbagel/jellyseerr:latest\n    container_name: jellyseerr\n    restart: unless-stopped\n    environment:\n      - TZ={{TZ}}\n    ports:\n      - \"5056:5055\"\n    volumes:\n      - {{APPDATA}}/config:/app/config\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Movie and show requests (Jellyfin)",
+      "description": "The request portal for Jellyfin and Emby: pick a title, Sonarr and Radarr do the rest."
+    }
+  }
+}

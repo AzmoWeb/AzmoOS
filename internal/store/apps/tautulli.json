@@ -1,0 +1,22 @@
+{
+  "id": "tautulli",
+  "name": "Tautulli",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tautulli.png",
+  "port": 8181,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Statistiques de ton serveur Plex",
+  "description": "Qui regarde quoi, quand et sur quel appareil : historique, graphiques et notifications pour Plex.",
+  "compose": "services:\n  tautulli:\n    image: lscr.io/linuxserver/tautulli:latest\n    container_name: tautulli\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8181:8181\"\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Statistics for your Plex server",
+      "description": "Who watches what, when and on which device: history, charts and notifications for Plex."
+    }
+  }
+}

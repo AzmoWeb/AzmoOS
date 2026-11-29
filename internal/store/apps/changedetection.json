@@ -1,0 +1,21 @@
+{
+  "id": "changedetection",
+  "name": "Changedetection.io",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/changedetection.png",
+  "port": 5007,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Surveille les pages web",
+  "description": "Reçois une alerte quand une page change : baisse de prix, retour en stock, nouvelle annonce…",
+  "compose": "services:\n  changedetection:\n    image: ghcr.io/dgtlmoon/changedetection.io:latest\n    container_name: changedetection\n    restart: unless-stopped\n    ports:\n      - \"5007:5000\"\n    volumes:\n      - {{APPDATA}}/datastore:/datastore\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Watch web pages",
+      "description": "Get alerted when a page changes: price drop, back in stock, new listing…"
+    }
+  }
+}

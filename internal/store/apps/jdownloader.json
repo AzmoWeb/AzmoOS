@@ -1,0 +1,21 @@
+{
+  "id": "jdownloader",
+  "name": "JDownloader 2",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jdownloader.png",
+  "port": 5800,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Téléchargements depuis les sites d'hébergement",
+  "description": "Gestionnaire de téléchargements pour les hébergeurs de fichiers et les vidéos, utilisable depuis le navigateur.",
+  "compose": "services:\n  jdownloader:\n    image: jlesage/jdownloader-2:latest\n    container_name: jdownloader\n    restart: unless-stopped\n    environment:\n      - USER_ID={{PUID}}\n      - GROUP_ID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"5800:5800\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Downloads:/output\n",
+  "minRam": 1024,
+  "i18n": {
+    "en": {
+      "tagline": "Downloads from file hosts",
+      "description": "Download manager for file hosts and videos, usable from the browser."
+    }
+  }
+}

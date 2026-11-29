@@ -1,0 +1,24 @@
+{
+  "id": "grocy",
+  "name": "Grocy",
+  "category": "Productivité",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grocy.png",
+  "port": 9283,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Le frigo et les placards sous contrôle",
+  "description": "Gère les courses, les stocks, les dates de péremption, les tâches ménagères et les recettes.",
+  "notes": "Identifiants par défaut : admin / admin.",
+  "compose": "services:\n  grocy:\n    image: lscr.io/linuxserver/grocy:latest\n    container_name: grocy\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"9283:80\"\n    volumes:\n      - {{APPDATA}}/config:/config\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Fridge and pantry under control",
+      "description": "Manage groceries, stock, expiry dates, chores and recipes.",
+      "notes": "Default login: admin / admin."
+    }
+  }
+}

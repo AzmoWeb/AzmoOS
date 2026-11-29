@@ -32,7 +32,7 @@ export function Updates() {
   };
 
   if (data.error && !data.data) return <ErrorBox error={data.error} onRetry={data.reload} />;
-  const d = data.data;
+  const d = data.data && { ...data.data, packages: data.data.packages ?? [], azmoos: data.data.azmoos ?? { current: "?", latest: null, available: false, checked: 0 } };
   const lastApt = jobs.find((j) => j.kind === "system" && j.target === "apt");
   return (
     <>

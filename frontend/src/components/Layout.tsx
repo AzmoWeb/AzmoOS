@@ -11,6 +11,7 @@ import { t } from "../lib/i18n";
 import { NotificationBell } from "./Notifications";
 import { AppIcon } from "./AppIcon";
 import { Avatar, IconButton } from "./ui";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 /* ---------- Fond d'écran ---------- */
 
@@ -205,7 +206,7 @@ export function Layout() {
       {account && accountBtn.current && <AccountMenu anchor={accountBtn.current} onClose={() => setAccount(false)} theme={theme} toggleTheme={toggleTheme} />}
 
       {home ? (
-        <main className="desktop page" key="desktop"><Outlet /></main>
+        <main className="desktop page" key="desktop"><ErrorBoundary resetKey={loc.pathname}><Outlet /></ErrorBoundary></main>
       ) : (
         <main className="window-wrap" key={loc.pathname}>
           <div className="window">
@@ -215,7 +216,7 @@ export function Layout() {
               <div className="spacer" />
               <IconButton label={t("Fermer")} onClick={() => nav("/")}><X /></IconButton>
             </div>
-            <div className="window-body page"><Outlet /></div>
+            <div className="window-body page"><ErrorBoundary resetKey={loc.pathname}><Outlet /></ErrorBoundary></div>
           </div>
         </main>
       )}

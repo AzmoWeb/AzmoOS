@@ -1,0 +1,22 @@
+{
+  "id": "homer",
+  "name": "Homer",
+  "category": "Outils",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/homer.png",
+  "port": 8108,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Page d'accueil ultra légère",
+  "description": "Tableau de bord statique configuré par un simple fichier YAML.",
+  "compose": "services:\n  homer:\n    image: b4bz/homer:latest\n    container_name: homer\n    restart: unless-stopped\n    ports:\n      - \"8108:8080\"\n    volumes:\n      - {{APPDATA}}/assets:/www/assets\n    user: \"{{PUID}}:{{PGID}}\"\n",
+  "minRam": 32,
+  "i18n": {
+    "en": {
+      "tagline": "Ultra-light start page",
+      "description": "Static dashboard configured with a simple YAML file."
+    }
+  }
+}

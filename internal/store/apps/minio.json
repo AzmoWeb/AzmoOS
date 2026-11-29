@@ -1,0 +1,23 @@
+{
+  "id": "minio",
+  "name": "MinIO",
+  "category": "Cloud",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/minio.png",
+  "port": 9011,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Stockage objet compatible S3",
+  "description": "Ton propre service S3 : pour les sauvegardes, les applications et les développeurs.",
+  "notes": "Identifiants : azmoos / azmoos-minio. L'API S3 répond sur le port 9010.",
+  "compose": "services:\n  minio:\n    image: minio/minio:latest\n    container_name: minio\n    restart: unless-stopped\n    environment:\n      - MINIO_ROOT_USER=azmoos\n      - MINIO_ROOT_PASSWORD=azmoos-minio\n    ports:\n      - \"9010:9000\"\n      - \"9011:9001\"\n    volumes:\n      - {{APPDATA}}/data:/data\n    command: server /data --console-address \":9001\"\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "S3-compatible object storage",
+      "description": "Your own S3 service: for backups, apps and developers.",
+      "notes": "Login: azmoos / azmoos-minio. The S3 API listens on port 9010."
+    }
+  }
+}

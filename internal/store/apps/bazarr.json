@@ -1,0 +1,22 @@
+{
+  "id": "bazarr",
+  "name": "Bazarr",
+  "category": "Téléchargement",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bazarr.png",
+  "port": 6767,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Sous-titres automatiques",
+  "description": "Télécharge les sous-titres de tes films et séries dans les langues que tu veux. Fonctionne avec Sonarr et Radarr.",
+  "compose": "services:\n  bazarr:\n    image: lscr.io/linuxserver/bazarr:latest\n    container_name: bazarr\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"6767:6767\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Movies:/movies\n      - {{DATA}}/Media/TV:/tv\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Automatic subtitles",
+      "description": "Downloads subtitles for your movies and shows in the languages you want. Works with Sonarr and Radarr."
+    }
+  }
+}

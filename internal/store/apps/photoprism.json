@@ -1,0 +1,23 @@
+{
+  "id": "photoprism",
+  "name": "PhotoPrism",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/photoprism.png",
+  "port": 2342,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Tes photos, classées automatiquement",
+  "description": "Galerie photo avec reconnaissance des visages, des lieux et des objets, carte du monde et albums.",
+  "notes": "Identifiants : admin / azmoos-photos (change-les dans la configuration). Tes photos de /DATA/Photos sont indexées.",
+  "compose": "services:\n  photoprism:\n    image: photoprism/photoprism:latest\n    container_name: photoprism\n    restart: unless-stopped\n    environment:\n      - PHOTOPRISM_ADMIN_USER=admin\n      - PHOTOPRISM_ADMIN_PASSWORD=azmoos-photos\n      - PHOTOPRISM_SITE_URL=http://localhost:2342/\n      - PHOTOPRISM_DATABASE_DRIVER=sqlite\n      - PHOTOPRISM_DISABLE_TLS=true\n      - TZ={{TZ}}\n    ports:\n      - \"2342:2342\"\n    volumes:\n      - {{APPDATA}}/storage:/photoprism/storage\n      - {{DATA}}/Photos:/photoprism/originals\n",
+  "minRam": 3072,
+  "i18n": {
+    "en": {
+      "tagline": "Your photos, sorted automatically",
+      "description": "Photo gallery with face, place and object recognition, world map and albums.",
+      "notes": "Login: admin / azmoos-photos (change it in the configuration). Your photos in /DATA/Photos are indexed."
+    }
+  }
+}

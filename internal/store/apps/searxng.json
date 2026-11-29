@@ -1,0 +1,22 @@
+{
+  "id": "searxng",
+  "name": "SearXNG",
+  "category": "Réseau",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/searxng.png",
+  "port": 8102,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Moteur de recherche privé",
+  "description": "Interroge Google, Bing, DuckDuckGo et bien d'autres sans être pisté ni profilé.",
+  "compose": "services:\n  searxng:\n    image: searxng/searxng:latest\n    container_name: searxng\n    restart: unless-stopped\n    environment:\n      - SEARXNG_BASE_URL=http://localhost:8102/\n    ports:\n      - \"8102:8080\"\n    volumes:\n      - {{APPDATA}}/config:/etc/searxng\n",
+  "minRam": 256,
+  "i18n": {
+    "en": {
+      "tagline": "Private search engine",
+      "description": "Queries Google, Bing, DuckDuckGo and many more without being tracked or profiled."
+    }
+  }
+}

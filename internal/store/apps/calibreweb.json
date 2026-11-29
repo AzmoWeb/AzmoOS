@@ -1,0 +1,23 @@
+{
+  "id": "calibreweb",
+  "name": "Calibre-Web",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/calibre-web.png",
+  "port": 8083,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Ta bibliothèque d'ebooks",
+  "description": "Interface web pour une bibliothèque Calibre : lecture en ligne, envoi vers liseuse, plusieurs utilisateurs.",
+  "notes": "Identifiants par défaut : admin / admin123. Indique /books comme dossier de la base Calibre.",
+  "compose": "services:\n  calibreweb:\n    image: lscr.io/linuxserver/calibre-web:latest\n    container_name: calibreweb\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8083:8083\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media/Books:/books\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Your ebook library",
+      "description": "Web interface for a Calibre library: read online, send to e-reader, multiple users.",
+      "notes": "Default login: admin / admin123. Set /books as the Calibre database folder."
+    }
+  }
+}

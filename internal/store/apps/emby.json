@@ -1,0 +1,21 @@
+{
+  "id": "emby",
+  "name": "Emby",
+  "category": "Multimédia",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/emby.png",
+  "port": 8097,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Films et séries, joliment rangés",
+  "description": "Serveur multimédia avec applications pour la télé, le téléphone et le navigateur. Alternative à Jellyfin et Plex.",
+  "compose": "services:\n  emby:\n    image: lscr.io/linuxserver/emby:latest\n    container_name: emby\n    restart: unless-stopped\n    environment:\n      - PUID={{PUID}}\n      - PGID={{PGID}}\n      - TZ={{TZ}}\n    ports:\n      - \"8097:8096\"\n    volumes:\n      - {{APPDATA}}/config:/config\n      - {{DATA}}/Media:/data/media\n",
+  "minRam": 2048,
+  "i18n": {
+    "en": {
+      "tagline": "Movies and shows, neatly organised",
+      "description": "Media server with apps for TV, phone and browser. An alternative to Jellyfin and Plex."
+    }
+  }
+}

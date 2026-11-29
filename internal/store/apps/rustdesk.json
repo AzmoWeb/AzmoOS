@@ -1,0 +1,23 @@
+{
+  "id": "rustdesk",
+  "name": "RustDesk Server",
+  "category": "Réseau",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rustdesk.png",
+  "port": 0,
+  "arch": [
+    "arm64",
+    "amd64"
+  ],
+  "tagline": "Ton propre serveur de bureau à distance",
+  "description": "Serveur relais pour RustDesk, l'alternative libre à TeamViewer : tes connexions passent par ton Pi.",
+  "notes": "Dans RustDesk, indique l'IP du Pi comme serveur ID. La clé publique est dans /DATA/AppData/rustdesk/data/id_ed25519.pub. Ports 21115 à 21119.",
+  "compose": "services:\n  hbbs:\n    image: rustdesk/rustdesk-server:latest\n    container_name: hbbs\n    restart: unless-stopped\n    volumes:\n      - {{APPDATA}}/data:/root\n    command: hbbs\n    network_mode: host\n    depends_on:\n      - hbbr\n  hbbr:\n    image: rustdesk/rustdesk-server:latest\n    container_name: hbbr\n    restart: unless-stopped\n    volumes:\n      - {{APPDATA}}/data:/root\n    command: hbbr\n    network_mode: host\n",
+  "minRam": 128,
+  "i18n": {
+    "en": {
+      "tagline": "Your own remote desktop server",
+      "description": "Relay server for RustDesk, the open-source TeamViewer alternative: your connections go through your Pi.",
+      "notes": "In RustDesk, set the Pi's IP as the ID server. The public key is in /DATA/AppData/rustdesk/data/id_ed25519.pub. Ports 21115 to 21119."
+    }
+  }
+}

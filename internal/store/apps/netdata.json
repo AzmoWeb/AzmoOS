@@ -1,0 +1,22 @@
+{
+  "id": "netdata",
+  "name": "Netdata",
+  "category": "Supervision",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/netdata.png",
+  "port": 19999,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Supervision en temps réel",
+  "description": "Des centaines de graphiques à la seconde sur le processeur, la mémoire, les disques, le réseau et les applications.",
+  "compose": "services:\n  netdata:\n    image: netdata/netdata:stable\n    container_name: netdata\n    restart: unless-stopped\n    ports:\n      - \"19999:19999\"\n    volumes:\n      - {{APPDATA}}/config:/etc/netdata\n      - {{APPDATA}}/lib:/var/lib/netdata\n      - {{APPDATA}}/cache:/var/cache/netdata\n      - /etc/passwd:/host/etc/passwd:ro\n      - /etc/group:/host/etc/group:ro\n      - /proc:/host/proc:ro\n      - /sys:/host/sys:ro\n      - /etc/os-release:/host/etc/os-release:ro\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    pid: host\n    cap_add:\n      - SYS_PTRACE\n      - SYS_ADMIN\n    security_opt:\n      - apparmor:unconfined\n",
+  "minRam": 512,
+  "i18n": {
+    "en": {
+      "tagline": "Real-time monitoring",
+      "description": "Hundreds of per-second charts on CPU, memory, disks, network and apps."
+    }
+  }
+}

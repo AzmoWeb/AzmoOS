@@ -1,0 +1,24 @@
+{
+  "id": "cloudflared",
+  "name": "Cloudflare Tunnel",
+  "category": "Réseau",
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cloudflare.png",
+  "port": 0,
+  "arch": [
+    "arm64",
+    "arm",
+    "amd64"
+  ],
+  "tagline": "Publie tes apps sans ouvrir de port",
+  "description": "Rends une application accessible sur Internet via Cloudflare, sans toucher à ta box.",
+  "notes": "Crée un tunnel dans le tableau de bord Cloudflare Zero Trust, puis colle son jeton dans TUNNEL_TOKEN (configuration avancée).",
+  "compose": "services:\n  cloudflared:\n    image: cloudflare/cloudflared:latest\n    container_name: cloudflared\n    restart: unless-stopped\n    environment:\n      - TUNNEL_TOKEN=colle-ton-jeton-ici\n    command: tunnel --no-autoupdate run\n",
+  "minRam": 64,
+  "i18n": {
+    "en": {
+      "tagline": "Publish your apps without opening ports",
+      "description": "Make an app reachable on the Internet through Cloudflare, without touching your router.",
+      "notes": "Create a tunnel in the Cloudflare Zero Trust dashboard, then paste its token in TUNNEL_TOKEN (advanced configuration)."
+    }
+  }
+}

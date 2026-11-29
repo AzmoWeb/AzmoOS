@@ -977,4 +977,7 @@ export const en: Record<string, string> = {
   "Docker Hub limite les téléchargements pour le moment ; nouvel essai au prochain passage": "Docker Hub is limiting downloads right now; will try again on the next run",
   "pas d'accès à Internet pour télécharger la nouvelle version": "no Internet access to download the new version",
   "plus assez de place sur le disque pour télécharger la nouvelle version": "not enough disk space to download the new version",
+  "Cette page n'a pas pu s'afficher": "This page could not be displayed",
+  "Le reste d'Azmo OS fonctionne. Recharge la page ; si le problème revient, copie le message ci-dessous dans un rapport de bug.": "The rest of Azmo OS still works. Reload the page; if the problem comes back, copy the message below into a bug report.",
+  "Recharger": "Reload",
 };
