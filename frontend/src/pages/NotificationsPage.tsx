@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, Send, Thermometer, HardDrive, MemoryStick, Package, Gift, ShieldAlert, Archive, Smartphone, CheckCheck, Trash2 } from "lucide-react";
+import { Bell, Send, Thermometer, HardDrive, MemoryStick, Package, Gift, ShieldAlert, Archive, Smartphone, CheckCheck, Trash2, BellOff } from "lucide-react";
 import { api } from "../api/client";
 import type { AzmoNotification, NotifySettings } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -37,7 +37,7 @@ function History() {
         {unread > 0 && <Button size="sm" icon={<CheckCheck />} onClick={async () => { await api.post("/api/notifications/read", { id: 0 }); data.reload(); }}>{t("Tout marquer comme lu")}</Button>}
         {items.some((n) => n.read) && <Button size="sm" variant="ghost" icon={<Trash2 />} onClick={async () => { await api.post("/api/notifications/clear"); data.reload(); }}>{t("Effacer les notifications lues")}</Button>}
       </div>
-      {items.length === 0 ? <Card><Empty emoji="🔕" title={t("Rien à signaler")}>{t("Tout va bien ! Les alertes apparaîtront ici : température, stockage, applications, mises à jour, sécurité…")}</Empty></Card> : (
+      {items.length === 0 ? <Card><Empty icon={<BellOff />} title={t("Rien à signaler")}>{t("Tout va bien ! Les alertes apparaîtront ici : température, stockage, applications, mises à jour, sécurité…")}</Empty></Card> : (
         <div className="card pad-0">
           <ul className="timeline">
             {items.map((n) => (
@@ -139,7 +139,7 @@ function SettingsForm({ tab }: { tab: "alerts" | "channels" }) {
             {test && (
               <div className="stack" style={{ gap: 8, marginTop: 4 }}>
                 {Object.keys(test).length === 0 && <Callout mood="warn">{t("Active au moins un service ci-dessus pour tester.")}</Callout>}
-                {Object.entries(test).map(([k, v]) => <Callout key={k} mood={v === "ok" ? "good" : "bad"} title={k}>{v === "ok" ? t("Message envoyé, vérifie ton téléphone 📱") : v}</Callout>)}
+                {Object.entries(test).map(([k, v]) => <Callout key={k} mood={v === "ok" ? "good" : "bad"} title={k}>{v === "ok" ? t("Message envoyé, vérifie ton téléphone.") : v}</Callout>)}
               </div>
             )}
           </Card>

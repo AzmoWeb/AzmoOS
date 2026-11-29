@@ -25,16 +25,27 @@ func New(root string) *FS { return &FS{root: filepath.Clean(root)} }
 
 var ErrOutside = errors.New("chemin hors de la zone autorisée")
 
+// inside indique si p est la racine ou se trouve dessous.
+func inside(p, root string) bool {
+	if root == string(os.PathSeparator) {
+		return strings.HasPrefix(p, root)
+	}
+	return p == root || strings.HasPrefix(p, root+string(os.PathSeparator))
+}
+
+// Root renvoie la racine du gestionnaire (/DATA, ou / en mode root).
+func (f *FS) Root() string { return f.root }
+
 // Resolve convertit un chemin relatif en chemin absolu sûr.
 func (f *FS) Resolve(rel string) (string, error) {
 	p := filepath.Join(f.root, filepath.Clean("/"+rel))
-	if p != f.root && !strings.HasPrefix(p, f.root+string(os.PathSeparator)) {
+	if !inside(p, f.root) {
 		return "", ErrOutside
 	}
 	// Refuse les liens symboliques qui sortent de la racine.
 	if real, err := filepath.EvalSymlinks(p); err == nil {
 		rootReal, _ := filepath.EvalSymlinks(f.root)
-		if real != rootReal && !strings.HasPrefix(real, rootReal+string(os.PathSeparator)) {
+		if !inside(real, rootReal) {
 			return "", ErrOutside
 		}
 	}
@@ -105,6 +116,9 @@ func (f *FS) Delete(path string) error {
 	}
 	if p == f.root {
 		return errors.New("impossible de supprimer la racine")
+	}
+	if f.root == string(os.PathSeparator) && filepath.Dir(p) == f.root {
+		return errors.New("protection : un dossier système de premier niveau (/etc, /usr, /home…) ne peut pas être supprimé d'ici")
 	}
 	return os.RemoveAll(p)
 }

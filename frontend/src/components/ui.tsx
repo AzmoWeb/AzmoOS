@@ -1,5 +1,5 @@
 import { type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes, forwardRef, useState } from "react";
-import { Info, AlertTriangle, XCircle, CheckCircle2, Search as SearchIcon } from "lucide-react";
+import { Info, AlertTriangle, XCircle, CheckCircle2, Search as SearchIcon, AlertCircle, Inbox } from "lucide-react";
 import type { Mood } from "../lib/human";
 import { avatarHue } from "../lib/human";
 import { t } from "../lib/i18n";
@@ -170,10 +170,10 @@ export function Loading({ label = t("Chargement…") }: { label?: string }) {
   );
 }
 
-export function Empty({ emoji, title, children, action }: { emoji: string; title: string; children?: ReactNode; action?: ReactNode }) {
+export function Empty({ icon, title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="empty">
-      <div className="emoji">{emoji}</div>
+      <div className="emoji">{icon ?? <Inbox />}</div>
       <h3>{title}</h3>
       {children && <p>{children}</p>}
       {action}
@@ -194,7 +194,7 @@ export function Callout({ mood, children, title }: { mood?: Mood | "info"; child
 export function ErrorBox({ error, onRetry }: { error: string; onRetry?: () => void }) {
   return (
     <Card>
-      <Empty emoji="😕" title={t("Oups, ça n'a pas marché")} action={onRetry && <Button onClick={onRetry}>{t("Réessayer")}</Button>}>
+      <Empty icon={<AlertCircle />} title={t("Oups, ça n'a pas marché")} action={onRetry && <Button onClick={onRetry}>{t("Réessayer")}</Button>}>
         {error}
       </Empty>
     </Card>
@@ -204,7 +204,7 @@ export function ErrorBox({ error, onRetry }: { error: string; onRetry?: () => vo
 export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
   const hue = avatarHue(name);
   return (
-    <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.42, background: `linear-gradient(135deg, hsl(${hue} 70% 62%), hsl(${(hue + 40) % 360} 75% 58%))` }}>
+    <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.42, background: `hsl(${hue} 38% 45%)` }}>
       {(name.trim()[0] ?? "?").toUpperCase()}
     </div>
   );

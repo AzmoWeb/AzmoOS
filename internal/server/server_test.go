@@ -165,3 +165,16 @@ func TestAuthFlowAndPermissions(t *testing.T) {
 	}
 	res.Body.Close()
 }
+
+// doList fait une requête GET dont la réponse est une liste.
+func (c *client) doList(method, path string) (int, []any) {
+	req, _ := http.NewRequest(method, c.u+path, nil)
+	res, err := c.hc.Do(req)
+	if err != nil {
+		c.t.Fatal(err)
+	}
+	defer res.Body.Close()
+	var out []any
+	_ = json.NewDecoder(res.Body).Decode(&out)
+	return res.StatusCode, out
+}

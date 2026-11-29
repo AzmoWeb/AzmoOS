@@ -1,4 +1,4 @@
-import { RefreshCw, Package, Sparkles, Power } from "lucide-react";
+import { RefreshCw, Package, Sparkles, Power, CheckCircle2 } from "lucide-react";
 import { api } from "../api/client";
 import type { UpdatesResponse } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -53,13 +53,13 @@ export function Updates() {
               {self ? <div className="row"><Spinner /> {t("Installation de la nouvelle version…")}</div>
                 : d.azmoos.available && d.azmoos.latest ? (
                   <>
-                    <Callout mood="good" title={t("Nouvelle version : {0} 🎁", d.azmoos.latest.version)}>
+                    <Callout mood="good" title={t("Nouvelle version : {0}", d.azmoos.latest.version)}>
                       <div className="small" style={{ whiteSpace: "pre-line", maxHeight: 160, overflow: "auto" }}>{d.azmoos.latest.notes || t("Améliorations et corrections.")}</div>
                     </Callout>
                     <Button variant="primary" style={{ marginTop: 14 }} onClick={upgradeSelf}>{t("Installer")} {d.azmoos.latest.version}</Button>
                   </>
                 ) : (
-                  <p className="muted">{d.azmoos.error ? d.azmoos.error : t("Tu as la dernière version. 👌")}{d.azmoos.checked ? t(" Dernière vérification {0}.", ago(d.azmoos.checked)) : ""}</p>
+                  <p className="muted">{d.azmoos.error ? d.azmoos.error : t("Tu as la dernière version.")}{d.azmoos.checked ? t(" Dernière vérification {0}.", ago(d.azmoos.checked)) : ""}</p>
                 )}
             </Card>
             <Card title={t("Système (Raspberry Pi OS)")} icon={<Package />}>
@@ -82,7 +82,7 @@ export function Updates() {
               </table></div>
             </div>
           )}
-          {!d.packages.length && !apt && <Card flat><Empty emoji="✅" title={t("Rien à faire")}>{t("Tout est à jour, profite !")}</Empty></Card>}
+          {!d.packages.length && !apt && <Card flat><Empty icon={<CheckCircle2 />} title={t("Rien à faire")}>{t("Tout est à jour, profite !")}</Empty></Card>}
         </div>
       )}
       {log && <JobLog id={log} onClose={() => setLog(null)} />}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Boxes, Layers, Database, MoreVertical, Play, Square, RotateCw, ScrollText, Trash2, Sparkles } from "lucide-react";
+import { Boxes, Layers, Database, MoreVertical, Play, Square, RotateCw, ScrollText, Trash2, Sparkles, Package } from "lucide-react";
 import { api, q } from "../api/client";
 import type { Container, ContainerStats, DockerImage, DockerVolume } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -42,7 +42,7 @@ function ContainerList() {
 
   if (list.error && !list.data) return <ErrorBox error={list.error} onRetry={list.reload} />;
   if (!list.data) return <Loading />;
-  if (!list.data.length) return <Card><Empty emoji="📦" title={t("Aucun conteneur")}>{t("Installe une application depuis l'App Store pour voir ses conteneurs ici.")}</Empty></Card>;
+  if (!list.data.length) return <Card><Empty icon={<Package />} title={t("Aucun conteneur")}>{t("Installe une application depuis l'App Store pour voir ses conteneurs ici.")}</Empty></Card>;
   return (
     <div className="card pad-0">
       <div className="table-wrap">
@@ -90,14 +90,14 @@ function Images() {
   const prune = async () => {
     if (!(await confirm({ title: t("Faire le ménage ?"), confirm: t("Nettoyer"), body: t("Je vais supprimer les {0} images qui ne sont utilisées par aucune application. Tes données ne sont pas touchées.", unused.length) }))) return;
     setBusy(true);
-    try { const r = await api.post<{ reclaimed: number }>("/api/docker/prune"); toast(t("{0} libérés 🧹", bytes(r.reclaimed)), "good"); list.reload(); }
+    try { const r = await api.post<{ reclaimed: number }>("/api/docker/prune"); toast(t("{0} libérés", bytes(r.reclaimed)), "good"); list.reload(); }
     catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }
   };
   return (
     <div className="stack">
       <Card>
         <div className="row">
-          <div><b>{list.data.length} {t("images")}</b> {t("occupent")} <b>{bytes(total)}</b>.<div className="muted small">{unused.length ? t("{0} ne servent plus à rien.", unused.length) : t("Toutes sont utilisées. 👌")}</div></div>
+          <div><b>{list.data.length} {t("images")}</b> {t("occupent")} <b>{bytes(total)}</b>.<div className="muted small">{unused.length ? t("{0} ne servent plus à rien.", unused.length) : t("Toutes sont utilisées.")}</div></div>
           <div className="spacer" />
           <Button icon={<Sparkles />} loading={busy} disabled={!unused.length} onClick={prune}>{t("Faire le ménage")}</Button>
         </div>
@@ -123,7 +123,7 @@ function Volumes() {
   const list = usePoll(() => api.get<DockerVolume[]>("/api/docker/volumes"));
   if (list.error && !list.data) return <ErrorBox error={list.error} onRetry={list.reload} />;
   if (!list.data) return <Loading />;
-  if (!list.data.length) return <Card><Empty emoji="🗄️" title={t("Aucun volume Docker")}>{t("Les applications Azmo OS rangent leurs données dans")} <code>/DATA/AppData</code>{t(", visibles dans Fichiers.")}</Empty></Card>;
+  if (!list.data.length) return <Card><Empty icon={<Database />} title={t("Aucun volume Docker")}>{t("Les applications Azmo OS rangent leurs données dans")} <code>/DATA/AppData</code>{t(", visibles dans Fichiers.")}</Empty></Card>;
   return (
     <div className="card pad-0"><div className="table-wrap"><table className="table">
       <thead><tr><th>{t("Volume")}</th><th className="hide-sm">{t("Application")}</th><th className="hide-sm">{t("Emplacement")}</th><th>{t("Statut")}</th><th /></tr></thead>

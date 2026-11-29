@@ -63,7 +63,7 @@ function SetupDialog({ onClose, onDone }: { onClose: () => void; onDone: () => P
   };
 
   if (codes) return (
-    <Modal title={t("C'est activé ! 🎉")} onClose={onClose} footer={<><Button onClick={download} icon={<Download />}>{t("Télécharger")}</Button><Button variant="primary" onClick={onClose}>{t("J'ai mis mes codes à l'abri")}</Button></>}>
+    <Modal title={t("Double authentification activée")} onClose={onClose} footer={<><Button onClick={download} icon={<Download />}>{t("Télécharger")}</Button><Button variant="primary" onClick={onClose}>{t("J'ai mis mes codes à l'abri")}</Button></>}>
       <Callout mood="warn" title={t("Garde ces codes de secours précieusement")}>{t("Si tu perds ton téléphone, chacun de ces codes te permettra de te connecter une fois. Note-les sur papier ou dans ton gestionnaire de mots de passe.")}</Callout>
       <div className="codes" style={{ marginTop: 16 }}>{codes.map((c) => <span key={c}>{c}</span>)}</div>
     </Modal>
@@ -148,7 +148,7 @@ export function HTTPSCard() {
   const apply = async (enabled: boolean, redirect: boolean) => {
     if (redirect && !d.secure && !(await confirm({ title: t("Passer tout en HTTPS ?"), confirm: t("Activer la redirection"), body: t("Toutes les connexions seront redirigées vers https://. Installe d'abord le certificat sur tes appareils pour éviter l'avertissement du navigateur.") }))) return;
     setBusy(true);
-    try { await api.post("/api/https", { enabled, redirect }); toast(enabled ? t("HTTPS activé 🔒") : t("HTTPS désactivé"), "good"); setTimeout(info.reload, 400); }
+    try { await api.post("/api/https", { enabled, redirect }); toast(enabled ? t("HTTPS activé") : t("HTTPS désactivé"), "good"); setTimeout(info.reload, 400); }
     catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }
   };
 

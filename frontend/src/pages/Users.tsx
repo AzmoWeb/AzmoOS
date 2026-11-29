@@ -89,7 +89,7 @@ function UserDialog({ user, onClose, onSaved }: { user: User | null; onClose: ()
     try {
       if (user) await api.put(`/api/users/${q(user.username)}`, { display, role, perms });
       else await api.post("/api/users", { username, display, password, role, perms });
-      toast(user ? t("Modifications enregistrées") : t("Bienvenue à {0} ! 🎉", display), "good");
+      toast(user ? t("Modifications enregistrées") : t("Compte de {0} créé.", display), "good");
       onSaved();
       onClose();
     } catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Download, Check, Cpu, MemoryStick, Globe, ChevronDown } from "lucide-react";
+import { Download, Check, Cpu, MemoryStick, Globe, ChevronDown, Search as SearchIcon } from "lucide-react";
 import { api } from "../api/client";
 import type { CatalogApp } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -12,10 +12,6 @@ import { appText, t } from "../lib/i18n";
 import { appWarning, profileHint } from "../lib/human";
 
 const ALL = "*";
-const categoryEmoji: Record<string, string> = {
-  "Multimédia": "🎬", Cloud: "☁️", Domotique: "🏡", "Réseau": "🌐", "Sécurité": "🔒", Outils: "🧰",
-  "Développement": "💻", "Téléchargement": "⬇️", Sauvegarde: "💾",
-};
 
 export function StorePage() {
   const { status } = useSession();
@@ -24,7 +20,7 @@ export function StorePage() {
   const [query, setQuery] = useState(() => new URLSearchParams(location.search).get("q") ?? "");
   const [sel, setSel] = useState<CatalogApp | null>(null);
 
-  const categories = useMemo(() => [ALL, ...new Set((cat.data ?? []).map((a) => a.category))], [cat.data]);
+  const categories = useMemo(() => [ALL, ...[...new Set((cat.data ?? []).map((a) => a.category))].sort((a, b) => t(a).localeCompare(t(b)))], [cat.data]);
   const list = useMemo(() => {
     const qq = query.toLowerCase().trim();
     return (cat.data ?? []).filter((a) => (filter === ALL || a.category === filter) && (!qq || `${a.name} ${appText(a, "tagline", a.tagline)} ${a.description} ${a.category}`.toLowerCase().includes(qq)));
@@ -44,11 +40,11 @@ export function StorePage() {
       )}
       <div className="chips">
         {categories.map((c) => (
-          <button key={c} className={`chip ${c === filter ? "active" : ""}`} onClick={() => setFilter(c)}>{categoryEmoji[c] ?? "✨"} {c === ALL ? t("Tout") : t(c)}</button>
+          <button key={c} className={`chip ${c === filter ? "active" : ""}`} onClick={() => setFilter(c)}>{c === ALL ? t("Tout") : t(c)}{cat.data && <span className="chip-count">{c === ALL ? cat.data.length : cat.data.filter((a) => a.category === c).length}</span>}</button>
         ))}
       </div>
       {cat.error ? <ErrorBox error={cat.error} onRetry={cat.reload} /> : !cat.data ? <Loading /> : list.length === 0 ? (
-        <Card><Empty emoji="🔍" title={t("Aucune application trouvée")}>{t("Essaie un autre mot, ou ajoute ta propre application depuis « Mes applications ».")}</Empty></Card>
+        <Card><Empty icon={<SearchIcon />} title={t("Aucune application trouvée")}>{t("Essaie un autre mot, ou ajoute ta propre application depuis « Mes applications ».")}</Empty></Card>
       ) : (
         <div className="store-grid">
           {list.map((a, i) => (

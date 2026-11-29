@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarClock, Plus, Play, Pencil, Trash2, FolderOpen, Cloud, History, RotateCcw, CheckCircle2, XCircle } from "lucide-react";
+import { CalendarClock, Plus, Play, Pencil, Trash2, FolderOpen, Cloud, History, RotateCcw, CheckCircle2, XCircle, Inbox } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { BackupFile, BackupSchedule, SchedulesResponse } from "../api/types";
@@ -39,7 +39,7 @@ export function BackupSchedules() {
   return (
     <Card title={t("Sauvegardes automatiques")} icon={<CalendarClock />} right={<Button size="sm" variant="primary" icon={<Plus />} onClick={() => setEdit(blank)}>{t("Planifier")}</Button>}
       sub={t("Azmo OS sauvegarde tout seul, chaque jour ou chaque semaine, vers un disque ou le cloud. S'il était éteint à l'heure prévue, il rattrape au démarrage.")}>
-      {schedules.length === 0 ? <Empty emoji="🗓️" title={t("Aucune sauvegarde planifiée")} action={<Button variant="primary" icon={<Plus />} onClick={() => setEdit(blank)}>{t("Planifier ma première sauvegarde")}</Button>}>{t("Le conseil : une sauvegarde chaque nuit sur un disque USB, et une chaque semaine dans le cloud.")}</Empty> : schedules.map((b) => {
+      {schedules.length === 0 ? <Empty icon={<CalendarClock />} title={t("Aucune sauvegarde planifiée")} action={<Button variant="primary" icon={<Plus />} onClick={() => setEdit(blank)}>{t("Planifier ma première sauvegarde")}</Button>}>{t("Le conseil : une sauvegarde chaque nuit sur un disque USB, et une chaque semaine dans le cloud.")}</Empty> : schedules.map((b) => {
         const job = running("backup", b.id);
         return (
           <div key={b.id} className="toggle-row" style={{ alignItems: "flex-start" }}>
@@ -87,7 +87,7 @@ function ScheduleDialog({ value, rclone, onClose, onSaved }: { value: BackupSche
   const save = async () => {
     setBusy(true);
     const target = cloud ? `rclone:${remote}:${cloudPath}` : b.target;
-    try { await api.post("/api/backups/schedules", { ...b, target }); toast(t("Sauvegarde planifiée ✨"), "good"); onSaved(); onClose(); }
+    try { await api.post("/api/backups/schedules", { ...b, target }); toast(t("Sauvegarde planifiée"), "good"); onSaved(); onClose(); }
     catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }
   };
 
@@ -117,7 +117,7 @@ function ScheduleDialog({ value, rclone, onClose, onSaved }: { value: BackupSche
 
       <Field label={t("Destination")}>
         <div className="grid grid-2" style={{ gap: 10 }}>
-          {([["local", "💽 Disque ou dossier", "Un disque USB, un partage réseau monté, ou un dossier du Pi."], ["cloud", "☁️ Cloud", "Google Drive, Dropbox, OneDrive, S3… avec rclone."]] as const).map(([id, t, d]) => (
+          {([["local", "Disque ou dossier", "Un disque USB, un partage réseau monté, ou un dossier du Pi."], ["cloud", "Cloud", "Google Drive, Dropbox, OneDrive, S3… avec rclone."]] as const).map(([id, t, d]) => (
             <button type="button" key={id} className="card flat" onClick={() => set("target", id === "cloud" ? "rclone:" : "/Backups/Automatiques")}
               style={{ textAlign: "left", cursor: "pointer", padding: 14, borderColor: (id === "cloud") === cloud ? "var(--brand)" : undefined, boxShadow: (id === "cloud") === cloud ? "0 0 0 3px var(--brand-soft)" : undefined }}>
               <b>{t}</b><div className="small muted">{d}</div>
@@ -160,12 +160,12 @@ function FilesDialog({ schedule, onClose }: { schedule: BackupSchedule; onClose:
   const files = usePoll(() => api.get<BackupFile[]>(`/api/backups/schedules/${schedule.id}/files`));
   const restore = async (f: BackupFile) => {
     if (!(await confirm({ title: t("Restaurer cette sauvegarde ?"), danger: true, confirm: t("Restaurer"), body: <>{t("La configuration actuelle sera remplacée par celle du")} <b>{dateTime(f.time)}</b>{t(". Les applications seront redéployées.")}</> }))) return;
-    try { await api.post(`/api/backups/schedules/${schedule.id}/restore`, { file: f.name }); toast(t("Sauvegarde restaurée ✨"), "good"); onClose(); }
+    try { await api.post(`/api/backups/schedules/${schedule.id}/restore`, { file: f.name }); toast(t("Sauvegarde restaurée"), "good"); onClose(); }
     catch (e) { toast((e as Error).message, "bad"); }
   };
   return (
     <Modal title={t("Sauvegardes de « {0} »", schedule.name)} sub={targetLabel(schedule.target)} onClose={onClose}>
-      {files.error ? <Callout mood="bad">{files.error}</Callout> : !files.data ? <Loading /> : files.data.length === 0 ? <Empty emoji="📭" title={t("Aucune sauvegarde pour l'instant")} /> : (
+      {files.error ? <Callout mood="bad">{files.error}</Callout> : !files.data ? <Loading /> : files.data.length === 0 ? <Empty icon={<Inbox />} title={t("Aucune sauvegarde pour l'instant")} /> : (
         files.data.map((f) => (
           <div key={f.name} className="toggle-row">
             <div className="txt"><b>{dateTime(f.time)}</b><span className="mono">{f.name} · {bytes(f.size)}</span></div>

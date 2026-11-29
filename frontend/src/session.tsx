@@ -52,7 +52,7 @@ export function JobsProvider({ children }: { children: ReactNode }) {
         const before = prev.current.get(j.id + j.start);
         if (before === "running" && j.status !== "running") {
           const what = `${actionLabel[j.action] ?? j.action} ${targetName(j)}`.trim();
-          toast(j.status === "done" ? t("{0} : c'est fait ✨", what) : t("{0} : ça a échoué. Regarde le détail dans le journal.", what), j.status === "done" ? "good" : "bad");
+          toast(j.status === "done" ? t("{0} : terminé", what) : t("{0} : ça a échoué. Regarde le détail dans le journal.", what), j.status === "done" ? "good" : "bad");
           listeners.current.forEach((l) => l(j));
         }
       }

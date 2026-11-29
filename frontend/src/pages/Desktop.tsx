@@ -31,13 +31,12 @@ function Clock() {
 /** Jauge circulaire. */
 function Ring({ value, label, sub, mood, icon }: { value: number; label: string; sub: string; mood: "good" | "warn" | "bad"; icon: React.ReactNode }) {
   const r = 30, c = 2 * Math.PI * r;
-  const color = mood === "bad" ? "var(--bad)" : mood === "warn" ? "var(--warn)" : "url(#ringGrad)";
+  const color = mood === "bad" ? "var(--bad)" : mood === "warn" ? "var(--warn)" : "var(--brand)";
   return (
     <div className="ring">
       <svg viewBox="0 0 76 76" width="76" height="76" aria-hidden>
-        <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8b7bff" /><stop offset="1" stopColor="#ff8a65" /></linearGradient></defs>
-        <circle cx="38" cy="38" r={r} fill="none" stroke="currentColor" strokeOpacity=".14" strokeWidth="7" />
-        <circle cx="38" cy="38" r={r} fill="none" stroke={color} strokeWidth="7" strokeLinecap="round"
+                <circle cx="38" cy="38" r={r} fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="6" />
+        <circle cx="38" cy="38" r={r} fill="none" stroke={color} strokeWidth="6" strokeLinecap="butt"
           strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, Math.max(0, value)) / 100)} transform="rotate(-90 38 38)" style={{ transition: "stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)" }} />
       </svg>
       <div className="ring-center">{icon}<b>{Math.round(value)}<small>%</small></b></div>
@@ -109,7 +108,7 @@ function AppsWidget({ data }: { data?: AppsResponse | null }) {
         <Link to="/apps"><b className={down.length ? "mood-warn" : ""}>{down.length}</b><span>{down.length > 1 ? t("arrêtées") : t("arrêtée")}</span></Link>
       </div>
       {down.length > 0 ? <div className="small muted">{t("À l'arrêt : {0}", down.slice(0, 3).map((a) => a.name).join(", ") + (down.length > 3 ? "…" : ""))}</div>
-        : data.apps.length > 0 && <div className="small muted">{t("Toutes tes applications tournent. 👌")}</div>}
+        : data.apps.length > 0 && <div className="small muted">{t("Toutes les applications tournent.")}</div>}
     </section>
   );
 }
@@ -126,7 +125,7 @@ function NoteWidget() {
   };
   return (
     <section className="widget">
-      <div className="widget-title"><StickyNote /> {t("Pense-bête")}<span className="spacer" /><span className="small muted">{state === "saving" ? "…" : state === "saved" ? t("Enregistré ✓") : ""}</span></div>
+      <div className="widget-title"><StickyNote /> {t("Pense-bête")}<span className="spacer" /><span className="small muted">{state === "saving" ? "…" : state === "saved" ? t("Enregistré") : ""}</span></div>
       {text === null ? <Loading /> : (
         <textarea className="note-area" value={text} maxLength={4000} onChange={(e) => change(e.target.value)}
           placeholder={t("Une idée, une liste de courses, le code du Wi-Fi des invités… C'est enregistré sur ton Pi.")} />

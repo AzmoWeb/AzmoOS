@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HardDrive, Usb, MemoryStick, Share2, Plus, Trash2, KeyRound, FolderOpen, Copy } from "lucide-react";
+import { HardDrive, Usb, MemoryStick, Share2, Plus, Trash2, KeyRound, FolderOpen, Copy, Folders } from "lucide-react";
 import { api, q } from "../api/client";
 import type { Disk, Partition, Share, SharesResponse, User } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -79,7 +79,7 @@ function PartitionRow({ p, onOp, confirm }: { p: Partition; onOp: (n: string, b:
         <span className="muted small">{bytes(p.size)}</span>
         <div className="spacer" />
         {!p.system && p.fstype && (p.mountpoint
-          ? <Button size="sm" onClick={async () => { if (await confirm({ title: t("Éjecter ce disque ?"), confirm: t("Éjecter"), body: t("Les applications qui l'utilisent n'y auront plus accès. Tu pourras ensuite le débrancher sans risque.") })) onOp("unmount", { path: p.path }, t("Disque éjecté, tu peux le débrancher 👍")); }}>{t("Éjecter")}</Button>
+          ? <Button size="sm" onClick={async () => { if (await confirm({ title: t("Éjecter ce disque ?"), confirm: t("Éjecter"), body: t("Les applications qui l'utilisent n'y auront plus accès. Tu pourras ensuite le débrancher sans risque.") })) onOp("unmount", { path: p.path }, t("Disque éjecté, tu peux le débrancher.")); }}>{t("Éjecter")}</Button>
           : <Button size="sm" variant="primary" onClick={() => onOp("mount", { path: p.path }, t("Disque prêt ! Retrouve-le dans Fichiers → Disques"))}>{t("Utiliser ce disque")}</Button>)}
       </div>
       {p.mountpoint && (
@@ -145,14 +145,14 @@ function Shares() {
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => toast(t("Copié !"), "good"));
 
   if (!st.installed) return (
-    <Card><Empty emoji="🗂️" title={t("Le partage réseau n'est pas installé")}>{t("Installe Samba sur ton Pi avec")} <code>sudo apt install samba</code> {t("(déjà inclus dans l'image Azmo OS), puis reviens ici.")}</Empty></Card>
+    <Card><Empty icon={<Folders />} title={t("Le partage réseau n'est pas installé")}>{t("Installe Samba sur ton Pi avec")} <code>sudo apt install samba</code> {t("(déjà inclus dans l'image Azmo OS), puis reviens ici.")}</Empty></Card>
   );
 
   return (
     <div className="stack">
       <Card title={t("Comment s'y connecter ?")} icon={<Share2 />}>
         <div className="grid grid-3" style={{ gap: 14 }}>
-          {[["🪟 Windows", `\\\\${host}`], ["🍎 Mac", `smb://${host}.local`], ["🐧 Linux / 📱 Mobile", `smb://${host}.local`]].map(([os, addr]) => (
+          {[["Windows", `\\\\${host}`], ["Mac", `smb://${host}.local`], ["Linux / Mobile", `smb://${host}.local`]].map(([os, addr]) => (
             <div key={os} className="card flat" style={{ padding: 14 }}>
               <div className="small bold">{os}</div>
               <div className="row" style={{ marginTop: 4 }}><code style={{ flex: 1 }}>{addr}</code><button className="icon-btn" onClick={() => copy(addr)} aria-label={t("Copier")}><Copy /></button></div>
@@ -163,7 +163,7 @@ function Shares() {
       </Card>
 
       <Card title={t("Dossiers partagés")} icon={<FolderOpen />} right={<Button size="sm" variant="primary" icon={<Plus />} onClick={() => setEdit({ name: "", path: "/", readOnly: false, guest: false, users: [] })}>{t("Partager un dossier")}</Button>}>
-        {shares.length === 0 ? <Empty emoji="📂" title={t("Aucun dossier partagé")}>{t("Partage par exemple ton dossier Media pour regarder tes films depuis la télé ou l'ordinateur.")}</Empty> : (
+        {shares.length === 0 ? <Empty icon={<FolderOpen />} title={t("Aucun dossier partagé")}>{t("Partage par exemple ton dossier Media pour regarder tes films depuis la télé ou l'ordinateur.")}</Empty> : (
           shares.map((s) => (
             <div key={s.name} className="toggle-row">
               <div className="txt">
@@ -210,7 +210,7 @@ function ShareDialog({ share, users, onClose, onSaved }: { share: Share; users: 
   const [busy, setBusy] = useState(false);
   const save = async () => {
     setBusy(true);
-    try { await api.post("/api/shares", s); toast(t("« {0} » est partagé sur le réseau 🎉", s.name), "good"); onSaved(); onClose(); }
+    try { await api.post("/api/shares", s); toast(t("« {0} » est partagé sur le réseau", s.name), "good"); onSaved(); onClose(); }
     catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }
   };
   return (

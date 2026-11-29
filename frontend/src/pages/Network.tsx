@@ -56,12 +56,12 @@ function WifiCard({ onChanged }: { onChanged: () => void }) {
   const connect = async () => {
     if (!sel) return;
     setBusy(true);
-    try { await api.post("/api/network/wifi/connect", { ssid: sel.ssid, password: pw }); toast(t("Connecté à {0} 📶", sel.ssid), "good"); setSel(null); scan.reload(); onChanged(); }
+    try { await api.post("/api/network/wifi/connect", { ssid: sel.ssid, password: pw }); toast(t("Connecté à {0}", sel.ssid), "good"); setSel(null); scan.reload(); onChanged(); }
     catch (e) { toast((e as Error).message, "bad"); } finally { setBusy(false); }
   };
   return (
     <Card title={t("Réseaux Wi-Fi à proximité")} icon={<Wifi />} right={<Button size="sm" variant="ghost" icon={scan.loading ? <Spinner small /> : <RefreshCw />} onClick={scan.reload}>{t("Actualiser")}</Button>}>
-      {scan.error ? <Callout mood="warn">{scan.error}</Callout> : !scan.data ? <Loading label={t("Je scanne les ondes…")} /> : scan.data.length === 0 ? <Empty emoji="📡" title={t("Aucun réseau trouvé")} /> : (
+      {scan.error ? <Callout mood="warn">{scan.error}</Callout> : !scan.data ? <Loading label={t("Je scanne les ondes…")} /> : scan.data.length === 0 ? <Empty icon={<Wifi />} title={t("Aucun réseau trouvé")} /> : (
         scan.data.map((w) => (
           <div key={w.ssid} className="toggle-row">
             <Wifi style={{ opacity: 0.35 + w.signal / 140, flex: "none" }} />

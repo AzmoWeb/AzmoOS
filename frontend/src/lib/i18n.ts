@@ -4,9 +4,9 @@
 import { en } from "../i18n/en";
 
 export type Lang = "fr" | "en";
-export const languages: { id: Lang; label: string; flag: string }[] = [
-  { id: "fr", label: "Français", flag: "🇫🇷" },
-  { id: "en", label: "English", flag: "🇬🇧" },
+export const languages: { id: Lang; label: string }[] = [
+  { id: "fr", label: "Français" },
+  { id: "en", label: "English" },
 ];
 
 const dictionaries: Record<Lang, Record<string, string> | null> = { fr: null, en };

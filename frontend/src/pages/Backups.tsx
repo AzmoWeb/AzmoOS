@@ -41,7 +41,7 @@ export function Backups() {
         </Card>
       </div>
       <div style={{ marginTop: 18 }}>
-        <Callout mood="good" title={t("Le bon réflexe 💡")}><ShieldCheck size={0} />{t("Garde une copie de ta sauvegarde ailleurs que sur le Pi : sur ton ordinateur, une clé USB ou ton cloud. Pour tes films et photos, utilise plutôt Duplicati ou Syncthing depuis l'App Store.")}</Callout>
+        <Callout mood="good" title={t("Bon à savoir")}><ShieldCheck size={0} />{t("Garde une copie de ta sauvegarde ailleurs que sur le Pi : sur ton ordinateur, une clé USB ou ton cloud. Pour tes films et photos, utilise plutôt Duplicati ou Syncthing depuis l'App Store.")}</Callout>
       </div>
     </>
   );

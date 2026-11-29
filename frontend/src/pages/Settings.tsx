@@ -33,7 +33,7 @@ export function Settings() {
   const power = (action: "reboot" | "poweroff") => async () => {
     const label = action === "reboot" ? t("Redémarrer") : t("Éteindre");
     if (!(await confirm({ title: t("{0} ton Pi ?", label), danger: action === "poweroff", confirm: label, body: action === "reboot" ? t("Ton Pi sera de retour dans environ une minute. Cette page se reconnectera toute seule.") : t("Pour le rallumer, il faudra débrancher puis rebrancher l'alimentation (ou appuyer sur le bouton du Pi 5).") }))) return;
-    try { await api.post("/api/system/power", { action }); toast(action === "reboot" ? t("À tout de suite ! 👋") : t("Bonne nuit ! 🌙")); } catch (e) { toast((e as Error).message, "bad"); }
+    try { await api.post("/api/system/power", { action }); toast(action === "reboot" ? t("Déconnecté") : t("Arrêt en cours")); } catch (e) { toast((e as Error).message, "bad"); }
   };
 
   return (
@@ -49,14 +49,14 @@ export function Settings() {
         <Card title={t("Mot de passe")} icon={<KeyRound />}>
           <Field label={t("Mot de passe actuel")}><PasswordInput value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" /></Field>
           <Field label={t("Nouveau mot de passe")} hint={<PasswordMeter value={pw} />}><PasswordInput value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" /></Field>
-          <Button disabled={!cur || pw.length < 8} onClick={run(async () => { await api.post("/api/me/password", { current: cur, password: pw }); setCur(""); setPw(""); }, "Mot de passe changé 🔐 Tes autres appareils ont été déconnectés.")}>{t("Changer le mot de passe")}</Button>
+          <Button disabled={!cur || pw.length < 8} onClick={run(async () => { await api.post("/api/me/password", { current: cur, password: pw }); setCur(""); setPw(""); }, "Mot de passe changé. Tes autres appareils ont été déconnectés.")}>{t("Changer le mot de passe")}</Button>
         </Card>
         <Card title={t("Langue")} icon={<Languages />}>
           <p className="muted small" style={{ marginBottom: 14 }}>{t("Choisis la langue de l'interface. Elle est enregistrée dans ton compte et sur cet appareil.")}</p>
           <div className="row">
             {languages.map((l) => (
               <Button key={l.id} variant={lang() === l.id ? "primary" : undefined} onClick={async () => { await api.post("/api/me/lang", { lang: l.id }).catch(() => undefined); setLang(l.id); }}>
-                {l.flag} {l.label}
+                {l.label}
               </Button>
             ))}
           </div>
@@ -85,7 +85,7 @@ export function Settings() {
             <div><div className="tiny muted">{t("Système")}</div><b>{sys.data?.os ?? "—"}</b></div>
             <div><div className="tiny muted"><Clock size={11} /> {t("Allumé depuis")}</div><b>{sys.data ? uptime(sys.data.uptime) : "—"}</b></div>
           </div>
-          <p className="made-by" style={{ textAlign: "left" }}>{t("Conçu avec ❤️ — Made by")} <b>Azmo</b></p>
+          <p className="made-by" style={{ textAlign: "left" }}>{t("Made by")} <b>Azmo</b></p>
         </Card>
       </div>
     </>

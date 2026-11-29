@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { Bell, Thermometer, HardDrive, MemoryStick, Package, Gift, ShieldAlert, Archive, Info, CheckCheck, Settings2 } from "lucide-react";
+import { Bell, Thermometer, HardDrive, MemoryStick, Package, Gift, ShieldAlert, Archive, Info, CheckCheck, Settings2, BellOff } from "lucide-react";
 import { api } from "../api/client";
 import type { AzmoNotification } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -64,7 +64,7 @@ function Panel({ anchor, items, onClose, reload }: { anchor: HTMLElement; items:
         <Link to="/notifications" className="icon-btn" title={t("Réglages des notifications")} onClick={onClose}><Settings2 /></Link>
       </header>
       <div className="notif-list">
-        {items.length === 0 ? <Empty emoji="🔕" title={t("Rien à signaler")}>{t("Azmo OS te préviendra ici si ton Pi a besoin de toi.")}</Empty> : items.slice(0, 40).map((n) => (
+        {items.length === 0 ? <Empty icon={<BellOff />} title={t("Rien à signaler")}>{t("Azmo OS te préviendra ici si ton Pi a besoin de toi.")}</Empty> : items.slice(0, 40).map((n) => (
           <div key={n.id} className={`notif ${n.read ? "" : "unread"}`} onClick={async () => { if (!n.read) { await api.post("/api/notifications/read", { id: n.id }); reload(); } }}>
             <div className={`tl-icon ${n.level}`}>{notifIcon(n.kind)}</div>
             <div style={{ minWidth: 0 }}>
