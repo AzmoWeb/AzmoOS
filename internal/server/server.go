@@ -124,6 +124,7 @@ func (s *Server) Handler() http.Handler {
 	s.routesWallpaper(handle)
 	s.routesV4(handle)
 	s.routesRoot(handle)
+	s.routesOSUpdate(handle)
 	mux.Handle("/api/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		fail(w, 404, errors.New("route inconnue"))
 	}))

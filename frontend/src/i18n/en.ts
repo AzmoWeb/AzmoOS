@@ -1030,4 +1030,10 @@ export const en: Record<string, string> = {
   "Depuis un autre appareil : ouvre http://{0}/api/https/azmoos.mobileconfig dans Safari sur l'iPhone.": "From another device: open http://{0}/api/https/azmoos.mobileconfig in Safari on the iPhone.",
   "Touche « Installer sur ce Mac », puis ouvre Réglages Système → Confidentialité et sécurité → Profils et installe « Azmo OS ».": "Click “Install on this Mac”, then open System Settings → Privacy & Security → Profiles and install “Azmo OS”.",
   "certificat de l'autorité illisible": "unreadable certificate authority",
+  "Mettre à jour automatiquement": "Update automatically",
+  "Les nouvelles versions s'installent toutes seules la nuit (entre 3 h et 6 h), après vérification SHA-256. L'interface redémarre en quelques secondes.": "New versions install themselves at night (between 3 and 6 a.m.), after a SHA-256 check. The interface restarts in a few seconds.",
+  "Mise à jour automatique activée": "Automatic updates enabled",
+  "Mise à jour automatique désactivée": "Automatic updates disabled",
+  "Mise à jour automatique d'Azmo OS activée": "Azmo OS automatic updates enabled",
+  "Mise à jour automatique d'Azmo OS désactivée": "Azmo OS automatic updates disabled",
 };

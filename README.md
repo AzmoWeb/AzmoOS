@@ -115,7 +115,7 @@ un assistant te guide pour créer ton compte. Sans réseau, le Pi crée son prop
 
 | Action | Commande |
 |---|---|
-| Mettre à jour Azmo OS | relancer la commande d'installation (comptes et données conservés), ou *Mises à jour* dans l'interface |
+| Mettre à jour Azmo OS | automatique chaque nuit ; sinon relancer la commande d'installation (comptes et données conservés) ou *Mises à jour* dans l'interface |
 | Lister les comptes | `sudo azmod user list` |
 | Ajouter un compte | `sudo azmod user add camille --member` |
 | Mot de passe oublié | `sudo azmod user passwd azmo` |

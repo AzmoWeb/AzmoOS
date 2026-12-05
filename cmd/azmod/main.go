@@ -133,14 +133,8 @@ func main() {
 	go srv.AppUpd.Loop()
 	go (&watch.Watcher{Notify: srv.Notify, Monitor: srv.Monitor, Docker: srv.Docker, Store: st, Jobs: runner, Updater: srv.Updater}).Run()
 
-	// Vérification des mises à jour en tâche de fond (au démarrage puis toutes les 12 h).
-	go func() {
-		time.Sleep(time.Minute)
-		for {
-			srv.Updater.Check()
-			time.Sleep(12 * time.Hour)
-		}
-	}()
+	// Nouvelles versions : vérification toutes les 6 h, installation automatique la nuit.
+	go srv.UpdateLoop()
 
 	evlog.Add(events.Info, "system", "", "", "Azmo OS "+version+" démarré sur "+hw.Model)
 	h := srv.Handler()

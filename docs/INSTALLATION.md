@@ -106,6 +106,11 @@ curl -fsSL https://raw.githubusercontent.com/AzmoWeb/AzmoOS/main/scripts/install
 Azmo OS s'installe depuis les **releases GitHub** (les versions publiées, par exemple `v0.5.0`).
 Une modification n'arrive sur ton Pi qu'une fois publiée dans une release.
 
+**Automatiquement** (à partir de la v0.5.1, activé par défaut) : ton Pi vérifie toutes les 6 heures si une nouvelle
+version est publiée, puis l'installe tout seul **la nuit, entre 3 h et 6 h** (ou au bout de deux jours s'il est éteint
+la nuit). Le fichier est vérifié par SHA-256 avant d'être installé, et une notification te prévient au redémarrage.
+Pour choisir toi-même le moment : *Mises à jour* → décoche **Mettre à jour automatiquement**.
+
 **Depuis l'interface** : *Mises à jour* → *Rechercher*, puis **Installer** quand une nouvelle version est proposée.
 
 **En SSH** (marche toujours, même si l'interface a un souci) : relance simplement la commande d'installation.

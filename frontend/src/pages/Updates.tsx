@@ -4,7 +4,7 @@ import type { UpdatesResponse } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
 import { useJobs } from "../session";
 import { useUI, Modal } from "../components/overlay";
-import { Badge, Button, Callout, Card, Empty, ErrorBox, Loading, PageHead, Spinner } from "../components/ui";
+import { Badge, Button, Callout, Card, Empty, ErrorBox, Loading, PageHead, Spinner, ToggleRow } from "../components/ui";
 import { ago } from "../lib/format";
 import { useEffect, useState } from "react";
 import { t } from "../lib/i18n";
@@ -61,6 +61,11 @@ export function Updates() {
                 ) : (
                   <p className="muted">{d.azmoos.error ? d.azmoos.error : t("Tu as la dernière version.")}{d.azmoos.checked ? t(" Dernière vérification {0}.", ago(d.azmoos.checked)) : ""}</p>
                 )}
+              <div style={{ marginTop: 14 }}>
+                <ToggleRow title={t("Mettre à jour automatiquement")} checked={d.auto !== false}
+                  desc={t("Les nouvelles versions s'installent toutes seules la nuit (entre 3 h et 6 h), après vérification SHA-256. L'interface redémarre en quelques secondes.")}
+                  onChange={async (v) => { try { await api.post("/api/updates/auto", { enabled: v }); data.reload(); toast(v ? t("Mise à jour automatique activée") : t("Mise à jour automatique désactivée"), "good"); } catch (e) { toast((e as Error).message, "bad"); } }} />
+              </div>
             </Card>
             <Card title={t("Système (Raspberry Pi OS)")} icon={<Package />}>
               {apt ? <div className="row"><Spinner /> {apt.action === "upgrade" ? t("Mise à jour en cours…") : t("Recherche des mises à jour…")}<div className="spacer" /><Button size="sm" variant="ghost" onClick={() => setLog(apt.id)}>{t("Voir le détail")}</Button></div>

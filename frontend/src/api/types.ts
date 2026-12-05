@@ -199,6 +199,7 @@ export interface UpdatesResponse {
   azmoos: { current: string; latest: Release | null; available: boolean; checked: number; error?: string };
   packages: { name: string; current: string; new: string }[];
   rebootRequired: boolean;
+  auto?: boolean;
 }
 
 export interface AzmoEvent {
