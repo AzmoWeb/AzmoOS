@@ -36,6 +36,9 @@ type Scheduler struct {
 	DataDir string
 	// RcloneConfig est le fichier de configuration rclone utilisé par Azmo OS.
 	RcloneConfig string
+	// Hot : tant qu'elle renvoie true (Pi en surchauffe), les sauvegardes programmées
+	// attendent. Elles partent dès que le Pi a refroidi.
+	Hot func() bool
 }
 
 // File est une sauvegarde présente dans une destination.
@@ -207,6 +210,9 @@ func (s *Scheduler) Loop() {
 	for {
 		now := time.Now()
 		for _, b := range s.List() {
+			if s.Hot != nil && s.Hot() {
+				break
+			}
 			if Due(b, now) && !s.Jobs.Running("backup:"+b.ID) {
 				_ = s.Run(b.ID, "")
 			}

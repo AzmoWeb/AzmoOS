@@ -5,8 +5,10 @@
 - **Azmo OS se met à jour tout seul** : vérification toutes les 6 heures, installation la nuit (3 h - 6 h, ou après
   deux jours d'attente si le Pi est éteint la nuit), empreinte SHA-256 vérifiée, notification au redémarrage.
   Activé par défaut, désactivable dans *Mises à jour*.
-- **Mode silencieux** (activé par défaut, désactivable) : courbe de ventilateur douce (Pi 5, et Pi 4 avec
-  `gpio-fan`), disques durs USB en veille après 20 minutes, tâches de fond en priorité basse, processeur jamais
+- **Protection contre la surchauffe**, toujours active : au-delà de 78 °C pendant une minute (ou 83 °C d'un coup),
+  ventilateur à fond, mises à jour et sauvegardes programmées reportées jusqu'à 70 °C, notification.
+- **Mode silencieux** (activé par défaut, désactivable) : ventilateur coupé tant que le Pi est frais mais à fond dès
+  75 °C comme d'origine (Pi 5, et Pi 4 avec `gpio-fan` à 65 °C), disques durs USB en veille après 20 minutes, tâches de fond en priorité basse, processeur jamais
   bloqué en mode « performance ». Réversible, `config.txt` sauvegardé ; `hdparm` ajouté à l'installation.
 - Bureau : la tuile « Ajouter une app » est la première de la grille.
 

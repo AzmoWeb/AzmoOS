@@ -1057,4 +1057,7 @@ export const en: Record<string, string> = {
   "Mode silencieux activé": "Quiet mode enabled",
   "Mode silencieux désactivé": "Quiet mode disabled",
   "délai de mise en veille invalide (5 à 120 minutes)": "invalid sleep delay (5 to 120 minutes)",
+  "Coupé tant que le Pi est frais (moins de 60 °C), puis à fond dès 75 °C comme d'origine : aucun risque de surchauffe.": "Off while the Pi is cool (below 60 °C), then full speed from 75 °C just like the original: no risk of overheating.",
+  "Protection contre la surchauffe active ({0} °C) : ventilateur à fond, mises à jour et sauvegardes programmées en attente jusqu'à ce que le Pi redescende sous 70 °C.": "Overheating protection active ({0} °C): fan at full speed, scheduled updates and backups on hold until the Pi is back below 70 °C.",
+  "Protection contre la surchauffe toujours active, même mode silencieux coupé : au-delà de 78 °C pendant une minute (ou 83 °C d'un coup), le ventilateur passe à fond, les tâches lourdes attendent, et tu es prévenu.": "Overheating protection is always on, even with quiet mode off: above 78 °C for a minute (or 83 °C at once), the fan goes to full speed, heavy tasks wait, and you are notified.",
 };

@@ -132,10 +132,15 @@ func main() {
 	go srv.Sched.Loop()
 	srv.AppUpd = &appupdate.Scheduler{Config: cfg, Apps: st, Events: evlog, Notify: srv.Notify}
 	go srv.AppUpd.Loop()
-	// Mode silencieux : ventilateur doux, disques en veille, tâches de fond discrètes.
+	// Mode silencieux (ventilateur doux, disques en veille, tâches de fond discrètes) et
+	// protection contre la surchauffe, toujours active.
 	srv.Quiet = &quiet.Manager{Config: cfg, Family: hw.Family}
+	srv.Quiet.OnHot = srv.HeatAlert
 	runner.LowPriority = srv.Quiet.LowPriority
+	srv.Sched.Hot = srv.Quiet.Hot
+	srv.AppUpd.Hot = srv.Quiet.Hot
 	go srv.Quiet.Loop()
+	go srv.Quiet.HeatLoop()
 	go (&watch.Watcher{Notify: srv.Notify, Monitor: srv.Monitor, Docker: srv.Docker, Store: st, Jobs: runner, Updater: srv.Updater}).Run()
 
 	// Nouvelles versions : vérification toutes les 6 h, installation automatique la nuit.

@@ -76,7 +76,7 @@ func TestPi4GpioFan(t *testing.T) {
 	m.Apply()
 	b, _ := os.ReadFile(filepath.Join(root, "/boot/firmware/config.txt"))
 	s := string(b)
-	if !strings.Contains(s, "#azmoos# dtoverlay=gpio-fan,gpiopin=14,temp=55000") || !strings.Contains(s, "dtoverlay=gpio-fan,gpiopin=14,temp=70000") {
+	if !strings.Contains(s, "#azmoos# dtoverlay=gpio-fan,gpiopin=14,temp=55000") || !strings.Contains(s, "dtoverlay=gpio-fan,gpiopin=14,temp=65000") {
 		t.Fatalf("seuil du ventilateur non relevé :\n%s", s)
 	}
 	q := config.DefaultQuiet()

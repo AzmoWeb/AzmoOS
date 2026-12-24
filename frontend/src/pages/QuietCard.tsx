@@ -1,6 +1,6 @@
 // Mode silencieux : ventilateur doux, disques en veille, tâches de fond discrètes.
 import { useState } from "react";
-import { VolumeX, Fan, HardDrive, Gauge, RotateCw, Thermometer } from "lucide-react";
+import { VolumeX, Fan, HardDrive, Gauge, RotateCw, Thermometer, ShieldAlert, ShieldCheck } from "lucide-react";
 import { api } from "../api/client";
 import { usePoll } from "../hooks/usePoll";
 import { useUI } from "../components/overlay";
@@ -18,6 +18,7 @@ interface QuietStatus {
   background: boolean;
   rebootNeeded: boolean;
   tempC: number;
+  hot: boolean;
 }
 
 export function QuietCard() {
@@ -41,7 +42,7 @@ export function QuietCard() {
   };
 
   const fanText = !q.enabled || !q.fan ? t("Réglage d'origine")
-    : d.fan === "managed" ? t("Courbe silencieuse : coupé jusqu'à 60 °C, puis accélère doucement")
+    : d.fan === "managed" ? t("Coupé tant que le Pi est frais (moins de 60 °C), puis à fond dès 75 °C comme d'origine : aucun risque de surchauffe.")
     : d.fan === "unmanaged" ? t("Aucun ventilateur pilotable. S'il tourne tout le temps, il est branché en direct sur le 5 V : branche-le sur la broche GPIO 14 (ventilateur officiel) pour qu'il s'arrête au repos.")
     : t("Pas de réglage possible sur cette machine");
 
@@ -51,6 +52,12 @@ export function QuietCard() {
       <p className="muted small" style={{ marginBottom: 6 }}>
         {t("Ton Pi reste discret et réactif : moins de bruit de ventilateur et de disque, et les mises à jour ou sauvegardes ne ralentissent pas l'interface. Tout est réversible.")}
       </p>
+      {d.hot && (
+        <div className="callout bad" style={{ margin: "10px 0" }}>
+          <ShieldAlert />
+          <div>{t("Protection contre la surchauffe active ({0} °C) : ventilateur à fond, mises à jour et sauvegardes programmées en attente jusqu'à ce que le Pi redescende sous 70 °C.", d.tempC.toFixed(0))}</div>
+        </div>
+      )}
       {d.rebootNeeded && (
         <div className="callout" style={{ margin: "10px 0" }}>
           <RotateCw />
@@ -78,6 +85,10 @@ export function QuietCard() {
           desc={t("Mises à jour, sauvegardes et installations passent après le reste : l'interface et tes applications restent fluides.")}
           checked={q.background} disabled={!q.enabled || busy} onChange={(v) => set("background", v)} />
       </div>
+      <p className="small muted" style={{ marginTop: 12 }}>
+        <ShieldCheck size={14} style={{ verticalAlign: -2, marginRight: 6, color: "var(--good)" }} />
+        {t("Protection contre la surchauffe toujours active, même mode silencieux coupé : au-delà de 78 °C pendant une minute (ou 83 °C d'un coup), le ventilateur passe à fond, les tâches lourdes attendent, et tu es prévenu.")}
+      </p>
       <div className="row small muted" style={{ marginTop: 10, gap: 14 }}>
         {d.tempC > 0 && <span className="row" style={{ gap: 4 }}><Thermometer size={14} /> {d.tempC.toFixed(0)} °C</span>}
         {d.fanLevel >= 0 && <span className="row" style={{ gap: 4 }}><Fan size={14} /> {t("Ventilateur à {0} %", d.fanLevel)}</span>}

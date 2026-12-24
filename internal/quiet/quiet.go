@@ -29,17 +29,20 @@ const (
 )
 
 // Courbe du ventilateur officiel du Pi 5 (°C × 1000, vitesse 0-255). Par défaut le
-// firmware démarre le ventilateur dès 50 °C ; ici il reste coupé jusqu'à 60 °C puis
-// accélère doucement. Le Pi ralentit de lui-même à 80-85 °C : la marge reste confortable.
+// firmware démarre le ventilateur dès 50 °C. Ici il reste coupé tant que le Pi est
+// frais (moins de 60 °C), puis rattrape la courbe d'origine : à partir de 75 °C il tourne
+// à fond, exactement comme sans le mode silencieux. Le silence ne coûte donc rien
+// quand le Pi chauffe.
 var pi5Curve = []string{
-	"dtparam=fan_temp0=60000", "dtparam=fan_temp0_hyst=5000", "dtparam=fan_temp0_speed=60",
-	"dtparam=fan_temp1=67000", "dtparam=fan_temp1_hyst=5000", "dtparam=fan_temp1_speed=110",
-	"dtparam=fan_temp2=73000", "dtparam=fan_temp2_hyst=5000", "dtparam=fan_temp2_speed=170",
-	"dtparam=fan_temp3=78000", "dtparam=fan_temp3_hyst=5000", "dtparam=fan_temp3_speed=255",
+	"dtparam=fan_temp0=60000", "dtparam=fan_temp0_hyst=5000", "dtparam=fan_temp0_speed=75",
+	"dtparam=fan_temp1=65000", "dtparam=fan_temp1_hyst=5000", "dtparam=fan_temp1_speed=125",
+	"dtparam=fan_temp2=70000", "dtparam=fan_temp2_hyst=5000", "dtparam=fan_temp2_speed=175",
+	"dtparam=fan_temp3=75000", "dtparam=fan_temp3_hyst=5000", "dtparam=fan_temp3_speed=255",
 }
 
-// Ventilateur « gpio-fan » (boîtier officiel du Pi 4…) : marche/arrêt à un seuil.
-const gpioFanTemp = 70000
+// Ventilateur « gpio-fan » (boîtier officiel du Pi 4…) : marche/arrêt à un seuil
+// (arrêt 10 °C plus bas). 65 °C laisse 15 °C de marge avant le ralentissement du Pi.
+const gpioFanTemp = 65000
 
 var gpioFanRe = regexp.MustCompile(`^\s*dtoverlay=gpio-fan\b.*$`)
 
@@ -53,6 +56,7 @@ type Status struct {
 	Governor     string       `json:"governor"`
 	Background   bool         `json:"background"`
 	RebootNeeded bool         `json:"rebootNeeded"`
+	Hot          bool         `json:"hot"` // protection contre la surchauffe active
 	TempC        float64      `json:"tempC"`
 }
 
@@ -63,7 +67,12 @@ type Manager struct {
 	// Run exécute une commande (hdparm) ; remplaçable dans les tests.
 	Run func(name string, args ...string) error
 
+	// OnHot est appelé quand la protection contre la surchauffe s'active ou se lève.
+	OnHot func(hot bool, tempC float64)
+
 	mu       sync.Mutex
+	hot      bool
+	warm     int
 	disks    map[string]int // disque → minutes de veille appliquées
 	reboot   bool
 	fanState string
@@ -376,7 +385,7 @@ func (m *Manager) fanLevel() (int, bool) {
 func (m *Manager) Status() Status {
 	q := m.Settings()
 	m.mu.Lock()
-	st := Status{Settings: q, Fan: m.fanState, RebootNeeded: m.reboot, Background: q.Enabled && q.Background}
+	st := Status{Settings: q, Fan: m.fanState, RebootNeeded: m.reboot, Background: q.Enabled && q.Background, Hot: m.hot}
 	for d := range m.disks {
 		st.Disks = append(st.Disks, d)
 	}

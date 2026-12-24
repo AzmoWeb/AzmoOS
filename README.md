@@ -239,8 +239,10 @@ Les fichiers texte (configurations, scripts, `docker-compose.yml`…) se **modif
 avec numéros de ligne, **Ctrl+S** et protection contre l'écrasement d'une autre modification.
 
 ### 🤫 Mode silencieux
-Activé par défaut : ventilateur qui reste coupé tant que le Pi est frais, disques durs en veille quand ils ne
-servent pas, mises à jour et sauvegardes en priorité basse pour que tout reste fluide. Désactivable en un clic.
+Activé par défaut : ventilateur qui reste coupé tant que le Pi est frais (mais à fond dès 75 °C, comme d'origine),
+disques durs en veille quand ils ne servent pas, mises à jour et sauvegardes en priorité basse pour que tout reste
+fluide. Désactivable en un clic. Et une **protection contre la surchauffe** toujours active : ventilateur à fond,
+tâches lourdes reportées et notification si le Pi dépasse 78 °C.
 
 ### 🛍️ App Store en un clic
 84 applications prêtes à l'emploi, chacune isolée dans Docker. Une application personnalisée ?

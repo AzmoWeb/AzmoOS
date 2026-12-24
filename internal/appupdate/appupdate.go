@@ -30,6 +30,8 @@ type Scheduler struct {
 	Apps   Apps
 	Events *events.Log
 	Notify *notify.Center
+	// Hot : tant qu'elle renvoie true (Pi en surchauffe), le passage programmé attend.
+	Hot func() bool
 
 	mu      sync.Mutex
 	running bool
@@ -108,7 +110,7 @@ func (s *Scheduler) Status() (bool, string) {
 func (s *Scheduler) Loop() {
 	time.Sleep(2 * time.Minute)
 	for {
-		if Due(s.Settings(), time.Now()) {
+		if Due(s.Settings(), time.Now()) && (s.Hot == nil || !s.Hot()) {
 			_ = s.Run("")
 		}
 		time.Sleep(time.Minute)

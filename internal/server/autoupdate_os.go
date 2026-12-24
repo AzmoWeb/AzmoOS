@@ -21,6 +21,9 @@ const (
 
 func (s *Server) autoUpdateOS() bool { return s.setting(SettingOSAutoUpdate) != "off" }
 
+// tooHot : pas de mise à jour pendant une surchauffe, on attend que le Pi refroidisse.
+func (s *Server) tooHot() bool { return s.Quiet != nil && s.Quiet.Hot() }
+
 // releaseBuild indique si ce binaire vient d'une version publiée (pas d'une compilation locale).
 func releaseBuild(v string) bool {
 	return strings.HasPrefix(v, "v") && !strings.Contains(v, "-") && strings.Count(v, ".") == 2
@@ -70,7 +73,7 @@ func (s *Server) UpdateLoop() {
 			if pendingSince.IsZero() {
 				pendingSince = time.Now()
 			}
-			if s.autoUpdateOS() && releaseBuild(s.Version) && shouldApply(time.Now(), pendingSince) &&
+			if s.autoUpdateOS() && releaseBuild(s.Version) && shouldApply(time.Now(), pendingSince) && !s.tooHot() &&
 				time.Since(lastAttempt) > 6*time.Hour && !s.Jobs.Running("updater:azmoos") {
 				lastAttempt = time.Now()
 				s.Events.Add(events.Info, "system", "", "", "Mise à jour automatique d'Azmo OS vers "+info.Latest.Version)
