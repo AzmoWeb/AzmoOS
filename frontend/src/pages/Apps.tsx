@@ -59,6 +59,7 @@ export function AppGrid({ data, reload, extra }: { data: AppsResponse; reload: (
   return (
     <>
       <div className="app-grid">
+        {extra}
         {data.apps.map((a, i) => {
           const job = running("app", a.id);
           const url = appURL(a);
@@ -80,7 +81,6 @@ export function AppGrid({ data, reload, extra }: { data: AppsResponse; reload: (
             </div>
           );
         })}
-        {extra}
       </div>
       {menu.node}
       {detail && <AppDetails app={detail} onClose={() => setDetail(null)} reload={reload} />}

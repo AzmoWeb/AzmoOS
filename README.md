@@ -115,7 +115,7 @@ un assistant te guide pour créer ton compte. Sans réseau, le Pi crée son prop
 
 | Action | Commande |
 |---|---|
-| Mettre à jour Azmo OS | relancer la commande d'installation (comptes et données conservés), ou *Mises à jour* dans l'interface |
+| Mettre à jour Azmo OS | automatique chaque nuit ; sinon relancer la commande d'installation (comptes et données conservés) ou *Mises à jour* dans l'interface |
 | Lister les comptes | `sudo azmod user list` |
 | Ajouter un compte | `sudo azmod user add camille --member` |
 | Mot de passe oublié | `sudo azmod user passwd azmo` |
@@ -237,6 +237,12 @@ Les administrateurs peuvent passer en **root, comme avec `sudo -i`** : mot de pa
 (`/etc`, `/home`, `/opt`…) pendant 15 minutes, avec un bandeau d'avertissement et chaque action notée au journal.
 Les fichiers texte (configurations, scripts, `docker-compose.yml`…) se **modifient directement dans le navigateur**,
 avec numéros de ligne, **Ctrl+S** et protection contre l'écrasement d'une autre modification.
+
+### 🤫 Mode silencieux
+Activé par défaut : ventilateur qui reste coupé tant que le Pi est frais (mais à fond dès 75 °C, comme d'origine),
+disques durs en veille quand ils ne servent pas, mises à jour et sauvegardes en priorité basse pour que tout reste
+fluide. Désactivable en un clic. Et une **protection contre la surchauffe** toujours active : ventilateur à fond,
+tâches lourdes reportées et notification si le Pi dépasse 78 °C.
 
 ### 🛍️ App Store en un clic
 84 applications prêtes à l'emploi, chacune isolée dans Docker. Une application personnalisée ?

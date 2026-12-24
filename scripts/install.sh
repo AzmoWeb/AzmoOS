@@ -56,7 +56,7 @@ step "Installation des dépendances"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 PKGS="curl ca-certificates avahi-daemon"
-[ "${AZMO_MINIMAL:-0}" = 1 ] || PKGS="$PKGS samba ufw exfatprogs parted rclone"
+[ "${AZMO_MINIMAL:-0}" = 1 ] || PKGS="$PKGS samba ufw exfatprogs parted rclone hdparm"
 # shellcheck disable=SC2086
 apt-get install -y -qq $PKGS >/dev/null
 ok "Paquets système installés"

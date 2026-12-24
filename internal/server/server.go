@@ -21,6 +21,7 @@ import (
 	"github.com/azmoweb/azmoos/internal/files"
 	"github.com/azmoweb/azmoos/internal/jobs"
 	"github.com/azmoweb/azmoos/internal/notify"
+	"github.com/azmoweb/azmoos/internal/quiet"
 	"github.com/azmoweb/azmoos/internal/shares"
 	"github.com/azmoweb/azmoos/internal/storage"
 	"github.com/azmoweb/azmoos/internal/store"
@@ -57,6 +58,7 @@ type Server struct {
 	TLS          *tlsmgr.Manager
 	Sched        *backupsched.Scheduler
 	AppUpd       *appupdate.Scheduler
+	Quiet        *quiet.Manager
 	HTTPSAddr    string
 	HTTPSHandler http.Handler // gestionnaire servi en HTTPS (le même que HTTP, sans redirection)
 }
@@ -124,6 +126,8 @@ func (s *Server) Handler() http.Handler {
 	s.routesWallpaper(handle)
 	s.routesV4(handle)
 	s.routesRoot(handle)
+	s.routesOSUpdate(handle)
+	s.routesQuiet(handle)
 	mux.Handle("/api/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		fail(w, 404, errors.New("route inconnue"))
 	}))

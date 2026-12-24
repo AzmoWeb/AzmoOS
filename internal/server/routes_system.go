@@ -85,6 +85,7 @@ func (s *Server) routesSystem(handle routeFn) {
 	handle("GET /api/updates", auth.PermAdmin, func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, map[string]any{
 			"azmoos": s.Updater.Info(), "packages": system.Upgradable(), "rebootRequired": system.RebootRequired(),
+			"auto": s.autoUpdateOS(),
 		})
 	})
 	handle("POST /api/updates/check", auth.PermAdmin, func(w http.ResponseWriter, r *http.Request) {

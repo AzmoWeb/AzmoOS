@@ -34,6 +34,21 @@ type Runner struct {
 	jobs map[string]*Job
 	// OnFinish est appelé à la fin de chaque tâche (journalisation).
 	OnFinish func(j Job)
+	// LowPriority : si elle renvoie true, les commandes tournent en priorité basse
+	// (processeur et disque), pour que l'interface et les applications restent fluides.
+	LowPriority func() bool
+}
+
+// lowPrio préfixe une commande avec nice et ionice quand ils existent.
+func lowPrio(cmd []string) []string {
+	out := cmd
+	if p, err := exec.LookPath("ionice"); err == nil {
+		out = append([]string{p, "-c2", "-n7"}, out...)
+	}
+	if p, err := exec.LookPath("nice"); err == nil {
+		out = append([]string{p, "-n", "10"}, out...)
+	}
+	return out
 }
 
 func NewRunner() *Runner { return &Runner{jobs: map[string]*Job{}} }
@@ -76,7 +91,11 @@ func (r *Runner) Start(kind, target, action string, steps []Step, after func(ok 
 				err = s.Func(logf)
 			} else {
 				logf("$ %s\n", strings.Join(s.Cmd, " "))
-				cmd := exec.Command(s.Cmd[0], s.Cmd[1:]...)
+				argv := s.Cmd
+				if r.LowPriority != nil && r.LowPriority() {
+					argv = lowPrio(argv)
+				}
+				cmd := exec.Command(argv[0], argv[1:]...)
 				if s.Env != nil {
 					cmd.Env = append(cmd.Environ(), s.Env...)
 				}

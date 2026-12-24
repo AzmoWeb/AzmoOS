@@ -23,6 +23,7 @@ import (
 	"github.com/azmoweb/azmoos/internal/files"
 	"github.com/azmoweb/azmoos/internal/jobs"
 	"github.com/azmoweb/azmoos/internal/notify"
+	"github.com/azmoweb/azmoos/internal/quiet"
 	"github.com/azmoweb/azmoos/internal/server"
 	"github.com/azmoweb/azmoos/internal/shares"
 	"github.com/azmoweb/azmoos/internal/storage"
@@ -131,16 +132,19 @@ func main() {
 	go srv.Sched.Loop()
 	srv.AppUpd = &appupdate.Scheduler{Config: cfg, Apps: st, Events: evlog, Notify: srv.Notify}
 	go srv.AppUpd.Loop()
+	// Mode silencieux (ventilateur doux, disques en veille, tâches de fond discrètes) et
+	// protection contre la surchauffe, toujours active.
+	srv.Quiet = &quiet.Manager{Config: cfg, Family: hw.Family}
+	srv.Quiet.OnHot = srv.HeatAlert
+	runner.LowPriority = srv.Quiet.LowPriority
+	srv.Sched.Hot = srv.Quiet.Hot
+	srv.AppUpd.Hot = srv.Quiet.Hot
+	go srv.Quiet.Loop()
+	go srv.Quiet.HeatLoop()
 	go (&watch.Watcher{Notify: srv.Notify, Monitor: srv.Monitor, Docker: srv.Docker, Store: st, Jobs: runner, Updater: srv.Updater}).Run()
 
-	// Vérification des mises à jour en tâche de fond (au démarrage puis toutes les 12 h).
-	go func() {
-		time.Sleep(time.Minute)
-		for {
-			srv.Updater.Check()
-			time.Sleep(12 * time.Hour)
-		}
-	}()
+	// Nouvelles versions : vérification toutes les 6 h, installation automatique la nuit.
+	go srv.UpdateLoop()
 
 	evlog.Add(events.Info, "system", "", "", "Azmo OS "+version+" démarré sur "+hw.Model)
 	h := srv.Handler()

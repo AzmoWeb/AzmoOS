@@ -214,6 +214,38 @@ place et redéploie les apps. Garde une copie hors du Pi !
 > les notes de version avant. Les apps qui utilisent une version fixe (`image: app:1.2.3`) ne changent pas de version :
 > la mise à jour automatique suit le tag écrit dans leur fichier compose.
 
+## Mode silencieux
+
+*Réglages → Mode silencieux*, **activé par défaut**, désactivable à tout moment (tout revient comme avant) :
+
+- **Ventilateur silencieux** : sur un Pi 5 avec le ventilateur officiel, il reste coupé tant que le Pi est frais
+  (moins de 60 °C, au lieu de 50 °C d'origine), puis rattrape la courbe d'origine : **à fond dès 75 °C, exactement
+  comme sans le mode silencieux**. Sur un Pi 4 avec un ventilateur déclaré dans `config.txt` (`dtoverlay=gpio-fan`,
+  comme le boîtier officiel), il se déclenche à 65 °C. S'applique au **prochain redémarrage** (bouton dans la carte).
+  Un ventilateur branché en direct sur le 5 V tourne toujours : branche-le sur la broche GPIO 14.
+- **Disques durs en veille** : les disques durs USB s'arrêtent après 20 minutes sans activité (réglable de 10 à 120).
+  Le premier accès après la veille prend quelques secondes. Les SSD et cartes SD ne sont pas concernés.
+- **Tâches de fond discrètes** : mises à jour, sauvegardes et installations tournent en priorité basse
+  (processeur et disque) : l'interface et tes applications restent fluides pendant ce temps.
+- Le processeur n'est jamais laissé en mode « performance » permanent (chaleur et bruit pour rien) :
+  il accélère dès qu'il y a du travail, sans perte de réactivité.
+
+`config.txt` est sauvegardé avant la première modification (`config.txt.azmoos-bak`), et les réglages d'Azmo OS
+sont regroupés dans un bloc clairement marqué.
+
+### Protection contre la surchauffe
+
+Elle est **toujours active**, même mode silencieux désactivé. Azmo OS relève la température toutes les 15 secondes :
+
+- au-delà de **78 °C pendant une minute**, ou de **83 °C d'un coup**, le ventilateur passe **à fond**,
+  les mises à jour et sauvegardes programmées **attendent**, et tu reçois une notification (aussi sur ton téléphone
+  si tu l'as configuré) ;
+- tout reprend normalement quand le Pi redescend **sous 70 °C** : les tâches reportées partent à ce moment-là ;
+- le Pi garde en plus sa propre sécurité matérielle : il ralentit tout seul vers 80-85 °C.
+
+Si la protection se déclenche souvent : vérifie que l'aération n'est pas bouchée, ajoute un dissipateur ou le
+ventilateur officiel, et sur un Pi 5 utilise l'alimentation officielle 27 W.
+
 ## Langue
 
 *Réglages → Langue* : français ou English. Le choix est enregistré dans ton compte ; au premier accès, la langue
