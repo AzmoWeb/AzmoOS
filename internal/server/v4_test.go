@@ -111,3 +111,26 @@ func TestCertificateReachableDespiteRedirect(t *testing.T) {
 		}
 	}
 }
+
+func TestAdBlockRoutes(t *testing.T) {
+	ts := newTestServer(t)
+	defer ts.Close()
+	a := newClient(t, ts)
+	a.do("POST", "/api/setup", map[string]string{"username": "azmo", "display": "Azmo", "password": "motdepasse1"}, true)
+	code, st := a.do("GET", "/api/adblock", nil, false)
+	if code != 200 || st["installed"] != false {
+		t.Fatalf("état initial : %d %v", code, st)
+	}
+	if code, _ := a.do("POST", "/api/adblock/pause", map[string]int{"seconds": -5}, true); code != 400 {
+		t.Fatalf("durée invalide acceptée : %d", code)
+	}
+	if code, _ := a.do("POST", "/api/adblock/adopt", map[string]string{"password": "x"}, true); code != 400 {
+		t.Fatalf("adoption sans Pi-hole : %d", code)
+	}
+	a.do("POST", "/api/users", map[string]any{"username": "leo", "display": "Léo", "password": "motdepasse2", "role": "member"}, true)
+	b := newClient(t, ts)
+	b.do("POST", "/api/login", map[string]string{"username": "leo", "password": "motdepasse2"}, true)
+	if code, _ := b.do("POST", "/api/adblock/enable", nil, true); code != 403 {
+		t.Fatalf("un membre ne doit pas pouvoir installer le bloqueur : %d", code)
+	}
+}

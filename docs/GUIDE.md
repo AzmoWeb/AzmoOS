@@ -214,6 +214,25 @@ place et redéploie les apps. Garde une copie hors du Pi !
 > les notes de version avant. Les apps qui utilisent une version fixe (`image: app:1.2.3`) ne changent pas de version :
 > la mise à jour automatique suit le tag écrit dans leur fichier compose.
 
+## Anti-pub (toute la maison)
+
+*Anti-pub* installe **Pi-hole** en un clic, préconfiguré par Azmo OS : listes de blocage complètes (pubs, pisteurs,
+sites d'arnaque), serveurs DNS Quad9 derrière, mot de passe généré.
+
+1. **Anti-pub → Activer le bloqueur** (1 à 3 minutes).
+2. **Règle ta box** pour qu'elle donne l'adresse du Pi comme serveur DNS (guide Freebox, autres box, ou appareil par
+   appareil si ta box ne le permet pas, ce qui est fréquent chez Orange, SFR et Bouygues).
+   Réserve aussi l'adresse du Pi dans la box (bail statique) pour qu'elle ne change pas.
+3. Les appareils en profitent dès qu'ils se reconnectent au Wi-Fi. La page affiche les requêtes bloquées et le nombre
+   d'appareils protégés. Un site ne marche plus ? **Pause 5 min**, puis autorise-le dans Pi-hole.
+
+Ce que ça bloque : la plupart des pubs et pisteurs des sites, des applications, des jeux mobiles et des télés connectées.
+Ce que ça **ne bloque pas** : les pubs de **YouTube** (elles viennent des mêmes adresses que les vidéos, aucun bloqueur
+réseau ne peut les retirer). Pour YouTube : Firefox + uBlock Origin sur ordinateur, le navigateur Brave sur téléphone,
+SmartTube sur télé Android.
+
+> ⚠️ Si le Pi s'éteint, les appareils réglés sur lui n'ont plus internet : remets alors les DNS d'origine de ta box.
+
 ## Mode silencieux
 
 *Réglages → Mode silencieux*, **activé par défaut**, désactivable à tout moment (tout revient comme avant) :

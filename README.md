@@ -238,6 +238,11 @@ Les administrateurs peuvent passer en **root, comme avec `sudo -i`** : mot de pa
 Les fichiers texte (configurations, scripts, `docker-compose.yml`…) se **modifient directement dans le navigateur**,
 avec numéros de ligne, **Ctrl+S** et protection contre l'écrasement d'une autre modification.
 
+### 🚫 Anti-pub pour toute la maison
+Pi-hole installé et préconfiguré en un clic : moins de pubs et de pisteurs sur les téléphones, ordinateurs, télés et
+consoles de la maison, sans rien installer dessus. Guide pour la box, statistiques, pause en un clic.
+(Les pubs de YouTube, elles, ne se bloquent pas au niveau du réseau.)
+
 ### 🤫 Mode silencieux
 Activé par défaut : ventilateur qui reste coupé tant que le Pi est frais (mais à fond dès 75 °C, comme d'origine),
 disques durs en veille quand ils ne servent pas, mises à jour et sauvegardes en priorité basse pour que tout reste

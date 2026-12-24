@@ -95,6 +95,9 @@ func (s *Store) composePath(id string) string {
 	return filepath.Join(s.appsDir, id, "docker-compose.yml")
 }
 
+// IsInstalled indique si une app est installée.
+func (s *Store) IsInstalled(id string) bool { return s.isInstalled(id) }
+
 func (s *Store) isInstalled(id string) bool {
 	_, err := os.Stat(s.composePath(id))
 	return err == nil
