@@ -23,6 +23,7 @@ import (
 	"github.com/azmoweb/azmoos/internal/files"
 	"github.com/azmoweb/azmoos/internal/jobs"
 	"github.com/azmoweb/azmoos/internal/notify"
+	"github.com/azmoweb/azmoos/internal/quiet"
 	"github.com/azmoweb/azmoos/internal/server"
 	"github.com/azmoweb/azmoos/internal/shares"
 	"github.com/azmoweb/azmoos/internal/storage"
@@ -131,6 +132,10 @@ func main() {
 	go srv.Sched.Loop()
 	srv.AppUpd = &appupdate.Scheduler{Config: cfg, Apps: st, Events: evlog, Notify: srv.Notify}
 	go srv.AppUpd.Loop()
+	// Mode silencieux : ventilateur doux, disques en veille, tâches de fond discrètes.
+	srv.Quiet = &quiet.Manager{Config: cfg, Family: hw.Family}
+	runner.LowPriority = srv.Quiet.LowPriority
+	go srv.Quiet.Loop()
 	go (&watch.Watcher{Notify: srv.Notify, Monitor: srv.Monitor, Docker: srv.Docker, Store: st, Jobs: runner, Updater: srv.Updater}).Run()
 
 	// Nouvelles versions : vérification toutes les 6 h, installation automatique la nuit.

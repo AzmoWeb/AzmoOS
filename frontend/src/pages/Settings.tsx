@@ -2,6 +2,7 @@ import { useState } from "react";
 import { User as UserIcon, KeyRound, Cpu, Power, RotateCw, Clock, Heart, Languages } from "lucide-react";
 import { lang, languages, setLang } from "../lib/i18n";
 import { WallpaperPicker } from "./WallpaperPicker";
+import { QuietCard } from "./QuietCard";
 import { api } from "../api/client";
 import type { SystemStats } from "../api/types";
 import { usePoll } from "../hooks/usePoll";
@@ -70,6 +71,7 @@ export function Settings() {
             </div>
           </Card>
         )}
+        {admin && <QuietCard />}
         {admin && (
           <Card title={t("Alimentation")} icon={<Power />}>
             <p className="muted" style={{ marginBottom: 16 }}>{t("Redémarre ton Pi après une mise à jour importante, ou éteins-le proprement avant de le débrancher.")}</p>

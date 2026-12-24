@@ -118,6 +118,20 @@ type Backup struct {
 	LastSize  int64  `json:"lastSize,omitempty"`
 }
 
+// Quiet règle le mode silencieux (ventilateur, disques, tâches de fond).
+type Quiet struct {
+	Enabled    bool `json:"enabled"`
+	Fan        bool `json:"fan"`        // courbe de ventilateur silencieuse
+	Disks      bool `json:"disks"`      // mise en veille des disques durs inactifs
+	DiskIdle   int  `json:"diskIdle"`   // minutes avant la veille
+	Background bool `json:"background"` // tâches de fond en priorité basse
+}
+
+// DefaultQuiet : tout est actif, disques en veille après 20 minutes.
+func DefaultQuiet() Quiet {
+	return Quiet{Enabled: true, Fan: true, Disks: true, DiskIdle: 20, Background: true}
+}
+
 // AppUpdates règle les mises à jour automatiques des applications.
 type AppUpdates struct {
 	Enabled   bool             `json:"enabled"`
@@ -155,6 +169,7 @@ type Config struct {
 	Notify   *Notify             `json:"notify,omitempty"`
 	Backups  []Backup            `json:"backups,omitempty"`
 	AppUpd   *AppUpdates         `json:"appUpdates,omitempty"`
+	Quiet    *Quiet              `json:"quiet,omitempty"`
 
 	// Ancien format v0.1 (un seul compte) — migré automatiquement.
 	LegacyUser *User `json:"user,omitempty"`

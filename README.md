@@ -238,6 +238,10 @@ Les administrateurs peuvent passer en **root, comme avec `sudo -i`** : mot de pa
 Les fichiers texte (configurations, scripts, `docker-compose.yml`…) se **modifient directement dans le navigateur**,
 avec numéros de ligne, **Ctrl+S** et protection contre l'écrasement d'une autre modification.
 
+### 🤫 Mode silencieux
+Activé par défaut : ventilateur qui reste coupé tant que le Pi est frais, disques durs en veille quand ils ne
+servent pas, mises à jour et sauvegardes en priorité basse pour que tout reste fluide. Désactivable en un clic.
+
 ### 🛍️ App Store en un clic
 84 applications prêtes à l'emploi, chacune isolée dans Docker. Une application personnalisée ?
 Colle son `docker-compose.yml`. Si une installation échoue, Azmo OS **t'explique pourquoi**

@@ -5,6 +5,9 @@
 - **Azmo OS se met à jour tout seul** : vérification toutes les 6 heures, installation la nuit (3 h - 6 h, ou après
   deux jours d'attente si le Pi est éteint la nuit), empreinte SHA-256 vérifiée, notification au redémarrage.
   Activé par défaut, désactivable dans *Mises à jour*.
+- **Mode silencieux** (activé par défaut, désactivable) : courbe de ventilateur douce (Pi 5, et Pi 4 avec
+  `gpio-fan`), disques durs USB en veille après 20 minutes, tâches de fond en priorité basse, processeur jamais
+  bloqué en mode « performance ». Réversible, `config.txt` sauvegardé ; `hdparm` ajouté à l'installation.
 - Bureau : la tuile « Ajouter une app » est la première de la grille.
 
 ## v0.5.0 — « Pro »

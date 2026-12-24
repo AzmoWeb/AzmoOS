@@ -19,6 +19,7 @@ import (
 	"github.com/azmoweb/azmoos/internal/files"
 	"github.com/azmoweb/azmoos/internal/jobs"
 	"github.com/azmoweb/azmoos/internal/notify"
+	"github.com/azmoweb/azmoos/internal/quiet"
 	"github.com/azmoweb/azmoos/internal/shares"
 	"github.com/azmoweb/azmoos/internal/storage"
 	"github.com/azmoweb/azmoos/internal/store"
@@ -53,6 +54,7 @@ func newTestServer(t *testing.T) *httptest.Server {
 	s.HTTPSAddr = "127.0.0.1:0"
 	s.Sched = &backupsched.Scheduler{Config: cfg, Backup: s.Backup, Jobs: r, Events: s.Events, Notify: s.Notify, DataDir: data}
 	s.AppUpd = &appupdate.Scheduler{Config: cfg, Apps: st, Events: s.Events, Notify: s.Notify}
+	s.Quiet = &quiet.Manager{Config: cfg, Family: "pi5", Root: t.TempDir(), Run: func(string, ...string) error { return nil }}
 	h := s.Handler()
 	s.HTTPSHandler = h
 	return httptest.NewServer(s.Redirect(h))
