@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.5.3
+
+- Anti-pub : la page **détecte la box** (Livebox, Freebox, SFR, Bbox) et ouvre directement le bon guide, avec un
+  nouvel onglet **Livebox (Orange)** : la Livebox ne permettant pas de changer le DNS, il explique comment fixer
+  l'adresse du Pi et régler chaque appareil. Le choix d'onglet est retenu.
+
 ## v0.5.2
 
 - **Anti-pub pour toute la maison** : nouvelle page qui installe Pi-hole préconfiguré en un clic (mot de passe généré,

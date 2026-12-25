@@ -69,6 +69,8 @@ type Manager struct {
 	DNSAddr string                  // 127.0.0.1:53
 	// PortFree vérifie que le port DNS est libre avant l'installation.
 	PortFree func() error
+	// Router détecte la box (DetectRouter sur le Pi) ; peut être nil.
+	Router func() string
 	// Retry : intervalle entre deux essais pendant le démarrage de Pi-hole (5 s par défaut).
 	Retry time.Duration
 
@@ -309,6 +311,7 @@ type Status struct {
 	DNSWorks  bool   `json:"dnsWorks"` // le Pi bloque une adresse publicitaire ET résout un site normal
 	Internet  bool   `json:"internet"` // le Pi résout un site normal (accès internet de Pi-hole)
 	PiIP      string `json:"piIP"`
+	Router    string `json:"router"` // box détectée : livebox, freebox, sfr, bbox ou ""
 }
 
 func (m *Manager) stats() (*Stats, error) {
@@ -351,6 +354,9 @@ func (m *Manager) Status() Status {
 	st.Installed = m.Exists()
 	st.Managed = st.Installed && m.password() != ""
 	st.PiIP = LANAddress()
+	if m.Router != nil {
+		st.Router = m.Router()
+	}
 	if !st.Installed {
 		return st
 	}

@@ -8,7 +8,7 @@ import { Badge, Button, Callout, Card, Field, Loading, PageHead, PasswordInput, 
 import { t, tServer } from "../lib/i18n";
 
 interface Stats { total: number; blocked: number; percent: number; domains: number; clients: number; blocking: boolean; pausedFor: number }
-interface Status { installed: boolean; running: boolean; managed: boolean; phase: string; message?: string; stats?: Stats; dnsWorks: boolean; internet: boolean; piIP: string }
+interface Status { installed: boolean; running: boolean; managed: boolean; phase: string; message?: string; stats?: Stats; dnsWorks: boolean; internet: boolean; piIP: string; router?: string }
 
 const num = (n: number) => n.toLocaleString();
 
@@ -17,7 +17,7 @@ export function AdBlock() {
   const st = usePoll(() => api.get<Status>("/api/adblock"), 5000);
   const [busy, setBusy] = useState(false);
   const [pw, setPw] = useState("");
-  const [box, setBox] = useState("freebox");
+  const [choice, setChoice] = useState<string | null>(() => { try { return localStorage.getItem("azmo-adblock-box"); } catch { return null; } });
   if (!st.data) return <><PageHead title={t("Anti-pub")} /><Loading /></>;
   const d = st.data;
   const ip = d.piIP || location.hostname;
@@ -30,6 +30,12 @@ export function AdBlock() {
   const pause = (s: number) => call(() => api.post("/api/adblock/pause", { seconds: s }), s ? t("Bloqueur en pause") : t("Bloqueur réactivé"));
 
   const guides: Record<string, { label: string; steps: string[] }> = {
+    livebox: { label: t("Livebox (Orange)"), steps: [
+      t("La Livebox ne permet pas de changer le serveur DNS donné aux appareils : règle-le sur chaque appareil (onglet « Appareil par appareil »)."),
+      t("D'abord, fixe l'adresse du Pi : ouvre http://192.168.1.1 et connecte-toi (mot de passe par défaut : les premiers caractères de la clé Wi-Fi, sous la Livebox)."),
+      t("Paramètres avancés → Réseau → DHCP → Baux DHCP statiques : choisis ton Raspberry Pi et attribue-lui {0}.", ip),
+      t("Ensuite, sur chaque téléphone ou ordinateur à protéger, mets {0} comme DNS (étapes dans « Appareil par appareil »). Les noms des menus varient un peu selon la Livebox (4, 5, 6 ou 7).", ip),
+    ] },
     freebox: { label: "Freebox", steps: [
       t("Ouvre mafreebox.freebox.fr et connecte-toi."),
       t("Paramètres de la Freebox → passe en mode avancé → DHCP."),
@@ -40,7 +46,7 @@ export function AdBlock() {
       t("Ouvre l'interface de ta box (souvent http://192.168.1.1 ou http://192.168.1.254)."),
       t("Cherche le réglage DHCP, puis « Serveurs DNS » ou « DNS primaire » : mets {0}.", ip),
       t("Réserve l'adresse {0} pour ton Pi (bail statique) pour qu'elle ne change pas.", ip),
-      t("Si ta box ne permet pas de changer le DNS (fréquent chez Orange, SFR et Bouygues), règle-le sur chaque appareil : onglet « Appareil par appareil »."),
+      t("Si ta box ne permet pas de changer le DNS (fréquent chez SFR et Bouygues), règle-le sur chaque appareil : onglet « Appareil par appareil »."),
     ] },
     devices: { label: t("Appareil par appareil"), steps: [
       t("iPhone / iPad : Réglages → Wi-Fi → (i) à côté de ton réseau → Configurer le DNS → Manuel → supprime les serveurs et ajoute {0}.", ip),
@@ -49,6 +55,10 @@ export function AdBlock() {
       t("Mac : Réglages Système → Réseau → Wi-Fi → Détails → DNS → + → {0}, et retire les autres.", ip),
     ] },
   };
+
+  // Onglet ouvert : le choix de la personne, sinon la box détectée, sinon le cas général.
+  const detected = d.router === "livebox" || d.router === "freebox" ? d.router : d.router ? "other" : null;
+  const box = choice && guides[choice] ? choice : detected ?? "other";
 
   return (
     <>
@@ -110,7 +120,8 @@ export function AdBlock() {
       <div className="grid grid-2" style={{ marginTop: 18 }}>
         <Card title={t("Brancher ta box")} icon={<Router />}>
           <p className="small muted" style={{ marginBottom: 12 }}>{t("Pour que toute la maison soit protégée, ta box doit donner l'adresse du Pi ({0}) comme serveur DNS.", ip)}</p>
-          <Tabs value={box} onChange={setBox} tabs={Object.entries(guides).map(([id, g]) => ({ id, label: g.label, icon: id === "devices" ? <Smartphone /> : undefined }))} />
+          {detected && <p className="small" style={{ marginBottom: 10 }}><Badge mood="brand">{t("Box détectée : {0}", guides[detected]?.label ?? d.router ?? "")}</Badge></p>}
+          <Tabs value={box} onChange={(v) => { setChoice(v); try { localStorage.setItem("azmo-adblock-box", v); } catch { /* stockage indisponible */ } }} tabs={Object.entries(guides).map(([id, g]) => ({ id, label: g.label, icon: id === "devices" ? <Smartphone /> : undefined }))} />
           <ol className="small" style={{ paddingLeft: 18, margin: 0, display: "grid", gap: 6, color: "var(--text-2)" }}>{guides[box].steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <p className="small muted" style={{ marginTop: 12 }}>{t("Les appareils prennent le changement en se reconnectant au Wi-Fi (ou après un redémarrage). Si ton Pi s'éteint, ces appareils perdent internet : remets alors les DNS d'origine de ta box.")}</p>
         </Card>

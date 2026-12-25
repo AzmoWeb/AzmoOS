@@ -241,3 +241,24 @@ func TestNotBlockedWhenDNSAnswersNormally(t *testing.T) {
 		t.Fatal("un domaine normal ne doit pas être vu comme bloqué")
 	}
 }
+
+func TestRouterDetection(t *testing.T) {
+	table := "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT\n" +
+		"eth0\t0001A8C0\t00000000\t0001\t0\t0\t0\t00FFFFFF\t0\t0\t0\n" +
+		"eth0\t00000000\t0101A8C0\t0003\t0\t0\t0\t00000000\t0\t0\t0\n"
+	if gw := gatewayFromRoute(table); gw != "192.168.1.1" {
+		t.Fatalf("passerelle : %q", gw)
+	}
+	for page, want := range map[string]string{
+		"<title>Livebox</title>":                "livebox",
+		"<title>Freebox OS</title>":             "freebox",
+		"Bienvenue sur votre Bbox":              "bbox",
+		"<title>SFR Box</title>":                "sfr",
+		"<title>Router login</title>":           "",
+		"<html>Orange Livebox 6 sign-in</html>": "livebox",
+	} {
+		if got := routerFromPage(page); got != want {
+			t.Errorf("%q → %q, attendu %q", page, got, want)
+		}
+	}
+}

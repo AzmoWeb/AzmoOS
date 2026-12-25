@@ -220,8 +220,10 @@ place et redéploie les apps. Garde une copie hors du Pi !
 sites d'arnaque), serveurs DNS Quad9 derrière, mot de passe généré.
 
 1. **Anti-pub → Activer le bloqueur** (1 à 3 minutes).
-2. **Règle ta box** pour qu'elle donne l'adresse du Pi comme serveur DNS (guide Freebox, autres box, ou appareil par
-   appareil si ta box ne le permet pas, ce qui est fréquent chez Orange, SFR et Bouygues).
+2. **Règle ta box** pour qu'elle donne l'adresse du Pi comme serveur DNS. La page détecte ta box et ouvre le bon guide.
+   La **Livebox (Orange)** ne permet pas de changer ce réglage : on fixe alors l'adresse du Pi dans la Livebox
+   (*Paramètres avancés → Réseau → DHCP → Baux DHCP statiques*) et on règle le DNS sur chaque appareil
+   (onglet *Appareil par appareil*). C'est souvent le cas aussi chez SFR et Bouygues.
    Réserve aussi l'adresse du Pi dans la box (bail statique) pour qu'elle ne change pas.
 3. Les appareils en profitent dès qu'ils se reconnectent au Wi-Fi. La page affiche les requêtes bloquées et le nombre
    d'appareils protégés. Un site ne marche plus ? **Pause 5 min**, puis autorise-le dans Pi-hole.

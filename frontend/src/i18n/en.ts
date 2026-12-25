@@ -1130,4 +1130,11 @@ export const en: Record<string, string> = {
   "Les listes de blocage n'ont pas pu être téléchargées : ": "The blocklists could not be downloaded: ",
   "Pi-hole ne trouve aucun site : il n'arrive pas à joindre internet. Vérifie la connexion du Pi avant de régler ta box.": "Pi-hole can't find any site: it cannot reach the internet. Check the Pi's connection before setting up your router.",
   "Les listes de blocage n'ont pas pu être téléchargées (le Pi a-t-il accès à internet ?). Pi-hole réessaiera tout seul chaque semaine ; tu peux aussi relancer « Mettre à jour la gravité » dans Pi-hole.": "The blocklists could not be downloaded (does the Pi have internet access?). Pi-hole will retry weekly on its own; you can also run “Update gravity” in Pi-hole.",
+  "Livebox (Orange)": "Livebox (Orange)",
+  "La Livebox ne permet pas de changer le serveur DNS donné aux appareils : règle-le sur chaque appareil (onglet « Appareil par appareil »).": "The Livebox doesn't let you change the DNS server given to devices: set it on each device (“Device by device” tab).",
+  "D'abord, fixe l'adresse du Pi : ouvre http://192.168.1.1 et connecte-toi (mot de passe par défaut : les premiers caractères de la clé Wi-Fi, sous la Livebox).": "First, fix the Pi's address: open http://192.168.1.1 and sign in (default password: the first characters of the Wi-Fi key, under the Livebox).",
+  "Paramètres avancés → Réseau → DHCP → Baux DHCP statiques : choisis ton Raspberry Pi et attribue-lui {0}.": "Advanced settings → Network → DHCP → Static DHCP leases: pick your Raspberry Pi and give it {0}.",
+  "Ensuite, sur chaque téléphone ou ordinateur à protéger, mets {0} comme DNS (étapes dans « Appareil par appareil »). Les noms des menus varient un peu selon la Livebox (4, 5, 6 ou 7).": "Then, on each phone or computer to protect, set {0} as DNS (steps under “Device by device”). Menu names vary a little between Livebox models (4, 5, 6 or 7).",
+  "Si ta box ne permet pas de changer le DNS (fréquent chez SFR et Bouygues), règle-le sur chaque appareil : onglet « Appareil par appareil ».": "If your router doesn't let you change the DNS (common with SFR and Bouygues), set it on each device: “Device by device” tab.",
+  "Box détectée : {0}": "Router detected: {0}",
 };
