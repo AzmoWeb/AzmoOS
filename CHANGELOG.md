@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.5.2
+
+- **Anti-pub pour toute la maison** : nouvelle page qui installe Pi-hole préconfiguré en un clic (mot de passe généré,
+  listes HaGeZi Pro en plus de la liste d'origine, DNS Quad9), avec statistiques, test de blocage réel (un site
+  publicitaire bloqué ET un site normal résolu), pause 5 / 30 min, guide Freebox / autres box / appareil par appareil,
+  et explication honnête sur YouTube. Un Pi-hole déjà installé peut être relié avec son mot de passe.
+
 ## v0.5.1
 
 - **Azmo OS se met à jour tout seul** : vérification toutes les 6 heures, installation la nuit (3 h - 6 h, ou après

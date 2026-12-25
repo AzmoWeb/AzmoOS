@@ -17,6 +17,7 @@ import { Security } from "./pages/Security";
 import { Users } from "./pages/Users";
 import { Backups } from "./pages/Backups";
 import { Updates } from "./pages/Updates";
+import { AdBlock } from "./pages/AdBlock";
 import { Activity } from "./pages/Activity";
 import { Settings } from "./pages/Settings";
 // Le terminal (xterm.js) n'est chargé que lorsqu'on l'ouvre.
@@ -76,6 +77,7 @@ export function App() {
               <Route path="users" element={<Guard perm="admin"><Users /></Guard>} />
               <Route path="backups" element={<Guard perm="admin"><Backups /></Guard>} />
               <Route path="updates" element={<Guard perm="admin"><Updates /></Guard>} />
+              <Route path="adblock" element={<Guard perm="admin"><AdBlock /></Guard>} />
               <Route path="activity" element={<Guard perm="admin"><Activity /></Guard>} />
               <Route path="terminal" element={<Guard perm="admin"><Suspense fallback={<Loading />}><TerminalPage /></Suspense></Guard>} />
               <Route path="notifications" element={<Guard perm="admin"><NotificationsPage /></Guard>} />

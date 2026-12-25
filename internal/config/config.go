@@ -118,6 +118,11 @@ type Backup struct {
 	LastSize  int64  `json:"lastSize,omitempty"`
 }
 
+// AdBlock garde les réglages du bloqueur de pubs (Pi-hole installé par Azmo OS).
+type AdBlock struct {
+	Password string `json:"password"` // mot de passe de l'interface Pi-hole, généré à l'installation
+}
+
 // Quiet règle le mode silencieux (ventilateur, disques, tâches de fond).
 type Quiet struct {
 	Enabled    bool `json:"enabled"`
@@ -170,6 +175,7 @@ type Config struct {
 	Backups  []Backup            `json:"backups,omitempty"`
 	AppUpd   *AppUpdates         `json:"appUpdates,omitempty"`
 	Quiet    *Quiet              `json:"quiet,omitempty"`
+	AdBlock  *AdBlock            `json:"adblock,omitempty"`
 
 	// Ancien format v0.1 (un seul compte) — migré automatiquement.
 	LegacyUser *User `json:"user,omitempty"`

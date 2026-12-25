@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/azmoweb/azmoos/internal/adblock"
 	"github.com/azmoweb/azmoos/internal/appupdate"
 	"github.com/azmoweb/azmoos/internal/auth"
 	"github.com/azmoweb/azmoos/internal/backup"
@@ -59,6 +60,7 @@ type Server struct {
 	Sched        *backupsched.Scheduler
 	AppUpd       *appupdate.Scheduler
 	Quiet        *quiet.Manager
+	AdBlock      *adblock.Manager
 	HTTPSAddr    string
 	HTTPSHandler http.Handler // gestionnaire servi en HTTPS (le même que HTTP, sans redirection)
 }
@@ -128,6 +130,7 @@ func (s *Server) Handler() http.Handler {
 	s.routesRoot(handle)
 	s.routesOSUpdate(handle)
 	s.routesQuiet(handle)
+	s.routesAdBlock(handle)
 	mux.Handle("/api/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		fail(w, 404, errors.New("route inconnue"))
 	}))

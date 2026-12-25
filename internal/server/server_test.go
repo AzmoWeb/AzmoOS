@@ -54,6 +54,8 @@ func newTestServer(t *testing.T) *httptest.Server {
 	s.HTTPSAddr = "127.0.0.1:0"
 	s.Sched = &backupsched.Scheduler{Config: cfg, Backup: s.Backup, Jobs: r, Events: s.Events, Notify: s.Notify, DataDir: data}
 	s.AppUpd = &appupdate.Scheduler{Config: cfg, Apps: st, Events: s.Events, Notify: s.Notify}
+	s.AdBlock = s.NewAdBlock()
+	s.AdBlock.PortFree = func() error { return nil }
 	s.Quiet = &quiet.Manager{Config: cfg, Family: "pi5", Root: t.TempDir(), Run: func(string, ...string) error { return nil }}
 	h := s.Handler()
 	s.HTTPSHandler = h

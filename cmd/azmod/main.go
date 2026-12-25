@@ -141,6 +141,7 @@ func main() {
 	srv.AppUpd.Hot = srv.Quiet.Hot
 	go srv.Quiet.Loop()
 	go srv.Quiet.HeatLoop()
+	srv.AdBlock = srv.NewAdBlock()
 	go (&watch.Watcher{Notify: srv.Notify, Monitor: srv.Monitor, Docker: srv.Docker, Store: st, Jobs: runner, Updater: srv.Updater}).Run()
 
 	// Nouvelles versions : vérification toutes les 6 h, installation automatique la nuit.

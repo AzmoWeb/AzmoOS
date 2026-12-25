@@ -1,7 +1,7 @@
 // Sections d'Azmo OS, présentées comme des « applications système » sur le bureau et dans le lanceur.
 import type { ReactElement } from "react";
 import {
-  LayoutGrid, Store, Boxes, FolderOpen, HardDrive, Wifi, ShieldCheck, Users, Archive, RefreshCw, ScrollText, Settings, TerminalSquare, Bell,
+  LayoutGrid, ShieldBan, Store, Boxes, FolderOpen, HardDrive, Wifi, ShieldCheck, Users, Archive, RefreshCw, ScrollText, Settings, TerminalSquare, Bell,
 } from "lucide-react";
 import type { Perm } from "../api/types";
 import { t } from "./i18n";
@@ -30,6 +30,7 @@ export const sections: Section[] = [
   { to: "/users", label: t("Utilisateurs"), icon: <Users />, colors: ["#a4506f", "#a4506f"], perm: "admin" },
   { to: "/backups", label: t("Sauvegardes"), icon: <Archive />, colors: ["#b57c27", "#b57c27"], perm: "admin" },
   { to: "/notifications", label: t("Notifications"), icon: <Bell />, colors: ["#b75a45", "#b75a45"], perm: "admin" },
+  { to: "/adblock", label: t("Anti-pub"), icon: <ShieldBan />, colors: ["#b0473f", "#b0473f"], perm: "admin" },
   { to: "/updates", label: t("Mises à jour"), icon: <RefreshCw />, colors: ["#4d5fc4", "#4d5fc4"], perm: "admin" },
   { to: "/activity", label: t("Journal"), icon: <ScrollText />, colors: ["#626a78", "#626a78"], perm: "admin" },
 ];
