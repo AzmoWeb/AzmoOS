@@ -31,6 +31,7 @@ func (s *Server) NewAdBlock() *adblock.Manager {
 		APIBase:  "http://127.0.0.1:8081/api",
 		DNSAddr:  "127.0.0.1:53",
 		PortFree: adblock.DefaultPortFree,
+		Router:   adblock.DetectRouter,
 	}
 }
 
