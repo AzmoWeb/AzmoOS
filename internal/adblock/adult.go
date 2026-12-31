@@ -95,6 +95,7 @@ func (m *Manager) AdultLoop() {
 	time.Sleep(time.Minute)
 	last := time.Time{}
 	for {
+		m.homeWatch()
 		on, offAt := m.adultSettings()
 		switch {
 		case on && offAt > 0 && time.Now().Unix() >= offAt:

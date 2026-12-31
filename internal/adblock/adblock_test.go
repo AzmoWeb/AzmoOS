@@ -147,6 +147,8 @@ func (f *fakePihole) handler(t *testing.T) http.Handler {
 			w.WriteHeader(201)
 		case "POST /api/action/gravity":
 			f.gravity++
+		case "GET /api/dhcp/leases":
+			_, _ = w.Write([]byte(`{"leases":[{"expires":0},{"expires":4102444800},{"expires":1}]}`))
 		case "GET /api/stats/summary":
 			_, _ = w.Write([]byte(`{"queries":{"total":1200,"blocked":300,"percent_blocked":25.0},"clients":{"active":4},"gravity":{"domains_being_blocked":250000}}`))
 		case "GET /api/dns/blocking":
@@ -382,5 +384,70 @@ func TestAdultFilter(t *testing.T) {
 	defer fp.mu.Unlock()
 	if len(fp.lists) != len(ExtraLists) || len(fp.deny) != 0 || len(fp.hosts) != 1 || fp.hosts[0] != "192.168.1.20 imprimante.maison" {
 		t.Fatalf("retrait incomplet : listes %v, domaines %v, hosts %v", fp.lists, fp.deny, fp.hosts)
+	}
+}
+
+func TestHomeNet(t *testing.T) {
+	n, err := homeNetFor(net.ParseIP("192.168.1.39"), net.CIDRMask(24, 32), "192.168.1.1")
+	if err != nil || n.Start != "192.168.1.200" || n.End != "192.168.1.249" || n.Router != "192.168.1.1" || n.Netmask != "255.255.255.0" {
+		t.Fatalf("plage : %+v %v", n, err)
+	}
+	if _, err := homeNetFor(net.ParseIP("10.0.5.7"), net.CIDRMask(16, 32), "10.0.0.1"); err == nil {
+		t.Fatal("un réseau /16 doit être refusé")
+	}
+	if _, err := homeNetFor(net.ParseIP("192.168.1.210"), net.CIDRMask(24, 32), "192.168.1.1"); err == nil {
+		t.Fatal("un Pi dont l'adresse est dans la plage du Pi doit être refusé")
+	}
+	if _, err := homeNetFor(net.ParseIP("192.168.1.39"), net.CIDRMask(24, 32), ""); err == nil {
+		t.Fatal("sans passerelle, refus")
+	}
+}
+
+func TestHomeMode(t *testing.T) {
+	m, fp, installed, exists := newTest(t)
+	*exists = true
+	fp.password = "x"
+	if err := m.SetHome(true); err == nil {
+		t.Fatal("refus attendu sans bloqueur relié")
+	}
+	_ = m.Adopt("x")
+	m.HomeNet = func() (*HomeNet, error) {
+		return homeNetFor(net.ParseIP("192.168.1.39"), net.CIDRMask(24, 32), "192.168.1.1")
+	}
+	if err := m.SetHome(true); err != nil {
+		t.Fatal(err)
+	}
+	c := (*installed)[len(*installed)-1]
+	for _, want := range []string{"network_mode: host", "NET_ADMIN", "FTLCONF_webserver_port=8081", "FTLCONF_dhcp_active=true",
+		"FTLCONF_dhcp_start=192.168.1.200", "FTLCONF_dhcp_end=192.168.1.249", "FTLCONF_dhcp_router=192.168.1.1",
+		"FTLCONF_dhcp_leaseTime=5m", "FTLCONF_webserver_api_password=x", "FTLCONF_ntp_ipv4_active=false"} {
+		if !strings.Contains(c, want) {
+			t.Fatalf("compose incomplet (%s) :\n%s", want, c)
+		}
+	}
+	if strings.Contains(c, "8081:80") || strings.Contains(c, "53:53") {
+		t.Fatal("en réseau de l'hôte, pas de redirection de ports")
+	}
+	st := m.Status()
+	if !st.Home || st.Leases != 2 {
+		t.Fatalf("état : home=%v baux=%d (2 baux valides attendus)", st.Home, st.Leases)
+	}
+	// Retour au mode normal : compose d'origine, aucun DHCP.
+	if err := m.SetHome(false); err != nil {
+		t.Fatal(err)
+	}
+	c = (*installed)[len(*installed)-1]
+	if strings.Contains(c, "dhcp") || !strings.Contains(c, "8081:80") || m.Status().Home {
+		t.Fatalf("mode normal non rétabli :\n%s", c)
+	}
+	// Pi-hole arrêté en mode maison : redémarré automatiquement.
+	_ = m.SetHome(true)
+	started := 0
+	m.Start = func() error { started++; return nil }
+	*exists = true
+	m.Running = func() bool { return false }
+	m.homeWatch()
+	if started != 1 {
+		t.Fatal("Pi-hole arrêté doit être relancé en mode toute la maison")
 	}
 }

@@ -1,6 +1,6 @@
 // Anti-pub : Pi-hole installé et piloté par Azmo OS, pour toute la maison.
 import { useState } from "react";
-import { ShieldBan, Play, Pause, CheckCircle2, AlertTriangle, Router, Smartphone, Youtube, ExternalLink, Download, EyeOff, Clock } from "lucide-react";
+import { ShieldBan, Play, Pause, CheckCircle2, AlertTriangle, Router, Smartphone, Youtube, ExternalLink, Download, EyeOff, Clock, House } from "lucide-react";
 import { api } from "../api/client";
 import { usePoll } from "../hooks/usePoll";
 import { useUI } from "../components/overlay";
@@ -8,7 +8,7 @@ import { Badge, Button, Callout, Card, Field, Loading, PageHead, PasswordInput, 
 import { t, tServer } from "../lib/i18n";
 
 interface Stats { total: number; blocked: number; percent: number; domains: number; clients: number; blocking: boolean; pausedFor: number }
-interface Status { installed: boolean; running: boolean; managed: boolean; phase: string; message?: string; stats?: Stats; dnsWorks: boolean; internet: boolean; piIP: string; router?: string; adult: boolean; adultOffAt: number; adultBusy: boolean }
+interface Status { installed: boolean; running: boolean; managed: boolean; phase: string; message?: string; stats?: Stats; dnsWorks: boolean; internet: boolean; piIP: string; router?: string; adult: boolean; adultOffAt: number; adultBusy: boolean; home: boolean; leases: number }
 
 const num = (n: number) => n.toLocaleString();
 
@@ -113,6 +113,16 @@ export function AdBlock() {
                 </>}
               <span className="small muted">{t("Un site ne marche plus ? Mets en pause, recharge le site, puis autorise-le dans Pi-hole.")}</span>
             </div>
+          </Card>
+          <Card title={t("Toute la maison, automatiquement")} icon={<House />}
+            right={<Switch checked={d.home} disabled={busy} onChange={(v) => call(() => api.post("/api/adblock/home", { enabled: v }), v ? t("Mode toute la maison activé") : t("Mode toute la maison désactivé"))} label={t("Toute la maison, automatiquement")} />}>
+            <p className="small muted" style={{ marginBottom: 8 }}>
+              {t("Le Pi distribue lui aussi les adresses du réseau, plus vite que la box : les appareils qui se connectent reçoivent le Pi comme DNS et sont protégés sans rien régler. Rien à toucher sur la box.")}
+            </p>
+            {d.home && <p className="small"><CheckCircle2 size={15} className="mood-good" style={{ verticalAlign: -3 }} /> {t("{0} appareil(s) ont une adresse donnée par le Pi. Les autres y passent en se reconnectant au Wi-Fi.", d.leases)}</p>}
+            <p className="small muted" style={{ marginTop: 8 }}>
+              {t("Secours automatique : si le Pi s'éteint, la box continue de distribuer les adresses et chaque appareil revient vers elle tout seul en quelques minutes, sans coupure durable. Quelques appareils peuvent garder la configuration de la box : ils ne sont alors pas filtrés.")}
+            </p>
           </Card>
           <Card title={t("Contenus pour adultes")} icon={<EyeOff />}
             right={<Switch checked={d.adult && !d.adultOffAt} disabled={busy || d.adultBusy}

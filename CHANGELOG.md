@@ -1,5 +1,13 @@
 # Journal des versions
 
+## v0.5.5
+
+- **Anti-pub, toute la maison automatiquement** : le Pi distribue lui aussi les adresses du réseau (DHCP), plus vite
+  que la box, dans une plage à part (.200 à .249) : les appareils qui se connectent sont filtrés sans rien régler,
+  et rien n'est à changer sur la box. **Secours automatique** : baux de 5 minutes, la box continue de distribuer les
+  adresses, donc si le Pi s'éteint chaque appareil revient vers elle tout seul. Pi-hole relancé automatiquement s'il
+  s'arrête. Pi-hole passe sur le réseau de l'hôte avec son interface sur le port 8081 (80 et 443 restent à Azmo OS).
+
 ## v0.5.4
 
 - **Filtre des contenus pour adultes** (Anti-pub) : sites pornographiques, sex-shops et contenus explicites bloqués
