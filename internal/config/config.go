@@ -123,6 +123,7 @@ type AdBlock struct {
 	Password   string `json:"password"`             // mot de passe de l'interface Pi-hole, généré à l'installation
 	Adult      bool   `json:"adult,omitempty"`      // filtre des contenus pour adultes actif
 	AdultOffAt int64  `json:"adultOffAt,omitempty"` // désactivation demandée : effective à cette date (délai de 24 h)
+	Home       bool   `json:"home,omitempty"`       // mode toute la maison (le Pi distribue aussi les adresses)
 }
 
 // Quiet règle le mode silencieux (ventilateur, disques, tâches de fond).

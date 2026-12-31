@@ -235,6 +235,19 @@ SmartTube sur télé Android.
 
 > ⚠️ Si le Pi s'éteint, les appareils réglés sur lui n'ont plus internet : remets alors les DNS d'origine de ta box.
 
+### Toute la maison, automatiquement
+
+La carte **Toute la maison, automatiquement** évite de régler chaque appareil : le Pi distribue lui aussi les adresses
+du réseau (DHCP), plus vite que la box, dans une plage à part (`.200` à `.249`) pour ne jamais créer de conflit.
+Les appareils qui prennent son offre reçoivent le Pi comme DNS et sont protégés ; les autres y passent en se reconnectant.
+Rien n'est à changer sur la box.
+
+**Secours automatique** : la box continue de distribuer ses adresses, et le Pi donne des baux de 5 minutes. Si le Pi
+s'éteint, chaque appareil revient tout seul vers la box en quelques minutes. Si Pi-hole s'arrête, Azmo OS le relance.
+
+Limites : quelques appareils peuvent garder la configuration de la box (ils ne sont alors pas filtrés), et la box peut
+annoncer son propre DNS en IPv6. Pour un appareil qui doit absolument être protégé, règle aussi son DNS à la main.
+
 ### Filtre des contenus pour adultes
 
 Dans *Anti-pub*, la carte **Contenus pour adultes** bloque pour toute la connexion les sites pornographiques,

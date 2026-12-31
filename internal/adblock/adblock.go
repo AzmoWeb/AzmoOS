@@ -69,6 +69,10 @@ type Manager struct {
 	DNSAddr string                  // 127.0.0.1:53
 	// PortFree vérifie que le port DNS est libre avant l'installation.
 	PortFree func() error
+	// Start redémarre le conteneur Pi-hole (mode toute la maison) ; peut être nil.
+	Start func() error
+	// HomeNet détecte le réseau local (DetectHomeNet sur le Pi) ; remplaçable dans les tests.
+	HomeNet func() (*HomeNet, error)
 	// Router détecte la box (DetectRouter sur le Pi) ; peut être nil.
 	Router func() string
 	// Retry : intervalle entre deux essais pendant le démarrage de Pi-hole (5 s par défaut).
@@ -157,7 +161,7 @@ func (m *Manager) Enable() error {
 		}
 	}
 	pw := randomPassword()
-	if err := m.Config.Update(func(c *config.Config) error { setPassword(c, pw); return nil }); err != nil {
+	if err := m.Config.Update(func(c *config.Config) error { setPassword(c, pw); c.AdBlock.Home = false; return nil }); err != nil {
 		return err
 	}
 	m.mu.Lock()
@@ -324,6 +328,8 @@ type Status struct {
 	Adult     bool   `json:"adult"`      // filtre des contenus pour adultes actif
 	AdultOff  int64  `json:"adultOffAt"` // désactivation programmée (date), 0 sinon
 	AdultBusy bool   `json:"adultBusy"`  // filtre en cours d'application
+	Home      bool   `json:"home"`       // mode toute la maison actif
+	Leases    int    `json:"leases"`     // appareils qui ont une adresse donnée par le Pi
 }
 
 func (m *Manager) stats() (*Stats, error) {
@@ -367,6 +373,7 @@ func (m *Manager) Status() Status {
 	st.Managed = st.Installed && m.password() != ""
 	st.PiIP = LANAddress()
 	st.Adult, st.AdultOff = m.adultSettings()
+	st.Home = m.homeOn()
 	m.mu.Lock()
 	st.AdultBusy = m.adultBusy
 	m.mu.Unlock()
@@ -389,6 +396,9 @@ func (m *Manager) Status() Status {
 		} else if st.Message == "" {
 			st.Message = err.Error()
 		}
+	}
+	if st.Home && st.Managed {
+		st.Leases = m.homeLeases()
 	}
 	st.Internet = m.resolves("example.com")
 	st.DNSWorks = st.Internet && m.blocks("doubleclick.net")
