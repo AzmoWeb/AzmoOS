@@ -64,6 +64,8 @@ type fakePihole struct {
 	gravity  int
 	blocking string
 	timer    *float64
+	deny     []string
+	hosts    []string
 }
 
 func (f *fakePihole) handler(t *testing.T) http.Handler {
@@ -80,8 +82,65 @@ func (f *fakePihole) handler(t *testing.T) http.Handler {
 			w.WriteHeader(401)
 			return
 		}
+		switch {
+		case r.Method == "GET" && r.URL.Path == "/api/lists":
+			var out struct {
+				Lists []map[string]string `json:"lists"`
+			}
+			for _, l := range f.lists {
+				out.Lists = append(out.Lists, map[string]string{"address": l})
+			}
+			_ = json.NewEncoder(w).Encode(out)
+			return
+		case r.Method == "DELETE" && strings.HasPrefix(r.URL.Path, "/api/lists/"):
+			addr := strings.TrimPrefix(r.URL.Path, "/api/lists/")
+			for i, l := range f.lists {
+				if l == addr {
+					f.lists = append(f.lists[:i], f.lists[i+1:]...)
+					w.WriteHeader(204)
+					return
+				}
+			}
+			w.WriteHeader(404)
+			return
+		case r.Method == "POST" && r.URL.Path == "/api/domains/deny/exact":
+			var b struct{ Domain string }
+			_ = json.NewDecoder(r.Body).Decode(&b)
+			f.deny = append(f.deny, b.Domain)
+			w.WriteHeader(201)
+			return
+		case r.Method == "DELETE" && strings.HasPrefix(r.URL.Path, "/api/domains/deny/exact/"):
+			d := strings.TrimPrefix(r.URL.Path, "/api/domains/deny/exact/")
+			out := f.deny[:0]
+			for _, x := range f.deny {
+				if x != d {
+					out = append(out, x)
+				}
+			}
+			f.deny = out
+			w.WriteHeader(204)
+			return
+		case r.Method == "GET" && r.URL.Path == "/api/config/dns/hosts":
+			_ = json.NewEncoder(w).Encode(map[string]any{"config": map[string]any{"dns": map[string]any{"hosts": f.hosts}}})
+			return
+		case r.Method == "PATCH" && r.URL.Path == "/api/config":
+			var b struct {
+				Config struct {
+					DNS struct {
+						Hosts []string `json:"hosts"`
+					} `json:"dns"`
+				} `json:"config"`
+			}
+			_ = json.NewDecoder(r.Body).Decode(&b)
+			f.hosts = b.Config.DNS.Hosts
+			return
+		}
 		switch r.Method + " " + r.URL.Path {
 		case "POST /api/lists":
+			if r.URL.Query().Get("type") != "block" { // comme le vrai Pi-hole
+				w.WriteHeader(400)
+				return
+			}
 			var b struct{ Address string }
 			_ = json.NewDecoder(r.Body).Decode(&b)
 			f.lists = append(f.lists, b.Address)
@@ -260,5 +319,68 @@ func TestRouterDetection(t *testing.T) {
 		if got := routerFromPage(page); got != want {
 			t.Errorf("%q → %q, attendu %q", page, got, want)
 		}
+	}
+}
+
+func TestAdultFilter(t *testing.T) {
+	m, fp, _, exists := newTest(t)
+	*exists = true
+	fp.password = "x"
+	fp.hosts = []string{"192.168.1.20 imprimante.maison"} // réglage personnel à garder
+	if err := m.SetAdult(true); err == nil {
+		t.Fatal("le filtre ne doit pas s'activer sans bloqueur relié")
+	}
+	_ = m.Adopt("x")
+	if err := m.SetAdult(true); err != nil {
+		t.Fatal(err)
+	}
+	waitIdle := func() {
+		time.Sleep(20 * time.Millisecond)
+		for i := 0; i < 200; i++ {
+			m.mu.Lock()
+			busy := m.adultBusy
+			m.mu.Unlock()
+			if !busy {
+				return
+			}
+			time.Sleep(10 * time.Millisecond)
+		}
+	}
+	waitIdle()
+	fp.mu.Lock()
+	if len(fp.lists) != len(ExtraLists)+len(AdultLists) || fp.gravity != 1 || len(fp.deny) != 1 || fp.deny[0] != dohCanary {
+		t.Fatalf("listes %v, gravité %d, domaines %v", fp.lists, fp.gravity, fp.deny)
+	}
+	if len(fp.hosts) != 1+len(safeSearchHosts) || fp.hosts[0] != "192.168.1.20 imprimante.maison" {
+		t.Fatalf("recherche sécurisée : %v", fp.hosts)
+	}
+	fp.mu.Unlock()
+	// Réappliquer ne refait rien d'inutile.
+	m.applyAdult(true)
+	if fp.gravity != 1 {
+		t.Fatalf("pas de nouvelle gravité si rien ne change : %d", fp.gravity)
+	}
+	// Pas de pause tant que le filtre est actif.
+	if err := m.Pause(300); err == nil {
+		t.Fatal("la pause doit être refusée avec le filtre adulte")
+	}
+	// Désactiver : rien ne change tout de suite, effet dans 24 h, annulable.
+	if err := m.SetAdult(false); err != nil {
+		t.Fatal(err)
+	}
+	on, offAt := m.adultSettings()
+	if !on || offAt < time.Now().Add(23*time.Hour).Unix() {
+		t.Fatalf("désactivation immédiate : on=%v offAt=%d", on, offAt)
+	}
+	_ = m.SetAdult(true) // changement d'avis
+	if on, offAt := m.adultSettings(); !on || offAt != 0 {
+		t.Fatalf("annulation : on=%v offAt=%d", on, offAt)
+	}
+	// Échéance atteinte : retrait propre, réglages personnels conservés.
+	m.applyAdult(false)
+	fp.mu.Lock()
+	defer fp.mu.Unlock()
+	if len(fp.lists) != len(ExtraLists) || len(fp.deny) != 0 || len(fp.hosts) != 1 || fp.hosts[0] != "192.168.1.20 imprimante.maison" {
+		t.Fatalf("retrait incomplet : listes %v, domaines %v, hosts %v", fp.lists, fp.deny, fp.hosts)
 	}
 }

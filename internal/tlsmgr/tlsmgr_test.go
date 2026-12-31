@@ -73,3 +73,35 @@ func (nopRand) Read(b []byte) (int, error) {
 	}
 	return len(b), nil
 }
+
+// Le Pi change de nom après la création de l'autorité : le certificat doit rester
+// valide (le nouveau nom seul, non couvert par l'autorité, ne doit pas y figurer).
+func TestRenamedPiKeepsValidCertificate(t *testing.T) {
+	old := hostname
+	defer func() { hostname = old }()
+	hostname = func() (string, error) { return "raspberrypi", nil }
+	dir := t.TempDir()
+	m := New(dir)
+	if err := m.Ensure(); err != nil {
+		t.Fatal(err)
+	}
+	hostname = func() (string, error) { return "azmoos", nil }
+	m2 := New(dir) // redémarrage du service avec le nouveau nom
+	if err := m2.Ensure(); err != nil {
+		t.Fatal(err)
+	}
+	caPEM, _ := m2.CAPEM()
+	pool := x509.NewCertPool()
+	pool.AppendCertsFromPEM(caPEM)
+	leaf, _ := x509.ParseCertificate(m2.crt.Certificate[0])
+	for _, name := range []string{"127.0.0.1", "localhost", "azmoos.local"} {
+		if _, err := leaf.Verify(x509.VerifyOptions{Roots: pool, DNSName: name}); err != nil {
+			t.Fatalf("certificat refusé pour %s après changement de nom : %v (noms : %v)", name, err, leaf.DNSNames)
+		}
+	}
+	for _, n := range leaf.DNSNames {
+		if n == "azmoos" {
+			t.Fatal("le nom nu non couvert par l'autorité ne doit pas être dans le certificat")
+		}
+	}
+}

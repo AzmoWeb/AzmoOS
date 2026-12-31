@@ -74,12 +74,13 @@ type Manager struct {
 	// Retry : intervalle entre deux essais pendant le démarrage de Pi-hole (5 s par défaut).
 	Retry time.Duration
 
-	once  sync.Once
-	hc    *http.Client
-	mu    sync.Mutex
-	sid   string
-	phase string // "", installing, configuring, ready, error
-	msg   string
+	once      sync.Once
+	hc        *http.Client
+	mu        sync.Mutex
+	sid       string
+	phase     string // "", installing, configuring, ready, error
+	adultBusy bool
+	msg       string
 }
 
 func (m *Manager) client() *http.Client {
@@ -98,6 +99,14 @@ func randomPassword() string {
 		b[i] = chars[n.Int64()]
 	}
 	return string(b)
+}
+
+// setPassword change le mot de passe sans toucher aux autres réglages (filtre adulte…).
+func setPassword(c *config.Config, pw string) {
+	if c.AdBlock == nil {
+		c.AdBlock = &config.AdBlock{}
+	}
+	c.AdBlock.Password = pw
 }
 
 func (m *Manager) password() string {
@@ -148,7 +157,7 @@ func (m *Manager) Enable() error {
 		}
 	}
 	pw := randomPassword()
-	if err := m.Config.Update(func(c *config.Config) error { c.AdBlock = &config.AdBlock{Password: pw}; return nil }); err != nil {
+	if err := m.Config.Update(func(c *config.Config) error { setPassword(c, pw); return nil }); err != nil {
 		return err
 	}
 	m.mu.Lock()
@@ -181,8 +190,8 @@ func (m *Manager) configure(wait time.Duration) {
 	}
 	m.setPhase("configuring", "")
 	for _, l := range ExtraLists {
-		body := map[string]any{"address": l, "type": "block", "comment": "Ajoutée par Azmo OS", "groups": []int{0}, "enabled": true}
-		_ = m.api("POST", "/lists", body, nil) // déjà présente : sans gravité
+		body := map[string]any{"address": l, "comment": "Ajoutée par Azmo OS", "groups": []int{0}, "enabled": true}
+		_ = m.api("POST", "/lists?type=block", body, nil) // déjà présente : sans gravité
 	}
 	slow := &http.Client{Timeout: 10 * time.Minute}
 	if err := m.apiWith(slow, "POST", "/action/gravity", nil, nil); err != nil {
@@ -311,7 +320,10 @@ type Status struct {
 	DNSWorks  bool   `json:"dnsWorks"` // le Pi bloque une adresse publicitaire ET résout un site normal
 	Internet  bool   `json:"internet"` // le Pi résout un site normal (accès internet de Pi-hole)
 	PiIP      string `json:"piIP"`
-	Router    string `json:"router"` // box détectée : livebox, freebox, sfr, bbox ou ""
+	Router    string `json:"router"`     // box détectée : livebox, freebox, sfr, bbox ou ""
+	Adult     bool   `json:"adult"`      // filtre des contenus pour adultes actif
+	AdultOff  int64  `json:"adultOffAt"` // désactivation programmée (date), 0 sinon
+	AdultBusy bool   `json:"adultBusy"`  // filtre en cours d'application
 }
 
 func (m *Manager) stats() (*Stats, error) {
@@ -354,6 +366,10 @@ func (m *Manager) Status() Status {
 	st.Installed = m.Exists()
 	st.Managed = st.Installed && m.password() != ""
 	st.PiIP = LANAddress()
+	st.Adult, st.AdultOff = m.adultSettings()
+	m.mu.Lock()
+	st.AdultBusy = m.adultBusy
+	m.mu.Unlock()
 	if m.Router != nil {
 		st.Router = m.Router()
 	}
@@ -385,14 +401,14 @@ func (m *Manager) Adopt(password string) error {
 		return errors.New("Pi-hole n'est pas installé")
 	}
 	old := m.password()
-	if err := m.Config.Update(func(c *config.Config) error { c.AdBlock = &config.AdBlock{Password: password}; return nil }); err != nil {
+	if err := m.Config.Update(func(c *config.Config) error { setPassword(c, password); return nil }); err != nil {
 		return err
 	}
 	m.mu.Lock()
 	m.sid = ""
 	m.mu.Unlock()
 	if err := m.auth(); err != nil {
-		_ = m.Config.Update(func(c *config.Config) error { c.AdBlock = &config.AdBlock{Password: old}; return nil })
+		_ = m.Config.Update(func(c *config.Config) error { setPassword(c, old); return nil })
 		return errors.New("mot de passe Pi-hole refusé")
 	}
 	return nil
@@ -400,6 +416,9 @@ func (m *Manager) Adopt(password string) error {
 
 // Pause suspend le blocage (0 = reprendre). Utile quand un site refuse de s'afficher.
 func (m *Manager) Pause(seconds int) error {
+	if on, _ := m.adultSettings(); on && seconds > 0 {
+		return errors.New("pas de pause tant que le filtre des contenus pour adultes est actif : autorise plutôt le site bloqué par erreur dans Pi-hole")
+	}
 	body := map[string]any{"blocking": seconds == 0}
 	if seconds > 0 {
 		body["timer"] = seconds

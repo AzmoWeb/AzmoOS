@@ -72,6 +72,24 @@ func (s *Server) routesAdBlock(handle routeFn) {
 		}
 		ok(w)
 	})
+	handle("POST /api/adblock/adult", auth.PermAdmin, func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			Enabled bool `json:"enabled"`
+		}
+		if !decode(w, r, &req) {
+			return
+		}
+		if err := s.AdBlock.SetAdult(req.Enabled); err != nil {
+			fail(w, 400, err)
+			return
+		}
+		if req.Enabled {
+			s.log(r, events.Info, "security", "Filtre des contenus pour adultes activé")
+		} else {
+			s.log(r, events.Warning, "security", "Désactivation du filtre des contenus pour adultes demandée (effective dans 24 h)")
+		}
+		writeJSON(w, 200, s.AdBlock.Status())
+	})
 	handle("POST /api/adblock/adopt", auth.PermAdmin, func(w http.ResponseWriter, r *http.Request) {
 		var req struct {
 			Password string `json:"password"`
