@@ -235,6 +235,21 @@ SmartTube sur télé Android.
 
 > ⚠️ Si le Pi s'éteint, les appareils réglés sur lui n'ont plus internet : remets alors les DNS d'origine de ta box.
 
+### Filtre des contenus pour adultes
+
+Dans *Anti-pub*, la carte **Contenus pour adultes** bloque pour toute la connexion les sites pornographiques,
+les sex-shops et les contenus explicites, force la recherche sécurisée sur Google, YouTube (mode restreint modéré)
+et Bing, et bloque le « DNS sécurisé » des navigateurs qui permettrait de passer par-dessus le filtre.
+
+Pour aider à tenir face à une addiction :
+
+- la **pause** du bloqueur est désactivée tant que le filtre est actif (un site bloqué par erreur s'autorise dans Pi-hole) ;
+- **désactiver le filtre prend 24 heures** : le temps de laisser passer l'envie, et tu peux annuler pendant ce délai.
+
+Limites : seuls les appareils qui utilisent le Pi comme DNS sont protégés (avec une Livebox, ceux que tu as réglés un par
+un), et les données mobiles ou un VPN passent à côté. Sur iPhone, ajoute *Temps d'écran → Contenu et confidentialité →
+Contenu web → Limiter les sites pour adultes*, avec un code gardé par une personne de confiance.
+
 ## Mode silencieux
 
 *Réglages → Mode silencieux*, **activé par défaut**, désactivable à tout moment (tout revient comme avant) :

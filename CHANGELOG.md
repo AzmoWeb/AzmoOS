@@ -1,5 +1,17 @@
 # Journal des versions
 
+## v0.5.4
+
+- **Filtre des contenus pour adultes** (Anti-pub) : sites pornographiques, sex-shops et contenus explicites bloqués
+  pour toute la connexion (liste HaGeZi NSFW), recherche sécurisée forcée sur Google, YouTube et Bing, contournement
+  par le « DNS sécurisé » des navigateurs bloqué. Pour aider à tenir : pas de pause tant qu'il est actif, et sa
+  désactivation ne prend effet qu'après 24 heures (annulable).
+- Corrigé : les listes de blocage ajoutées par Azmo OS étaient refusées par Pi-hole (format de l'API) ; le Pi les
+  ajoute maintenant tout seul, y compris sur les installations faites en v0.5.2 / v0.5.3.
+- Corrigé : après un changement de nom du Pi, le certificat HTTPS local était refusé par les navigateurs, même en
+  passant par l'adresse IP. Le certificat ne contient plus que ce que l'autorité du Pi peut garantir, et se refait
+  tout seul au redémarrage.
+
 ## v0.5.3
 
 - Anti-pub : la page **détecte la box** (Livebox, Freebox, SFR, Bbox) et ouvre directement le bon guide, avec un

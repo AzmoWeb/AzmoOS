@@ -29,6 +29,9 @@ import (
 )
 
 // Réseaux privés autorisés par la contrainte de nom de l'autorité.
+// hostname donne le nom du Pi (remplaçable dans les tests).
+var hostname = os.Hostname
+
 var privateNets = []string{"10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "100.64.0.0/10", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128"}
 
 type Manager struct {
@@ -87,7 +90,7 @@ func (m *Manager) ensureCA() error {
 	if err != nil {
 		return err
 	}
-	host, _ := os.Hostname()
+	host, _ := hostname()
 	var nets []*net.IPNet
 	for _, c := range privateNets {
 		_, n, _ := net.ParseCIDR(c)
@@ -129,7 +132,7 @@ func (m *Manager) ensureCA() error {
 
 // localNames renvoie les noms et adresses par lesquels on joint le Pi.
 func localNames() ([]string, []net.IP) {
-	host, _ := os.Hostname()
+	host, _ := hostname()
 	names := []string{"localhost"}
 	if host != "" {
 		names = append(names, host, host+".local")
@@ -182,6 +185,11 @@ func (m *Manager) Ensure() error {
 	ips = slices.DeleteFunc(ips, func(ip net.IP) bool {
 		return !ip.IsPrivate() && !ip.IsLoopback() && !ip.IsLinkLocalUnicast() && !inCGNAT(ip)
 	})
+	// Le certificat ne doit contenir que ce que l'autorité a le droit de garantir : un nom
+	// en dehors de ses contraintes (le Pi a changé de nom depuis la création de
+	// l'autorité, par exemple) ferait rejeter TOUT le certificat par les navigateurs,
+	// même pour l'adresse IP.
+	names, ips = permitted(m.ca, names, ips)
 	if c, err := tls.LoadX509KeyPair(m.path("server.crt"), m.path("server.key")); err == nil {
 		leaf, _ := x509.ParseCertificate(c.Certificate[0])
 		if leaf != nil && sameSANs(leaf, names, ips) && time.Until(leaf.NotAfter) > 30*24*time.Hour && leaf.CheckSignatureFrom(m.ca) == nil {
@@ -221,6 +229,45 @@ func (m *Manager) Ensure() error {
 	}
 	m.crt = &c
 	return nil
+}
+
+// permitted garde les noms et adresses couverts par les contraintes de l'autorité.
+func permitted(ca *x509.Certificate, names []string, ips []net.IP) ([]string, []net.IP) {
+	okName := func(n string) bool {
+		if len(ca.PermittedDNSDomains) == 0 {
+			return true
+		}
+		for _, d := range ca.PermittedDNSDomains {
+			if n == d || strings.HasSuffix(n, "."+d) {
+				return true
+			}
+		}
+		return false
+	}
+	okIP := func(ip net.IP) bool {
+		if len(ca.PermittedIPRanges) == 0 {
+			return true
+		}
+		for _, r := range ca.PermittedIPRanges {
+			if r.Contains(ip) {
+				return true
+			}
+		}
+		return false
+	}
+	outN := names[:0:0]
+	for _, n := range names {
+		if okName(n) {
+			outN = append(outN, n)
+		}
+	}
+	outI := ips[:0:0]
+	for _, ip := range ips {
+		if okIP(ip) {
+			outI = append(outI, ip)
+		}
+	}
+	return outN, outI
 }
 
 func inCGNAT(ip net.IP) bool {

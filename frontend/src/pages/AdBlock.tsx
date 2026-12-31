@@ -1,14 +1,14 @@
 // Anti-pub : Pi-hole installé et piloté par Azmo OS, pour toute la maison.
 import { useState } from "react";
-import { ShieldBan, Play, Pause, CheckCircle2, AlertTriangle, Router, Smartphone, Youtube, ExternalLink, Download } from "lucide-react";
+import { ShieldBan, Play, Pause, CheckCircle2, AlertTriangle, Router, Smartphone, Youtube, ExternalLink, Download, EyeOff, Clock } from "lucide-react";
 import { api } from "../api/client";
 import { usePoll } from "../hooks/usePoll";
 import { useUI } from "../components/overlay";
-import { Badge, Button, Callout, Card, Field, Loading, PageHead, PasswordInput, Spinner, Tabs } from "../components/ui";
+import { Badge, Button, Callout, Card, Field, Loading, PageHead, PasswordInput, Spinner, Switch, Tabs } from "../components/ui";
 import { t, tServer } from "../lib/i18n";
 
 interface Stats { total: number; blocked: number; percent: number; domains: number; clients: number; blocking: boolean; pausedFor: number }
-interface Status { installed: boolean; running: boolean; managed: boolean; phase: string; message?: string; stats?: Stats; dnsWorks: boolean; internet: boolean; piIP: string; router?: string }
+interface Status { installed: boolean; running: boolean; managed: boolean; phase: string; message?: string; stats?: Stats; dnsWorks: boolean; internet: boolean; piIP: string; router?: string; adult: boolean; adultOffAt: number; adultBusy: boolean }
 
 const num = (n: number) => n.toLocaleString();
 
@@ -108,11 +108,32 @@ export function AdBlock() {
               {d.stats?.blocking === false
                 ? <Button icon={<Play />} loading={busy} onClick={() => pause(0)}>{t("Reprendre le blocage")}</Button>
                 : <>
-                  <Button icon={<Pause />} loading={busy} onClick={() => pause(300)}>{t("Pause 5 min")}</Button>
-                  <Button variant="ghost" loading={busy} onClick={() => pause(1800)}>{t("30 min")}</Button>
+                  <Button icon={<Pause />} loading={busy} disabled={d.adult} onClick={() => pause(300)}>{t("Pause 5 min")}</Button>
+                  <Button variant="ghost" loading={busy} disabled={d.adult} onClick={() => pause(1800)}>{t("30 min")}</Button>
                 </>}
               <span className="small muted">{t("Un site ne marche plus ? Mets en pause, recharge le site, puis autorise-le dans Pi-hole.")}</span>
             </div>
+          </Card>
+          <Card title={t("Contenus pour adultes")} icon={<EyeOff />}
+            right={<Switch checked={d.adult && !d.adultOffAt} disabled={busy || d.adultBusy}
+              onChange={(v) => call(() => api.post("/api/adblock/adult", { enabled: v }), v ? t("Filtre activé") : t("Désactivation programmée dans 24 h"))} label={t("Contenus pour adultes")} />}>
+            <p className="small muted" style={{ marginBottom: 10 }}>
+              {t("Bloque les sites pornographiques, les sex-shops et les contenus explicites pour toute la connexion, force la recherche sécurisée sur Google, YouTube et Bing, et empêche les navigateurs de contourner le filtre.")}
+            </p>
+            {d.adultBusy && <div className="row small"><Spinner small /> {t("Application du filtre (une à deux minutes)…")}</div>}
+            {d.adult && !d.adultOffAt && !d.adultBusy && (
+              <p className="small"><CheckCircle2 size={15} className="mood-good" style={{ verticalAlign: -3 }} /> {t("Filtre actif. Pour t'aider à tenir, la pause du bloqueur est désactivée, et couper ce filtre ne prend effet qu'après 24 heures.")}</p>
+            )}
+            {d.adult && d.adultOffAt > 0 && (
+              <div className="callout warn" style={{ marginTop: 6 }}>
+                <Clock />
+                <div style={{ flex: 1 }}>{t("Le filtre sera désactivé le {0}. Tu peux encore changer d'avis.", new Date(d.adultOffAt * 1000).toLocaleString())}</div>
+                <Button size="sm" variant="primary" loading={busy} onClick={() => call(() => api.post("/api/adblock/adult", { enabled: true }), t("Le filtre reste actif"))}>{t("Garder le filtre")}</Button>
+              </div>
+            )}
+            <p className="small muted" style={{ marginTop: 10 }}>
+              {t("Ça protège les appareils qui utilisent le Pi comme DNS (avec une Livebox : ceux que tu as réglés un par un). Les données mobiles (4G/5G) et les VPN passent à côté : sur ton téléphone, active aussi Temps d'écran → Contenu et confidentialité → Contenu web → Limiter les sites pour adultes, avec un code que garde une personne de confiance.")}
+            </p>
           </Card>
         </>
       )}
