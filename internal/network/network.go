@@ -56,7 +56,7 @@ func split(l string) []string {
 }
 
 func ignored(name string) bool {
-	for _, p := range []string{"lo", "veth", "docker", "br-", "tailscale", "wg", "p2p"} {
+	for _, p := range []string{"lo", "veth", "docker", "br-", "tailscale", "wg", "p2p", "usb"} {
 		if strings.HasPrefix(name, p) {
 			return true
 		}

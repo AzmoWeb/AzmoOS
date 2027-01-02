@@ -143,6 +143,8 @@ func main() {
 	go srv.Quiet.HeatLoop()
 	srv.AdBlock = srv.NewAdBlock()
 	go srv.AdBlock.AdultLoop()
+	srv.USBNet = srv.NewUSBNet()
+	go srv.USBNetLoop()
 	go (&watch.Watcher{Notify: srv.Notify, Monitor: srv.Monitor, Docker: srv.Docker, Store: st, Jobs: runner, Updater: srv.Updater}).Run()
 
 	// Nouvelles versions : vérification toutes les 6 h, installation automatique la nuit.

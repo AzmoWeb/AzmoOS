@@ -107,6 +107,21 @@ Le disque système ne peut jamais être formaté ni éjecté.
 
 État de l'Ethernet et du Wi-Fi, connexion à un nouveau réseau, **IP fixe** ou automatique.
 
+### Partage de connexion par USB
+
+*Réseau → Partage de connexion par USB* : le Pi devient la carte réseau d'un ordinateur et lui partage sa connexion
+(utile pour un PC sans Wi-Fi). Pi 4, Pi 5 ou Zero 2 uniquement.
+
+1. Active le partage, puis **redémarre** le Pi.
+2. **Débranche le chargeur du Pi** et relie l'ordinateur au **port USB-C du Pi** (celui de l'alimentation, pas les
+   ports USB bleus ou noirs ; sur un Zero 2, le micro-USB marqué « USB »). C'est l'ordinateur qui alimente le Pi.
+3. Une nouvelle carte réseau apparaît sur l'ordinateur au bout d'une trentaine de secondes. Si le bloqueur de pubs
+   est installé, l'ordinateur l'utilise automatiquement.
+
+Limites : si l'ordinateur s'éteint ou se met en veille, le Pi s'éteint aussi. Un port USB trop faible provoque des
+sous-tensions (la carte le signale) : préfère un port USB-C à l'arrière du PC. Pour un Pi allumé en permanence,
+un câble Ethernet entre le Pi et le PC est plus fiable.
+
 ## Sécurité
 
 - **Pare-feu** : un interrupteur. L'interface et SSH restent toujours autorisés à l'activation.

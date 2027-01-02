@@ -55,6 +55,9 @@ func newTestServer(t *testing.T) *httptest.Server {
 	s.Sched = &backupsched.Scheduler{Config: cfg, Backup: s.Backup, Jobs: r, Events: s.Events, Notify: s.Notify, DataDir: data}
 	s.AppUpd = &appupdate.Scheduler{Config: cfg, Apps: st, Events: s.Events, Notify: s.Notify}
 	s.AdBlock = s.NewAdBlock()
+	s.USBNet = s.NewUSBNet()
+	s.USBNet.Root = t.TempDir()
+	s.USBNet.Run = func(string, ...string) error { return nil }
 	s.AdBlock.PortFree = func() error { return nil }
 	s.Quiet = &quiet.Manager{Config: cfg, Family: "pi5", Root: t.TempDir(), Run: func(string, ...string) error { return nil }}
 	h := s.Handler()

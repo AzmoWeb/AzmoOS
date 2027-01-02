@@ -6,6 +6,7 @@ import { usePoll } from "../hooks/usePoll";
 import { useUI, Modal } from "../components/overlay";
 import { Badge, Button, Callout, Card, Empty, ErrorBox, Field, Input, Loading, PageHead, PasswordInput, Spinner } from "../components/ui";
 import { t } from "../lib/i18n";
+import { UsbShareCard } from "./UsbShareCard";
 
 export function Network() {
   const net = usePoll(() => api.get<{ managed: boolean; interfaces: NetInterface[] }>("/api/network"), 8000);
@@ -40,6 +41,7 @@ export function Network() {
             })}
           </div>
           {hasWifi && net.data.managed && <WifiCard onChanged={net.reload} />}
+          {net.data.managed && <UsbShareCard />}
         </div>
       )}
       {ipEdit && <IPDialog iface={ipEdit} onClose={() => setIpEdit(null)} />}

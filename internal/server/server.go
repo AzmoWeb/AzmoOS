@@ -30,6 +30,7 @@ import (
 	"github.com/azmoweb/azmoos/internal/terminal"
 	"github.com/azmoweb/azmoos/internal/tlsmgr"
 	"github.com/azmoweb/azmoos/internal/updater"
+	"github.com/azmoweb/azmoos/internal/usbnet"
 )
 
 var timeNow = time.Now
@@ -61,6 +62,7 @@ type Server struct {
 	AppUpd       *appupdate.Scheduler
 	Quiet        *quiet.Manager
 	AdBlock      *adblock.Manager
+	USBNet       *usbnet.Manager
 	HTTPSAddr    string
 	HTTPSHandler http.Handler // gestionnaire servi en HTTPS (le même que HTTP, sans redirection)
 }
@@ -131,6 +133,7 @@ func (s *Server) Handler() http.Handler {
 	s.routesOSUpdate(handle)
 	s.routesQuiet(handle)
 	s.routesAdBlock(handle)
+	s.routesUSBNet(handle)
 	mux.Handle("/api/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		fail(w, 404, errors.New("route inconnue"))
 	}))

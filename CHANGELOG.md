@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.5.6
+
+- **Partage de connexion par USB** (*Réseau*) : branché sur le port USB-C du Pi (Pi 4, Pi 5) ou USB OTG (Zero 2),
+  le Pi devient la carte réseau d'un ordinateur et lui partage sa connexion (Windows sans pilote grâce aux
+  descripteurs Microsoft, Mac et Linux en ECM). L'ordinateur passe aussi par le bloqueur de pubs s'il est installé.
+  Alerte si le port du PC n'alimente pas assez le Pi. Réversible, `config.txt` sauvegardé.
+
 ## v0.5.5
 
 - **Anti-pub, toute la maison automatiquement** : le Pi distribue lui aussi les adresses du réseau (DHCP), plus vite

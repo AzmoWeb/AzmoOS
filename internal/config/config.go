@@ -126,6 +126,11 @@ type AdBlock struct {
 	Home       bool   `json:"home,omitempty"`       // mode toute la maison (le Pi distribue aussi les adresses)
 }
 
+// USBNet garde l'état du partage de connexion par USB.
+type USBNet struct {
+	Enabled bool `json:"enabled"`
+}
+
 // Quiet règle le mode silencieux (ventilateur, disques, tâches de fond).
 type Quiet struct {
 	Enabled    bool `json:"enabled"`
@@ -179,6 +184,7 @@ type Config struct {
 	AppUpd   *AppUpdates         `json:"appUpdates,omitempty"`
 	Quiet    *Quiet              `json:"quiet,omitempty"`
 	AdBlock  *AdBlock            `json:"adblock,omitempty"`
+	USBNet   *USBNet             `json:"usbnet,omitempty"`
 
 	// Ancien format v0.1 (un seul compte) — migré automatiquement.
 	LegacyUser *User `json:"user,omitempty"`
