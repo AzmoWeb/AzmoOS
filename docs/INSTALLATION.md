@@ -143,9 +143,17 @@ Les changements sont pris en compte immédiatement, sans redémarrer le service.
 
 ## Mot de passe oublié
 
-```bash
-sudo azmod user passwd azmo
-```
+**Avec un accès SSH** : `sudo azmod user passwd azmo` (compte Azmo OS) et `sudo passwd malo` (compte Linux,
+remplace `azmo` et `malo` par tes noms de comptes).
+
+**Sans aucun accès** (ni interface, ni SSH), avec la carte SD :
+
+1. Éteins le Pi, retire sa carte SD et mets-la dans un ordinateur : un lecteur **bootfs** apparaît.
+2. Crée dans ce lecteur un fichier texte **`azmoos-reset.txt`** qui contient seulement le nouveau mot de passe
+   (8 caractères minimum). Avec le Bloc-notes de Windows, vérifie que le nom ne finit pas par `.txt.txt`.
+3. Remets la carte et rallume le Pi. Au démarrage, Azmo OS applique ce mot de passe au **compte administrateur
+   d'Azmo OS** et au **compte Linux principal** (SSH), coupe la double authentification de ce compte, puis efface
+   le fichier. Une notification le confirme.
 
 ## Téléphone perdu (double authentification)
 

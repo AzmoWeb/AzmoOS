@@ -24,6 +24,7 @@ import (
 	"github.com/azmoweb/azmoos/internal/jobs"
 	"github.com/azmoweb/azmoos/internal/notify"
 	"github.com/azmoweb/azmoos/internal/quiet"
+	"github.com/azmoweb/azmoos/internal/recovery"
 	"github.com/azmoweb/azmoos/internal/server"
 	"github.com/azmoweb/azmoos/internal/shares"
 	"github.com/azmoweb/azmoos/internal/storage"
@@ -124,6 +125,18 @@ func main() {
 		Web:      webFS,
 	}
 	srv.Notify = notify.New(cfg)
+	// Mots de passe oubliés : fichier azmoos-reset.txt posé sur la carte SD.
+	if res := (&recovery.Resetter{Accounts: srv.Auth}).Run(); res.Found {
+		if res.Err != nil {
+			evlog.Add(events.Error, "security", "", "", "Réinitialisation par la carte SD impossible : "+res.Err.Error())
+		} else {
+			evlog.Add(events.Warning, "security", "", "", fmt.Sprintf("Mots de passe réinitialisés depuis la carte SD (Azmo OS : %s, Linux : %s)", res.AzmoUser, res.LinuxUser))
+			lang := srv.Notify.Settings().Lang
+			srv.Notify.Raise("", "security", notify.Warning, notify.T(lang, "Mots de passe réinitialisés", "Passwords reset"),
+				fmt.Sprintf(notify.T(lang, "Les mots de passe du compte Azmo OS « %s » et du compte Linux « %s » ont été changés depuis la carte SD. La double authentification de ce compte est coupée : réactive-la dans Sécurité.",
+					"The passwords of Azmo OS account “%s” and Linux account “%s” were changed from the SD card. Two-factor authentication for this account is off: turn it back on in Security."), res.AzmoUser, res.LinuxUser))
+		}
+	}
 	srv.Terminal = &terminal.Manager{Max: 5}
 	srv.TLS = tlsmgr.New(*confDir)
 	srv.HTTPSAddr = *httpsAddr

@@ -223,6 +223,20 @@ func (a *Auth) SetPassword(username, password, keepToken string) error {
 }
 
 // Users liste les comptes.
+// FirstAdmin renvoie le premier compte administrateur (celui créé à l'installation).
+func (a *Auth) FirstAdmin() string {
+	var name string
+	a.cfg.View(func(c *config.Config) {
+		for _, u := range c.Users {
+			if u.Role == config.RoleAdmin {
+				name = u.Username
+				return
+			}
+		}
+	})
+	return name
+}
+
 func (a *Auth) Users() []PublicUser {
 	out := []PublicUser{}
 	a.cfg.View(func(c *config.Config) {

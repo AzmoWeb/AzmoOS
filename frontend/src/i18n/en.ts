@@ -1183,4 +1183,11 @@ export const en: Record<string, string> = {
   "impossible d'activer le service de partage USB": "unable to enable the USB sharing service",
   "Partage de connexion par USB activé": "USB connection sharing enabled",
   "Partage de connexion par USB désactivé": "USB connection sharing disabled",
+  "Mot de passe oublié ?": "Forgot your password?",
+  "Éteins le Pi, retire sa carte SD et mets-la dans un ordinateur : un lecteur « bootfs » apparaît.": "Turn off the Pi, take out its SD card and put it in a computer: a “bootfs” drive appears.",
+  "Dans ce lecteur, crée un fichier texte nommé azmoos-reset.txt qui contient seulement ton nouveau mot de passe (8 caractères minimum).": "On that drive, create a text file named azmoos-reset.txt containing only your new password (8 characters minimum).",
+  "Remets la carte dans le Pi et rallume-le : ce mot de passe remplace celui du compte administrateur d'Azmo OS et du compte Linux du Pi (SSH), la double authentification est coupée, et le fichier est effacé.": "Put the card back in the Pi and turn it on: this password replaces the one for the Azmo OS admin account and the Pi's Linux account (SSH), two-factor authentication is turned off, and the file is deleted.",
+  "le fichier doit être enregistré en UTF-8": "the file must be saved as UTF-8",
+  "le fichier est vide : écris le nouveau mot de passe sur la première ligne": "the file is empty: write the new password on the first line",
+  "mot de passe trop court (8 caractères minimum) : rien n'a été changé": "password too short (8 characters minimum): nothing was changed",
 };

@@ -78,6 +78,14 @@ export function Login({ status, onDone }: { status: Status; onDone: () => void }
         </Field>
         <div className="form-error" role="alert">{error}</div>
         <Button variant="primary" size="lg" block loading={busy}>{t("Se connecter")}</Button>
+        <details className="forgot">
+          <summary>{t("Mot de passe oublié ?")}</summary>
+          <ol>
+            <li>{t("Éteins le Pi, retire sa carte SD et mets-la dans un ordinateur : un lecteur « bootfs » apparaît.")}</li>
+            <li>{t("Dans ce lecteur, crée un fichier texte nommé azmoos-reset.txt qui contient seulement ton nouveau mot de passe (8 caractères minimum).")}</li>
+            <li>{t("Remets la carte dans le Pi et rallume-le : ce mot de passe remplace celui du compte administrateur d'Azmo OS et du compte Linux du Pi (SSH), la double authentification est coupée, et le fichier est effacé.")}</li>
+          </ol>
+        </details>
         <div className="made-by">{t("Azmo OS")} {status.version} {t("· Made by")} <b>Azmo</b></div>
         <LangPicker />
       </form>

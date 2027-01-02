@@ -2,6 +2,10 @@
 
 ## v0.5.6
 
+- **Mot de passe oublié, réinitialisation par la carte SD** : un fichier `azmoos-reset.txt` posé dans le lecteur
+  « bootfs » de la carte SD (depuis n'importe quel ordinateur) remplace au démarrage le mot de passe du compte
+  administrateur d'Azmo OS et du compte Linux principal, coupe la double authentification de ce compte et s'efface.
+  Lien « Mot de passe oublié ? » sur la page de connexion.
 - **Partage de connexion par USB** (*Réseau*) : branché sur le port USB-C du Pi (Pi 4, Pi 5) ou USB OTG (Zero 2),
   le Pi devient la carte réseau d'un ordinateur et lui partage sa connexion (Windows sans pilote grâce aux
   descripteurs Microsoft, Mac et Linux en ECM). L'ordinateur passe aussi par le bloqueur de pubs s'il est installé.

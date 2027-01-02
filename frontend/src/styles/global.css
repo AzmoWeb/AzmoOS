@@ -739,3 +739,8 @@ html[data-wall="light"] .apps-stats a, html[data-wall="light"] .note-area, html[
 .editor-error p { color: var(--muted); margin-top: 6px; }
 .editor-foot { padding: 6px 14px; border-top: 1px solid var(--border); }
 @media (max-width: 640px) { .editor-overlay { padding: 0; } .editor { height: 100vh; border-radius: 0; } }
+
+.forgot { margin-top: 14px; font-size: 13px; color: var(--text-2); }
+.forgot summary { cursor: pointer; text-align: center; color: var(--muted); }
+.forgot summary:hover { color: var(--text); }
+.forgot ol { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
